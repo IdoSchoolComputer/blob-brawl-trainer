@@ -58,7 +58,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  let liveBusy=false;
  const live=async(extra)=>{
   if(liveBusy||!process.env.GOD_UPLOAD_URL||!TOKEN)return;liveBusy=true;
-  try{const body=JSON.stringify({v:3,gen:S.gen,elapsed:Math.round(S.elapsed),stage:S.stage,ni:S.ni,groups:S.groups,w:Array.from(theta,v=>+v.toFixed(3)),...extra});
+  try{const body=JSON.stringify({v:3,hist:S.hist||[],gen:S.gen,elapsed:Math.round(S.elapsed),stage:S.stage,ni:S.ni,groups:S.groups,w:Array.from(theta,v=>+v.toFixed(3)),...extra});
    const r=await fetch(process.env.GOD_UPLOAD_URL.replace(/\/+$/,'')+'/api/blob-brawl/god/live',{method:'POST',headers:{Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body});
    if(!r.ok&&r.status!==429)log('live upload failed:',r.status)}catch(e){log('live upload failed:',e.message)}
   liveBusy=false};
@@ -96,10 +96,11 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   // training games at the current step (a mix of the other levels stays in so nothing is forgotten). From stage 2 it also plays
   // earlier versions of itself (a league).
   const pr=Math.random();let hofTh=null,lvlB=2,opp='hard',main=false;
-  const st=S.stage|0,mix=[[[0,.8],[1,.2]],[[1,.7],[2,.2],[0,.1]],[[2,.6],[1,.15]]][st];
-  let acc=0;lvlB=st;for(const [lv,pw] of mix){acc+=pw;if(pr<acc){lvlB=lv;break}}
+  const st=S.stage|0,mix=[[[0,.8],[1,.2]],[[1,.7],[2,.2],[0,.1]],[[2,.6],[1,.15]],[[2,.3],[1,.1]]][st];
+  let acc=0;lvlB=Math.min(st,2);for(const [lv,pw] of mix){acc+=pw;if(pr<acc){lvlB=lv;break}}
   opp=['easy','normal','hard'][lvlB];main=lvlB===st;
-  if(st>=2&&S.hof.length&&pr>=.75){hofTh=S.hof[Math.random()*S.hof.length|0];opp='self';lvlB=2;main=false}
+  // stage 3 (after it beats Hard): mostly its own earlier versions, with Hard and Normal games kept in so it does not forget how to beat them
+  if(st>=2&&S.hof.length&&pr>=acc){hofTh=S.hof[Math.random()*S.hof.length|0];opp='self';lvlB=2;main=false}
   const eps=Array.from({length:POP},()=>Float64Array.from({length:np},gauss));
   const games=Array.from({length:POP},()=>rndG(R)); // the same games for a candidate and its mirror image
   const jobs=[];
@@ -115,12 +116,14 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   for(let k=0;k<np;k++){const g=-grad[k]/(POP*sigma)/2;adam.m[k]=.9*adam.m[k]+.1*g;adam.v[k]=.999*adam.v[k]+.001*g*g;theta[k]-=lr*(adam.m[k]/c1)/(Math.sqrt(adam.v[k]/c2)+1e-8)+1e-5*theta[k]}
   S.gen++;S.elapsed=now();
   if(main){S.ema=S.gen>1&&S.ema?S.ema*.8+genWin*.2:genWin;S.stageGens=(S.stageGens|0)+1;S.lastWin=S.ema;
-   if(st<2&&S.stageGens>=10&&S.ema>.6){S.stage=st+1;S.stageGens=0;S.ema=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training against',['Easy','Normal','Hard'][S.stage])}}
+   if(st<3&&S.stageGens>=10&&S.ema>.6){S.stage=st+1;S.stageGens=0;S.ema=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training against',['Easy','Normal','Hard','its own earlier versions (league)'][S.stage])}}
+  (S.hist=S.hist||[]).push([S.gen,+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),+Math.max(...f).toFixed(3),+genWin.toFixed(3),+(S.ema||0).toFixed(3),S.stage|0]); // [gen, mean fitness, best fitness, win rate, smoothed win rate, step] for the Admin progress graph
+  if(S.hist.length>1500)S.hist=S.hist.filter((_,i)=>i%2===0||i>S.hist.length-300);
   if(S.gen%2===0)live({opp,meanFit:+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),maxFit:+Math.max(...f).toFixed(3),win:+genWin.toFixed(3),ema:+(S.ema||0).toFixed(3),sigma:+sigma.toFixed(4),lr:+lr.toFixed(4)});
   const mean=f.reduce((a,b)=>a+b,0)/f.length;
   if(S.gen%5===0||S.gen<3)log('gen',S.gen,'meanFit',mean.toFixed(3),'max',Math.max(...f).toFixed(3),'opp',opp,'stage',S.stage,'win',(genWin*100).toFixed(0)+'%','ema',((S.ema||0)*100).toFixed(0)+'%','sigma',sigma.toFixed(3),'R',R);
   if(S.gen%25===0){const e=await evalVs(theta,40);S.lastWin=e.win;log('  vs Hard: win',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2));}
-  if(S.gen%40===0&&S.stage>=1){S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift()}
+  if(S.gen%(S.stage>=3?25:40)===0&&S.stage>=1){S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift()}
   const marks=MARKS.slice();for(let h=36;h<=24*365;h+=12)marks.push([h*3600,h+'h']);
   for(const [sec,name] of marks)if(S.elapsed>=sec&&!S.done.includes(name)){
    let e=await evalVs(theta,120),ckTh=theta,note='';S.done.push(name);
