@@ -4,8 +4,8 @@ const TR_ALL=WKEYS.filter(k=>k!=='fists');
 const TR_CH=CHARS.map(c=>c.id);
 // The learner (A) starts on the left half the time and on the right half the time. Without this it always spawned on the left, facing
 // the enemy to its right, and "run right" was a free good habit that training locked in. Returns the learner's player index.
-function trSetup(wa,wb,ca,cb,thetaA,thetaB,lvlB){
- const flip=Math.random()<.5,ia=flip?1:0,ib=1-ia;
+function trSetup(wa,wb,ca,cb,thetaA,thetaB,lvlB,side){
+ const flip=side===undefined?Math.random()<.5:side,ia=flip?1:0,ib=1-ia;
  const pls=[];pls[ia]={name:'N',color:'#fff',bot:true,lvl:2,ch:ca};pls[ib]={name:'O',color:'#fff',bot:true,lvl:lvlB===undefined?2:lvlB,ch:cb};
  startMatch(pls,99,false,Math.random()<.25?['crates']:[]); // crates and the Super Orb appear in normal matches; sometimes more crates
  G.players[ia].weapons=wa==='fists'?['fists']:['fists',wa];
@@ -19,7 +19,7 @@ function trRun(max){let g=0;while(G.phase!=='end'&&G.phase!=='draft'&&G.phase!==
 function trEval(thetaA,thetaB,games,lvlB){
  const A=thetaA&&Float32Array.from(thetaA),Bw=thetaB&&Float32Array.from(thetaB),res=[];
  for(const gm of games){
-  const ia=trSetup(gm.wa,gm.wb,gm.ca,gm.cb,A,Bw,lvlB),ib=1-ia;
+  const ia=trSetup(gm.wa,gm.wb,gm.ca,gm.cb,A,Bw,lvlB,gm.flip),ib=1-ia;
   const steps=trRun(60*150);
   const a=G.fighters[ia],b=G.fighters[ib],sa=statOf(G.players[ia]),sb=statOf(G.players[ib]);
   res.push({win:G.roundWinner===ia?1:G.roundWinner===ib?-1:0,sa:Math.max(0,a.stocks|0),sb:Math.max(0,b.stocks|0),da:sa.d||0,db:sb.d||0,t:steps/60});
@@ -35,14 +35,13 @@ function trInitW(ni,seed){
 }
 // imitation data: record what the scripted Hard bot presses
 function trCollect(games,every){
- const X=[],Y=[],orig=botInput,feat=new Float32Array(512);let tick=0;
- botInput=function(f){
+ const X=[],Y=[],orig=botInput,feat=new Float32Array(512);botInput=function(f){
   const inp=orig(f);
   const mk=()=>[inp.l,inp.r,inp.u,inp.d,inp.jumpHeld||inp.jump,inp.atkHeld||inp.atk,inp.dash,inp.swap,inp.heavyHeld||inp.heavy].map(v=>v?1:0);
   if(f.ko||G.phase!=='fight')return inp;
   let tg=null,bd=1e9;
   for(const g of G.fighters){if(g===f||g.ko||ally(f,g))continue;const d=Math.hypot(g.x-f.x,g.y-f.y);if(d<bd){bd=d;tg=g}}
-  if(tg&&++tick%every===0){
+  if(tg&&(f.gtick=(f.gtick|0)+1)%every===0){ // a counter per fighter: one shared counter only ever sampled the second fighter (the one on the right)
    const ni=godFeat(f,tg,feat);
    X.push(Array.from(feat.subarray(0,ni)));
    Y.push(mk());
