@@ -1,0 +1,83 @@
+// Page-side helpers for the God-bot trainer. Injected into the real game page, so training uses the
+// game's own physics, bots, godFeat (inputs), godFwd (network) and godInput (buttons).
+const TR_ALL=WKEYS.filter(k=>k!=='fists');
+const TR_CH=CHARS.map(c=>c.id);
+function trSetup(wa,wb,ca,cb,thetaA,thetaB,lvlB){
+ const pls=[{name:'N',color:'#fff',bot:true,lvl:2,ch:ca},{name:'O',color:'#fff',bot:true,lvl:lvlB===undefined?2:lvlB,ch:cb}];
+ startMatch(pls,99,false,Math.random()<.25?['crates']:[]); // crates and the Super Orb appear in normal matches; sometimes more crates
+ G.players[0].weapons=wa==='fists'?['fists']:['fists',wa];
+ G.players[1].weapons=wb==='fists'?['fists']:['fists',wb];
+ G.players[0].nnW=thetaA||null;G.players[1].nnW=thetaB||null;
+ startRound();
+}
+function trRun(max){let g=0;while(G.phase!=='end'&&G.phase!=='draft'&&G.phase!=='over'&&g<max){stepGame(STEP);g++}return g}
+// play games; player 0 is the learner when thetaA is given, player 1 is the Hard bot or an older network
+function trEval(thetaA,thetaB,games,lvlB){
+ const A=thetaA&&Float32Array.from(thetaA),Bw=thetaB&&Float32Array.from(thetaB),res=[];
+ for(const gm of games){
+  trSetup(gm.wa,gm.wb,gm.ca,gm.cb,A,Bw,lvlB);
+  const steps=trRun(60*150);
+  const a=G.fighters[0],b=G.fighters[1],sa=statOf(G.players[0]),sb=statOf(G.players[1]);
+  res.push({win:G.roundWinner===0?1:G.roundWinner===1?-1:0,sa:Math.max(0,a.stocks|0),sb:Math.max(0,b.stocks|0),da:sa.d||0,db:sb.d||0,t:steps/60});
+ }
+ return res;
+}
+function trNP(ni){return ni*GOD_H1+GOD_H1+GOD_H1*GOD_H2+GOD_H2+GOD_H2*GOD_NO+GOD_NO}
+function trInitW(ni,seed){
+ let s=seed||1;const r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+ const w=new Float32Array(trNP(ni));let o=0;
+ const lay=(a,b)=>{const sc=Math.sqrt(2/a);for(let i=0;i<a*b;i++)w[o++]=(r()+r()+r()-1.5)*2*sc*.7;o+=b};
+ lay(ni,GOD_H1);lay(GOD_H1,GOD_H2);lay(GOD_H2,GOD_NO);return w;
+}
+// imitation data: record what the scripted Hard bot presses
+function trCollect(games,every){
+ const X=[],Y=[],orig=botInput,feat=new Float32Array(512);let tick=0;
+ botInput=function(f){
+  const inp=orig(f);
+  if(f.ko||G.phase!=='fight')return inp;
+  let tg=null,bd=1e9;
+  for(const g of G.fighters){if(g===f||g.ko||ally(f,g))continue;const d=Math.hypot(g.x-f.x,g.y-f.y);if(d<bd){bd=d;tg=g}}
+  if(tg&&++tick%every===0){
+   const ni=godFeat(f,tg,feat);
+   X.push(Array.from(feat.subarray(0,ni)));
+   Y.push([inp.l,inp.r,inp.u,inp.d,inp.jumpHeld||inp.jump,inp.atkHeld||inp.atk,inp.dash,inp.swap,inp.heavyHeld||inp.heavy].map(v=>v?1:0));
+  }
+  return inp;
+ };
+ const rnd=n=>Math.random()*n|0;
+ try{for(let g=0;g<games;g++){trSetup(TR_ALL[rnd(TR_ALL.length)],TR_ALL[rnd(TR_ALL.length)],TR_CH[rnd(TR_CH.length)],TR_CH[rnd(TR_CH.length)],null,null,2);trRun(60*150)}}
+ finally{botInput=orig}
+ return {X,Y};
+}
+// behaviour cloning (Adam, BCE with logits)
+function trBC(X,Y,epochs,seed){
+ const n=X.length,ni=X[0].length,H1=GOD_H1,H2=GOD_H2,NO=GOD_NO,np=trNP(ni);
+ const w=trInitW(ni,seed||7),m=new Float32Array(np),v=new Float32Array(np),g=new Float32Array(np);
+ const pw=[1,1,1,1.5,1.5,1.5,4,4,3];
+ const h1=new Float32Array(H1),h2=new Float32Array(H2),out=new Float32Array(NO),d2=new Float32Array(H2),d1=new Float32Array(H1),dout=new Float32Array(NO);
+ const o1=0,b1=ni*H1,o2=b1+H1,b2=o2+H1*H2,o3=b2+H2,b3=o3+H2*NO;
+ const idx=Array.from({length:n},(_,i)=>i);let t=0,lossLast=0;const BS=128;
+ for(let ep=0;ep<epochs;ep++){
+  for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[idx[i],idx[j]]=[idx[j],idx[i]]}
+  let loss=0;
+  for(let s=0;s<n;s+=BS){
+   g.fill(0);const e=Math.min(n,s+BS);
+   for(let q=s;q<e;q++){
+    const x=X[idx[q]],y=Y[idx[q]];
+    for(let j=0;j<H1;j++){let a=w[b1+j];for(let i=0;i<ni;i++)a+=x[i]*w[o1+i*H1+j];h1[j]=Math.tanh(a)}
+    for(let j=0;j<H2;j++){let a=w[b2+j];for(let i=0;i<H1;i++)a+=h1[i]*w[o2+i*H2+j];h2[j]=Math.tanh(a)}
+    for(let j=0;j<NO;j++){let a=w[b3+j];for(let i=0;i<H2;i++)a+=h2[i]*w[o3+i*NO+j];out[j]=a}
+    for(let j=0;j<NO;j++){const p=1/(1+Math.exp(-out[j]));dout[j]=(p-y[j])*(y[j]?pw[j]:1);loss+=-(y[j]?pw[j]*Math.log(p+1e-7):Math.log(1-p+1e-7))}
+    for(let j=0;j<NO;j++){g[b3+j]+=dout[j];for(let i=0;i<H2;i++)g[o3+i*NO+j]+=h2[i]*dout[j]}
+    for(let i=0;i<H2;i++){let a=0;for(let j=0;j<NO;j++)a+=w[o3+i*NO+j]*dout[j];d2[i]=a*(1-h2[i]*h2[i])}
+    for(let j=0;j<H2;j++){g[b2+j]+=d2[j];for(let i=0;i<H1;i++)g[o2+i*H2+j]+=h1[i]*d2[j]}
+    for(let i=0;i<H1;i++){let a=0;for(let j=0;j<H2;j++)a+=w[o2+i*H2+j]*d2[j];d1[i]=a*(1-h1[i]*h1[i])}
+    for(let j=0;j<H1;j++){g[b1+j]+=d1[j];for(let i=0;i<ni;i++)g[o1+i*H1+j]+=x[i]*d1[j]}
+   }
+   t++;const lr=.002*(1-ep/epochs*.8),bs=e-s,c1=1-Math.pow(.9,t),c2=1-Math.pow(.999,t);
+   for(let k=0;k<np;k++){const gk=g[k]/bs;m[k]=.9*m[k]+.1*gk;v[k]=.999*v[k]+.001*gk*gk;w[k]-=lr*(m[k]/c1)/(Math.sqrt(v[k]/c2)+1e-8)}
+  }
+  lossLast=loss/n;
+ }
+ return {w:Array.from(w),loss:lossLast,ni};
+}

@@ -1,0 +1,54 @@
+name: train
+# Trains the Blob Brawl God bot for 14 days of training time, in chained ~5h40m runs, and uploads each checkpoint
+# to the site. State (weights + training clock) is kept on the orphan branch "state". Public repo = free minutes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"   # safety net: restarts the chain if a run was lost
+permissions:
+  contents: write            # push the state branch
+  actions: write             # start the next run
+concurrency:
+  group: train
+  cancel-in-progress: false
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Restore state
+        run: |
+          mkdir -p run
+          if git ls-remote --exit-code --heads origin state >/dev/null 2>&1; then
+            git fetch --depth=1 origin state && git --work-tree=run checkout FETCH_HEAD -- . && git reset -q
+          fi
+          ls run || true
+      - name: Check whether training is finished
+        id: fin
+        run: |
+          if [ -f run/state.json ] && node -e 'const s=JSON.parse(require("fs").readFileSync("run/state.json"));process.exit(s.elapsed>=1209600?0:1)'; then echo done=true >> "$GITHUB_OUTPUT"; else echo done=false >> "$GITHUB_OUTPUT"; fi
+      - name: Install
+        if: steps.fin.outputs.done == 'false'
+        run: npm i --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Train
+        if: steps.fin.outputs.done == 'false'
+        env:
+          GOD_UPLOAD_TOKEN: ${{ secrets.GOD_UPLOAD_TOKEN }}
+          GOD_GAME_URL: ${{ vars.SITE_URL || 'https://alon.gensh.workers.dev' }}
+          GOD_UPLOAD_URL: ${{ vars.SITE_URL || 'https://alon.gensh.workers.dev' }}
+          GOD_TOTAL: "1209600"
+        run: node train.cjs run 20400 "$(nproc)"
+      - name: Save state
+        if: always() && steps.fin.outputs.done == 'false'
+        run: |
+          cd run && rm -rf .git
+          git init -q -b state && git config user.name "trainer" && git config user.email "trainer@users.noreply.github.com"
+          git add -A && git commit -qm "state $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" state
+      - name: Start the next run
+        if: steps.fin.outputs.done == 'false'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run train.yml --repo "${{ github.repository }}"
