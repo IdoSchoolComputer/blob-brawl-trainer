@@ -34,7 +34,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  const par=async(jobs)=>{const res=new Array(jobs.length);let next=0;await Promise.all(pages.map(async pg=>{while(true){const i=next++;if(i>=jobs.length)return;res[i]=await jobs[i](pg)}}));return res};
  const score=r=>{ // fitness of a finished round for the learner
   const d=Math.max(-1,Math.min(1,(r.da-r.db)/200));
-  return r.win*1+.5*(r.sa-r.sb)/3+.3*d+(r.win>0?.2*(1-r.t/100):0)};
+  // small penalties for doing nothing: pressing no button at all, and long stretches (8 s+) without dealing any damage
+  return r.win*1+.5*(r.sa-r.sb)/3+.3*d+(r.win>0?.2*(1-r.t/100):0)-.15*(r.idle||0)-.1*(r.passive||0)};
  const sf=path.join(out,'state.json');let S;
  const REV=6; // bump when the network's inputs change: old weights no longer fit, so training starts over
  if(fs.existsSync(sf)){try{S=JSON.parse(fs.readFileSync(sf))}catch{S=null}

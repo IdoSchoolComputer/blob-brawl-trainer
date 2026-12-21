@@ -20,9 +20,15 @@ function trEval(thetaA,thetaB,games,lvlB){
  const A=thetaA&&Float32Array.from(thetaA),Bw=thetaB&&Float32Array.from(thetaB),res=[];
  for(const gm of games){
   const ia=trSetup(gm.wa,gm.wb,gm.ca,gm.cb,A,Bw,lvlB,gm.flip),ib=1-ia;
-  const steps=trRun(60*150);
+  // idling: steps where the learner pressed nothing at all, and steps spent in stretches of 8 s or more without dealing any damage
+  const me=G.fighters[ia],idl={n:0,idle:0,passive:0,lastD:0,still:0,k:0};
+  const orig=botInput;botInput=function(f){const inp=orig(f);
+   if(f===me&&!f.ko&&G.phase==='fight'){idl.n++;if(!(inp.l||inp.r||inp.u||inp.d||inp.jumpHeld||inp.jump||inp.atkHeld||inp.atk||inp.dash||inp.swap||inp.heavyHeld||inp.heavy))idl.idle++;
+    if(++idl.k%20===0){const d=statOf(G.players[ia]).d||0;if(d>idl.lastD){idl.lastD=d;idl.still=0}else idl.still+=20;if(idl.still>480)idl.passive+=20}}
+   return inp};
+  let steps;try{steps=trRun(60*150)}finally{botInput=orig}
   const a=G.fighters[ia],b=G.fighters[ib],sa=statOf(G.players[ia]),sb=statOf(G.players[ib]);
-  res.push({win:G.roundWinner===ia?1:G.roundWinner===ib?-1:0,sa:Math.max(0,a.stocks|0),sb:Math.max(0,b.stocks|0),da:sa.d||0,db:sb.d||0,t:steps/60});
+  res.push({win:G.roundWinner===ia?1:G.roundWinner===ib?-1:0,sa:Math.max(0,a.stocks|0),sb:Math.max(0,b.stocks|0),da:sa.d||0,db:sb.d||0,t:steps/60,idle:idl.n?idl.idle/idl.n:0,passive:idl.n?idl.passive/idl.n:0});
  }
  return res;
 }
