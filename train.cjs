@@ -36,7 +36,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   const d=Math.max(-1,Math.min(1,(r.da-r.db)/200));
   return r.win*1+.5*(r.sa-r.sb)/3+.3*d+(r.win>0?.2*(1-r.t/100):0)};
  const sf=path.join(out,'state.json');let S;
- const REV=3; // bump when the network's inputs change: old weights no longer fit, so training starts over
+ const REV=4; // bump when the network's inputs change: old weights no longer fit, so training starts over
  if(fs.existsSync(sf)){try{S=JSON.parse(fs.readFileSync(sf))}catch{S=null}
   if(S&&S.rev!==REV){log('saved state is from an older network layout (rev',S.rev,'), starting over');for(const f of fs.readdirSync(out))if(/^(ck-.*|latest)\.json$/.test(f)||f==='state.json')fs.unlinkSync(path.join(out,f));S=null}
   if(S)log('resumed at',S.elapsed|0,'s gen',S.gen,'stage',S.stage)}
@@ -127,7 +127,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
    if(S.best&&S.best.win>e.win+.05){const eb=await evalVs(Float64Array.from(S.best.theta),120);if(eb.win>e.win){ckTh=Float64Array.from(S.best.theta);e=eb;note=' (best so far, current was worse)';if(S.best.win>e.win+.1)theta=Float64Array.from(S.best.theta)}}
    if(!S.best||e.win>=S.best.win)S.best={win:e.win,theta:Array.from(ckTh)};
    const eE=await evalVs(ckTh,60,null,0),eN=await evalVs(ckTh,60,null,1);
-   const ck={vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:128,h2:64,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
+   const ck={rev:REV,vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:128,h2:64,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
    fs.writeFileSync(path.join(out,`ck-${name}.json`),JSON.stringify(ck));fs.writeFileSync(path.join(out,'latest.json'),JSON.stringify(ck));
    if(process.env.GOD_PUBLISH){const d=path.join(PUB,'blob-brawl/god');fs.mkdirSync(d,{recursive:true});for(const n of[`ck-${name}.json`,'latest.json'])fs.copyFileSync(path.join(out,n),path.join(d,n.replace('ck-','')));const ip=path.join(d,'index.json');let idx=[];try{idx=JSON.parse(fs.readFileSync(ip))}catch{}idx=idx.filter(c=>c.stage!==name);idx.push({stage:name,trainSeconds:ck.trainSeconds,gen:ck.gen,win:e.win});fs.writeFileSync(ip,JSON.stringify(idx))}
    log('CHECKPOINT',name+note,'win vs Hard',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'| vs Easy',(eE.win*100).toFixed(0)+'%','vs Normal',(eN.win*100).toFixed(0)+'%');

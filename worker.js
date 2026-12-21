@@ -2,23 +2,27 @@
 // game's own physics, bots, godFeat (inputs), godFwd (network) and godInput (buttons).
 const TR_ALL=WKEYS.filter(k=>k!=='fists');
 const TR_CH=CHARS.map(c=>c.id);
+// The learner (A) starts on the left half the time and on the right half the time. Without this it always spawned on the left, facing
+// the enemy to its right, and "run right" was a free good habit that training locked in. Returns the learner's player index.
 function trSetup(wa,wb,ca,cb,thetaA,thetaB,lvlB){
- const pls=[{name:'N',color:'#fff',bot:true,lvl:2,ch:ca},{name:'O',color:'#fff',bot:true,lvl:lvlB===undefined?2:lvlB,ch:cb}];
+ const flip=Math.random()<.5,ia=flip?1:0,ib=1-ia;
+ const pls=[];pls[ia]={name:'N',color:'#fff',bot:true,lvl:2,ch:ca};pls[ib]={name:'O',color:'#fff',bot:true,lvl:lvlB===undefined?2:lvlB,ch:cb};
  startMatch(pls,99,false,Math.random()<.25?['crates']:[]); // crates and the Super Orb appear in normal matches; sometimes more crates
- G.players[0].weapons=wa==='fists'?['fists']:['fists',wa];
- G.players[1].weapons=wb==='fists'?['fists']:['fists',wb];
- G.players[0].nnW=thetaA||null;G.players[1].nnW=thetaB||null;
+ G.players[ia].weapons=wa==='fists'?['fists']:['fists',wa];
+ G.players[ib].weapons=wb==='fists'?['fists']:['fists',wb];
+ G.players[ia].nnW=thetaA||null;G.players[ib].nnW=thetaB||null;
  startRound();
+ return ia;
 }
 function trRun(max){let g=0;while(G.phase!=='end'&&G.phase!=='draft'&&G.phase!=='over'&&g<max){stepGame(STEP);g++}return g}
 // play games; player 0 is the learner when thetaA is given, player 1 is the Hard bot or an older network
 function trEval(thetaA,thetaB,games,lvlB){
  const A=thetaA&&Float32Array.from(thetaA),Bw=thetaB&&Float32Array.from(thetaB),res=[];
  for(const gm of games){
-  trSetup(gm.wa,gm.wb,gm.ca,gm.cb,A,Bw,lvlB);
+  const ia=trSetup(gm.wa,gm.wb,gm.ca,gm.cb,A,Bw,lvlB),ib=1-ia;
   const steps=trRun(60*150);
-  const a=G.fighters[0],b=G.fighters[1],sa=statOf(G.players[0]),sb=statOf(G.players[1]);
-  res.push({win:G.roundWinner===0?1:G.roundWinner===1?-1:0,sa:Math.max(0,a.stocks|0),sb:Math.max(0,b.stocks|0),da:sa.d||0,db:sb.d||0,t:steps/60});
+  const a=G.fighters[ia],b=G.fighters[ib],sa=statOf(G.players[ia]),sb=statOf(G.players[ib]);
+  res.push({win:G.roundWinner===ia?1:G.roundWinner===ib?-1:0,sa:Math.max(0,a.stocks|0),sb:Math.max(0,b.stocks|0),da:sa.d||0,db:sb.d||0,t:steps/60});
  }
  return res;
 }
