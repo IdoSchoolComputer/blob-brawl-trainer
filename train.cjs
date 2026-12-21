@@ -36,7 +36,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   const d=Math.max(-1,Math.min(1,(r.da-r.db)/200));
   return r.win*1+.5*(r.sa-r.sb)/3+.3*d+(r.win>0?.2*(1-r.t/100):0)};
  const sf=path.join(out,'state.json');let S;
- const REV=5; // bump when the network's inputs change: old weights no longer fit, so training starts over
+ const REV=6; // bump when the network's inputs change: old weights no longer fit, so training starts over
  if(fs.existsSync(sf)){try{S=JSON.parse(fs.readFileSync(sf))}catch{S=null}
   if(S&&S.rev!==REV){log('saved state is from an older network layout (rev',S.rev,'), starting over');for(const f of fs.readdirSync(out))if(/^(ck-.*|latest)\.json$/.test(f)||f==='state.json')fs.unlinkSync(path.join(out,f));S=null}
   if(S)log('resumed at',S.elapsed|0,'s gen',S.gen,'stage',S.stage)}
