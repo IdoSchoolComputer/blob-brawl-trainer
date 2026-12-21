@@ -46,7 +46,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   const bc=await pages[0].evaluate(()=>{const {X,Y}=trCollect(40,4);const r=trBC(X,Y,10,11);r.n=X.length;r.groups=GOD.groups;
    // the cloned network is shy: rare buttons (attack, heavy) stay just under the on-threshold, so it hardly ever hits. Lift those two outputs.
    const b3=r.ni*GOD_H1+GOD_H1+GOD_H1*GOD_H2+GOD_H2+GOD_H2*GOD_NO;r.w[b3+5]+=2;r.w[b3+8]+=1;return r});log('samples',bc.n);S.groups=bc.groups;
-  S.theta=bc.w;S.ni=bc.ni;S.elapsed=(Date.now()-t0)/1000;log('imitation done loss',bc.loss.toFixed(3),'ni',bc.ni,'secs',S.elapsed|0);
+  S.theta=bc.w;S.ni=bc.ni;S.elapsed=0; // the training clock (and the 5m, 10m... checkpoint schedule) starts after the imitation step
+  log('imitation done loss',bc.loss.toFixed(3),'ni',bc.ni,'secs',Math.round((Date.now()-t0)/1000));
  }
  const np=S.theta.length;let theta=Float64Array.from(S.theta);
  const adam=S.adam?{m:Float64Array.from(S.adam.m),v:Float64Array.from(S.adam.v),t:S.adam.t}:{m:new Float64Array(np),v:new Float64Array(np),t:0};
