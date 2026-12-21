@@ -34,14 +34,16 @@ function trCollect(games,every){
  const X=[],Y=[],orig=botInput,feat=new Float32Array(512);let tick=0;
  botInput=function(f){
   const inp=orig(f);
+  const mk=()=>[inp.l,inp.r,inp.u,inp.d,inp.jumpHeld||inp.jump,inp.atkHeld||inp.atk,inp.dash,inp.swap,inp.heavyHeld||inp.heavy].map(v=>v?1:0);
   if(f.ko||G.phase!=='fight')return inp;
   let tg=null,bd=1e9;
   for(const g of G.fighters){if(g===f||g.ko||ally(f,g))continue;const d=Math.hypot(g.x-f.x,g.y-f.y);if(d<bd){bd=d;tg=g}}
   if(tg&&++tick%every===0){
    const ni=godFeat(f,tg,feat);
    X.push(Array.from(feat.subarray(0,ni)));
-   Y.push([inp.l,inp.r,inp.u,inp.d,inp.jumpHeld||inp.jump,inp.atkHeld||inp.atk,inp.dash,inp.swap,inp.heavyHeld||inp.heavy].map(v=>v?1:0));
+   Y.push(mk());
   }
+  f.gprev=mk().reduce((a,v,k)=>a|(v?GOD_BITS[k]:0),0); // the network gets the previous step's buttons as inputs (godFeat)
   return inp;
  };
  const rnd=n=>Math.random()*n|0;

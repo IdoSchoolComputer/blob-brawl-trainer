@@ -36,16 +36,30 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   const d=Math.max(-1,Math.min(1,(r.da-r.db)/200));
   return r.win*1+.5*(r.sa-r.sb)/3+.3*d+(r.win>0?.2*(1-r.t/100):0)};
  const sf=path.join(out,'state.json');let S;
- if(fs.existsSync(sf)){S=JSON.parse(fs.readFileSync(sf));log('resumed at',S.elapsed|0,'s gen',S.gen)}
- else{
-  S={elapsed:0,gen:0,done:[],hof:[],adam:null,sigma:.04};
+ const REV=3; // bump when the network's inputs change: old weights no longer fit, so training starts over
+ if(fs.existsSync(sf)){try{S=JSON.parse(fs.readFileSync(sf))}catch{S=null}
+  if(S&&S.rev!==REV){log('saved state is from an older network layout (rev',S.rev,'), starting over');for(const f of fs.readdirSync(out))if(/^(ck-.*|latest)\.json$/.test(f)||f==='state.json')fs.unlinkSync(path.join(out,f));S=null}
+  if(S)log('resumed at',S.elapsed|0,'s gen',S.gen,'stage',S.stage)}
+ if(!S){
+  S={rev:REV,elapsed:0,gen:0,done:[],hof:[],adam:null,sigma:.04,stage:0,ema:0,stageGens:0};
   const t0=Date.now();log('collecting imitation data');
-  const bc=await pages[0].evaluate(()=>{const {X,Y}=trCollect(24,4);const r=trBC(X,Y,6,11);r.n=X.length;r.groups=GOD.groups;return r});log('samples',bc.n);S.groups=bc.groups;
+  const bc=await pages[0].evaluate(()=>{const {X,Y}=trCollect(40,4);const r=trBC(X,Y,10,11);r.n=X.length;r.groups=GOD.groups;
+   // the cloned network is shy: rare buttons (attack, heavy) stay just under the on-threshold, so it hardly ever hits. Lift those two outputs.
+   const b3=r.ni*GOD_H1+GOD_H1+GOD_H1*GOD_H2+GOD_H2+GOD_H2*GOD_NO;r.w[b3+5]+=2;r.w[b3+8]+=1;return r});log('samples',bc.n);S.groups=bc.groups;
   S.theta=bc.w;S.ni=bc.ni;S.elapsed=(Date.now()-t0)/1000;log('imitation done loss',bc.loss.toFixed(3),'ni',bc.ni,'secs',S.elapsed|0);
  }
  const np=S.theta.length;let theta=Float64Array.from(S.theta);
  const adam=S.adam?{m:Float64Array.from(S.adam.m),v:Float64Array.from(S.adam.v),t:S.adam.t}:{m:new Float64Array(np),v:new Float64Array(np),t:0};
- const POP=32,R=6,LR=.01;
+ const POP=32,LR=.01;
+ // live view: every few generations the current weights go to the site (token-protected, one row that is overwritten) so the
+ // Admin page can show them changing during training
+ let liveBusy=false;
+ const live=async(extra)=>{
+  if(liveBusy||!process.env.GOD_UPLOAD_URL||!TOKEN)return;liveBusy=true;
+  try{const body=JSON.stringify({v:3,gen:S.gen,elapsed:Math.round(S.elapsed),stage:S.stage,ni:S.ni,groups:S.groups,w:Array.from(theta,v=>+v.toFixed(3)),...extra});
+   const r=await fetch(process.env.GOD_UPLOAD_URL.replace(/\/+$/,'')+'/api/blob-brawl/god/live',{method:'POST',headers:{Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body});
+   if(!r.ok&&r.status!==429)log('live upload failed:',r.status)}catch(e){log('live upload failed:',e.message)}
+  liveBusy=false};
  const save=()=>{S.theta=Array.from(theta);S.adam={m:Array.from(adam.m),v:Array.from(adam.v),t:adam.t};fs.writeFileSync(sf,JSON.stringify(S))};
  const fl=a=>Array.from(a,v=>+v.toFixed(5));
  const evalVs=async(th,n,hofTh)=>{const per=Math.ceil(n/pages.length);const rs=(await par(pages.map(()=>pg=>ev(pg,fl(th),hofTh||null,rndG(per),2)))).flat();
@@ -76,16 +90,21 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   // schedules: smaller steps and more rounds per candidate as training goes on (less noise, finer tuning)
   const sigma=.05*(.3+.7*Math.exp(-S.elapsed/43200)),lr=LR*(.3+.7*Math.exp(-S.elapsed/86400)),R=6+2*Math.min(5,Math.floor(S.elapsed/21600));
   // opponents: mostly the Hard bot; some earlier versions of itself; some Normal bots while it still loses to Hard (an easier signal)
-  const pr=Math.random();let hofTh=null,lvlB=2,opp='hard';
-  if(pr<((S.lastWin||0)>.5?.05:.2)){lvlB=1;opp='normal'}
-  else if(S.hof.length&&pr<.55){hofTh=S.hof[Math.random()*S.hof.length|0];opp='self'}
+  // curriculum: while it cannot beat the Hard bot it learns against Easy, then Normal, and moves up when it wins more than 60% of its
+  // training games at the current step (a mix of the other levels stays in so nothing is forgotten). From stage 2 it also plays
+  // earlier versions of itself (a league).
+  const pr=Math.random();let hofTh=null,lvlB=2,opp='hard',main=false;
+  const st=S.stage|0,mix=[[[0,.8],[1,.2]],[[1,.7],[2,.2],[0,.1]],[[2,.6],[1,.15]]][st];
+  let acc=0;lvlB=st;for(const [lv,pw] of mix){acc+=pw;if(pr<acc){lvlB=lv;break}}
+  opp=['easy','normal','hard'][lvlB];main=lvlB===st;
+  if(st>=2&&S.hof.length&&pr>=.75){hofTh=S.hof[Math.random()*S.hof.length|0];opp='self';lvlB=2;main=false}
   const eps=Array.from({length:POP},()=>Float64Array.from({length:np},gauss));
   const games=Array.from({length:POP},()=>rndG(R)); // the same games for a candidate and its mirror image
   const jobs=[];
   for(let i=0;i<POP;i++)for(const sg of[1,-1]){
    const th=fl(theta.map((v,k)=>v+sg*sigma*eps[i][k]));
-   jobs.push(pg=>ev(pg,th,hofTh,games[i],lvlB).then(rs=>rs.reduce((a,r)=>a+score(r),0)/rs.length))}
-  const f=await par(jobs);
+   jobs.push(pg=>ev(pg,th,hofTh,games[i],lvlB).then(rs=>({s:rs.reduce((a,r)=>a+score(r),0)/rs.length,w:rs.filter(r=>r.win>0).length/rs.length})))}
+  const fr=await par(jobs),f=fr.map(x=>x.s),genWin=fr.reduce((a,x)=>a+x.w,0)/fr.length;
   // antithetic, centered ranks
   const idxs=Array.from({length:f.length},(_,i)=>i).sort((a,b)=>f[a]-f[b]);const rk=new Array(f.length);idxs.forEach((id,r)=>rk[id]=r/(f.length-1)-.5);
   const grad=new Float64Array(np);
@@ -93,17 +112,20 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   adam.t++;const c1=1-Math.pow(.9,adam.t),c2=1-Math.pow(.999,adam.t);
   for(let k=0;k<np;k++){const g=-grad[k]/(POP*sigma)/2;adam.m[k]=.9*adam.m[k]+.1*g;adam.v[k]=.999*adam.v[k]+.001*g*g;theta[k]-=lr*(adam.m[k]/c1)/(Math.sqrt(adam.v[k]/c2)+1e-8)+1e-5*theta[k]}
   S.gen++;S.elapsed=now();
+  if(main){S.ema=S.gen>1&&S.ema?S.ema*.8+genWin*.2:genWin;S.stageGens=(S.stageGens|0)+1;S.lastWin=S.ema;
+   if(st<2&&S.stageGens>=10&&S.ema>.6){S.stage=st+1;S.stageGens=0;S.ema=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training against',['Easy','Normal','Hard'][S.stage])}}
+  if(S.gen%2===0)live({opp,meanFit:+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),maxFit:+Math.max(...f).toFixed(3),win:+genWin.toFixed(3),ema:+(S.ema||0).toFixed(3),sigma:+sigma.toFixed(4),lr:+lr.toFixed(4)});
   const mean=f.reduce((a,b)=>a+b,0)/f.length;
-  if(S.gen%5===0||S.gen<3)log('gen',S.gen,'meanFit',mean.toFixed(3),'max',Math.max(...f).toFixed(3),'opp',opp,'sigma',sigma.toFixed(3),'R',R);
+  if(S.gen%5===0||S.gen<3)log('gen',S.gen,'meanFit',mean.toFixed(3),'max',Math.max(...f).toFixed(3),'opp',opp,'stage',S.stage,'win',(genWin*100).toFixed(0)+'%','ema',((S.ema||0)*100).toFixed(0)+'%','sigma',sigma.toFixed(3),'R',R);
   if(S.gen%25===0){const e=await evalVs(theta,40);S.lastWin=e.win;log('  vs Hard: win',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2));}
-  if(S.gen%60===0){S.hof.push(fl(theta));if(S.hof.length>10)S.hof.shift()}
+  if(S.gen%40===0&&S.stage>=1){S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift()}
   const marks=MARKS.slice();for(let h=36;h<=24*365;h+=12)marks.push([h*3600,h+'h']);
   for(const [sec,name] of marks)if(S.elapsed>=sec&&!S.done.includes(name)){
    let e=await evalVs(theta,120),ckTh=theta,note='';S.done.push(name);
    // never ship a regression: if the current weights are clearly worse than the best seen so far, ship (and go back to) the best
    if(S.best&&S.best.win>e.win+.05){const eb=await evalVs(Float64Array.from(S.best.theta),120);if(eb.win>e.win){ckTh=Float64Array.from(S.best.theta);e=eb;note=' (best so far, current was worse)';if(S.best.win>e.win+.1)theta=Float64Array.from(S.best.theta)}}
    if(!S.best||e.win>=S.best.win)S.best={win:e.win,theta:Array.from(ckTh)};
-   const ck={v:2,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:128,h2:64,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
+   const ck={v:3,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:128,h2:64,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
    fs.writeFileSync(path.join(out,`ck-${name}.json`),JSON.stringify(ck));fs.writeFileSync(path.join(out,'latest.json'),JSON.stringify(ck));
    if(process.env.GOD_PUBLISH){const d=path.join(PUB,'blob-brawl/god');fs.mkdirSync(d,{recursive:true});for(const n of[`ck-${name}.json`,'latest.json'])fs.copyFileSync(path.join(out,n),path.join(d,n.replace('ck-','')));const ip=path.join(d,'index.json');let idx=[];try{idx=JSON.parse(fs.readFileSync(ip))}catch{}idx=idx.filter(c=>c.stage!==name);idx.push({stage:name,trainSeconds:ck.trainSeconds,gen:ck.gen,win:e.win});fs.writeFileSync(ip,JSON.stringify(idx))}
    log('CHECKPOINT',name+note,'win vs Hard',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2));
