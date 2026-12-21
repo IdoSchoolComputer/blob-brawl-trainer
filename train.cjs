@@ -63,7 +63,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   liveBusy=false};
  const save=()=>{S.theta=Array.from(theta);S.adam={m:Array.from(adam.m),v:Array.from(adam.v),t:adam.t};fs.writeFileSync(sf,JSON.stringify(S))};
  const fl=a=>Array.from(a,v=>+v.toFixed(5));
- const evalVs=async(th,n,hofTh)=>{const per=Math.ceil(n/pages.length);const rs=(await par(pages.map(()=>pg=>ev(pg,fl(th),hofTh||null,rndG(per),2)))).flat();
+ const evalVs=async(th,n,hofTh,lv)=>{const per=Math.ceil(n/pages.length);const rs=(await par(pages.map(()=>pg=>ev(pg,fl(th),hofTh||null,rndG(per),lv===undefined?2:lv)))).flat();
   return {win:rs.filter(r=>r.win>0).length/rs.length,loss:rs.filter(r=>r.win<0).length/rs.length,n:rs.length,stocks:rs.reduce((a,r)=>a+r.sa-r.sb,0)/rs.length}};
  const start=Date.now(),base=S.elapsed;
  const now=()=>base+(Date.now()-start)/1000;
@@ -126,10 +126,11 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
    // never ship a regression: if the current weights are clearly worse than the best seen so far, ship (and go back to) the best
    if(S.best&&S.best.win>e.win+.05){const eb=await evalVs(Float64Array.from(S.best.theta),120);if(eb.win>e.win){ckTh=Float64Array.from(S.best.theta);e=eb;note=' (best so far, current was worse)';if(S.best.win>e.win+.1)theta=Float64Array.from(S.best.theta)}}
    if(!S.best||e.win>=S.best.win)S.best={win:e.win,theta:Array.from(ckTh)};
-   const ck={v:3,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:128,h2:64,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
+   const eE=await evalVs(ckTh,60,null,0),eN=await evalVs(ckTh,60,null,1);
+   const ck={vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:128,h2:64,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
    fs.writeFileSync(path.join(out,`ck-${name}.json`),JSON.stringify(ck));fs.writeFileSync(path.join(out,'latest.json'),JSON.stringify(ck));
    if(process.env.GOD_PUBLISH){const d=path.join(PUB,'blob-brawl/god');fs.mkdirSync(d,{recursive:true});for(const n of[`ck-${name}.json`,'latest.json'])fs.copyFileSync(path.join(out,n),path.join(d,n.replace('ck-','')));const ip=path.join(d,'index.json');let idx=[];try{idx=JSON.parse(fs.readFileSync(ip))}catch{}idx=idx.filter(c=>c.stage!==name);idx.push({stage:name,trainSeconds:ck.trainSeconds,gen:ck.gen,win:e.win});fs.writeFileSync(ip,JSON.stringify(idx))}
-   log('CHECKPOINT',name+note,'win vs Hard',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2));
+   log('CHECKPOINT',name+note,'win vs Hard',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'| vs Easy',(eE.win*100).toFixed(0)+'%','vs Normal',(eN.win*100).toFixed(0)+'%');
    await uploadPending();
   }
   if(S.gen%5===0)save();
