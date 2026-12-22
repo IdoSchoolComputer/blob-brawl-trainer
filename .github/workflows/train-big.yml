@@ -1,5 +1,5 @@
 name: train-big
-# SECOND run: a wider network (256+128 hidden units) trained from zero in secret (state on branch "state-big"). It uploads nothing until it beats the bot on the site
+# SECOND run: a wider network (256+128 hidden units) trained from zero in secret (state on branch "state-big2"). It uploads nothing until it beats the bot on the site
 # (compared every 2 hours from 6h of training); then it publishes itself and disables/cancels the first workflow. Original comment: trains the God bot for 14 days of training time, in chained ~5h40m runs, and uploads each checkpoint
 # to the site. State (weights + training clock) is kept on the orphan branch "state". Public repo = free minutes.
 on:
@@ -23,8 +23,8 @@ jobs:
       - name: Restore state
         run: |
           mkdir -p run
-          if git ls-remote --exit-code --heads origin state-big >/dev/null 2>&1; then
-            git fetch --depth=1 origin state-big && git --work-tree=run checkout FETCH_HEAD -- . && git reset -q
+          if git ls-remote --exit-code --heads origin state-big2 >/dev/null 2>&1; then
+            git fetch --depth=1 origin state-big2 && git --work-tree=run checkout FETCH_HEAD -- . && git reset -q
           else
             # first start: begin as a widened copy of the smaller run's latest state
             mkdir -p init && git fetch --depth=1 origin state && git --work-tree=init checkout FETCH_HEAD -- state.json && git reset -q
@@ -53,7 +53,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # every 30 minutes a copy of the state goes to the "state" branch, so a lost runner costs at most 30 minutes
-          ( while true; do sleep 1800; ./save-state.sh run "${{ github.repository }}" "${{ github.token }}" state-big || true; done ) &
+          ( while true; do sleep 1800; ./save-state.sh run "${{ github.repository }}" "${{ github.token }}" state-big2 || true; done ) &
           SAVER=$!
           trap 'kill $SAVER 2>/dev/null' EXIT
           node train.cjs run 20400 "$(nproc)"
@@ -61,9 +61,9 @@ jobs:
         if: always() && steps.fin.outputs.done == 'false'
         run: |
           cd run && rm -rf .git
-          git init -q -b state-big && git config user.name "trainer" && git config user.email "trainer@users.noreply.github.com"
+          git init -q -b state-big2 && git config user.name "trainer" && git config user.email "trainer@users.noreply.github.com"
           git add -A && git commit -qm "state $(date -u +%FT%TZ)"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" state-big
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" state-big2
       - name: Start the next run
         if: steps.fin.outputs.done == 'false'
         env: { GH_TOKEN: "${{ github.token }}" }
