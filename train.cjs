@@ -152,7 +152,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
      if(eb.win>=e.win-.02){theta=Float64Array.from(w1);adam.m.fill(0);adam.v.fill(0)}}catch(err){log('  refresh failed:',err.message)}}}
   if(S.gen%(S.stage>=3?25:40)===0&&S.stage>=1){S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift()}
   const marks=MARKS.slice();for(let h=36;h<=24*365;h+=12)marks.push([h*3600,h+'h']);
-  if(TAKE&&!S.took)for(let h=8;h<36;h+=2)if(!marks.some(m=>m[1]===h+'h'))marks.push([h*3600,h+'h']); // the hidden run is compared with the public one every 2 hours from 6h on
+  if(TAKE&&!S.took)for(let m=90;m<36*60;m+=30)if(!marks.some(k=>k[0]===m*60))marks.push([m*60,m%60===0?m/60+'h':m+'m']); // the hidden run is compared with the public one every 30 minutes from 1h30m on
   for(const [sec,name] of marks)if(S.elapsed>=sec&&!S.done.includes(name)){
    let e=await evalVs(theta,120),ckTh=theta,note='';S.done.push(name);
    // never ship a regression: if the current weights are clearly worse than the best seen so far, ship (and go back to) the best
@@ -163,11 +163,12 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
    fs.writeFileSync(path.join(out,`ck-${name}.json`),JSON.stringify(ck));fs.writeFileSync(path.join(out,'latest.json'),JSON.stringify(ck));
    if(process.env.GOD_PUBLISH){const d=path.join(PUB,'blob-brawl/god');fs.mkdirSync(d,{recursive:true});for(const n of[`ck-${name}.json`,'latest.json'])fs.copyFileSync(path.join(out,n),path.join(d,n.replace('ck-','')));const ip=path.join(d,'index.json');let idx=[];try{idx=JSON.parse(fs.readFileSync(ip))}catch{}idx=idx.filter(c=>c.stage!==name);idx.push({stage:name,trainSeconds:ck.trainSeconds,gen:ck.gen,win:e.win});fs.writeFileSync(ip,JSON.stringify(idx))}
    log('CHECKPOINT',name+note,'win vs Hard',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'| vs Easy',(eE.win*100).toFixed(0)+'%','vs Normal',(eN.win*100).toFixed(0)+'%');
-   if(TAKE&&!S.took&&sec>=21600){
+   if(TAKE&&!S.took&&sec>=5400){
     // is the hidden run better than the bot on the site? Its win rate against Hard (320 games in all) must beat the public checkpoint's by 3 points
-    try{const e2=await evalVs(ckTh,200),big=(e.win*120+e2.win*200)/320;
-     const list=await fetch(process.env.GOD_UPLOAD_URL.replace(/\/+$/,'')+'/api/blob-brawl/god').then(r=>r.json());
+    try{const list=await fetch(process.env.GOD_UPLOAD_URL.replace(/\/+$/,'')+'/api/blob-brawl/god').then(r=>r.json());
      const cur=list.filter(c=>c.win!=null).sort((a,b)=>b.trainSeconds-a.trainSeconds)[0];
+     if(cur&&e.win<cur.win-.15){log('TAKEOVER CHECK: hidden run',(e.win*100).toFixed(0)+'% vs Hard, public bot',(cur.win*100).toFixed(0)+'% - too far behind, skipping the long test');await uploadPending();continue}
+     const e2=await evalVs(ckTh,200),big=(e.win*120+e2.win*200)/320;
      log('TAKEOVER CHECK: hidden run',(big*100).toFixed(0)+'% vs Hard, public bot',cur?(cur.win*100).toFixed(0)+'% ('+cur.stage+')':'none');
      if(!cur||big>=cur.win+.03){S.took=true;log('TAKEOVER: the hidden run is better, publishing it');await uploadPending();stopOld()}}
     catch(err){log('takeover check failed:',err.message)}}

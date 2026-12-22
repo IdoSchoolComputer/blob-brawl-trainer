@@ -45,6 +45,7 @@ jobs:
           GOD_H2: "128"
           GOD_REV: "7"
           GOD_TAKEOVER: "1"
+          GOD_POP: "32"
           GH_TOKEN: ${{ github.token }}
         run: |
           # every 30 minutes a copy of the state goes to the "state" branch, so a lost runner costs at most 30 minutes
