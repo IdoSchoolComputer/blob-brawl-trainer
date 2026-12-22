@@ -35,7 +35,9 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  const score=r=>{ // fitness of a finished round for the learner
   const d=Math.max(-1,Math.min(1,(r.da-r.db)/200));
   // small penalties for doing nothing: pressing no button at all, and long stretches (8 s+) without dealing any damage
-  return r.win*1+.5*(r.sa-r.sb)/3+.3*d+(r.win>0?.2*(1-r.t/100):0)-.15*(r.idle||0)-.1*(r.passive||0)};
+  return r.win*1+.5*(r.sa-r.sb)/3+.3*d+(r.win>0?.2*(1-r.t/100):0)-.15*(r.idle||0)-.1*(r.passive||0)
+   // button mashing: the scripted Hard bot presses hit on 3.5% of steps and dash on 1.4%; going well beyond that costs a little
+   -.4*Math.max(0,(r.pa||0)-.08)-.6*Math.max(0,(r.pd||0)-.04)};
  const sf=path.join(out,'state.json');let S;
  const REV=6; // bump when the network's inputs change: old weights no longer fit, so training starts over
  if(fs.existsSync(sf)){try{S=JSON.parse(fs.readFileSync(sf))}catch{S=null}
@@ -116,7 +118,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   for(let k=0;k<np;k++){const g=-grad[k]/(POP*sigma)/2;adam.m[k]=.9*adam.m[k]+.1*g;adam.v[k]=.999*adam.v[k]+.001*g*g;theta[k]-=lr*(adam.m[k]/c1)/(Math.sqrt(adam.v[k]/c2)+1e-8)+1e-5*theta[k]}
   S.gen++;S.elapsed=now();
   if(main){S.ema=S.gen>1&&S.ema?S.ema*.8+genWin*.2:genWin;S.stageGens=(S.stageGens|0)+1;S.lastWin=S.ema;
-   if(st<3&&S.stageGens>=10&&S.ema>.6){S.stage=st+1;S.stageGens=0;S.ema=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training against',['Easy','Normal','Hard','its own earlier versions (league)'][S.stage])}}
+   // the smoothed win rate is measured with randomly perturbed copies, about 8 points below the real network, so the step up from Hard needs less (.45)
+   if(st<3&&S.stageGens>=10&&S.ema>(st===2?.45:.6)){S.stage=st+1;S.stageGens=0;S.ema=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training against',['Easy','Normal','Hard','its own earlier versions (league)'][S.stage])}}
   (S.hist=S.hist||[]).push([S.gen,+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),+Math.max(...f).toFixed(3),+genWin.toFixed(3),+(S.ema||0).toFixed(3),S.stage|0]); // [gen, mean fitness, best fitness, win rate, smoothed win rate, step] for the Admin progress graph
   if(S.hist.length>1500)S.hist=S.hist.filter((_,i)=>i%2===0||i>S.hist.length-300);
   if(S.gen%2===0)live({opp,meanFit:+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),maxFit:+Math.max(...f).toFixed(3),win:+genWin.toFixed(3),ema:+(S.ema||0).toFixed(3),sigma:+sigma.toFixed(4),lr:+lr.toFixed(4)});
