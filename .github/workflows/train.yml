@@ -40,7 +40,12 @@ jobs:
           GOD_GAME_URL: ${{ vars.SITE_URL || 'https://alon.gensh.workers.dev' }}
           GOD_UPLOAD_URL: ${{ vars.SITE_URL || 'https://alon.gensh.workers.dev' }}
           GOD_TOTAL: "1209600"
-        run: node train.cjs run 20400 "$(nproc)"
+        run: |
+          # every 30 minutes a copy of the state goes to the "state" branch, so a lost runner costs at most 30 minutes
+          ( while true; do sleep 1800; ./save-state.sh run "${{ github.repository }}" "${{ github.token }}" || true; done ) &
+          SAVER=$!
+          trap 'kill $SAVER 2>/dev/null' EXIT
+          node train.cjs run 20400 "$(nproc)"
       - name: Save state
         if: always() && steps.fin.outputs.done == 'false'
         run: |

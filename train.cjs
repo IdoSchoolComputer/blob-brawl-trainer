@@ -98,10 +98,10 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   // training games at the current step (a mix of the other levels stays in so nothing is forgotten). From stage 2 it also plays
   // earlier versions of itself (a league).
   const pr=Math.random();let hofTh=null,lvlB=2,opp='hard',main=false;
-  const st=S.stage|0,mix=[[[0,.8],[1,.2]],[[1,.7],[2,.2],[0,.1]],[[2,.6],[1,.15]],[[2,.3],[1,.1]]][st];
+  const st=S.stage|0,mix=[[[0,.8],[1,.2]],[[1,.7],[2,.2],[0,.1]],[[2,.6],[1,.15]],[[2,.5],[1,.15]]][st];
   let acc=0;lvlB=Math.min(st,2);for(const [lv,pw] of mix){acc+=pw;if(pr<acc){lvlB=lv;break}}
   opp=['easy','normal','hard'][lvlB];main=lvlB===st;
-  // stage 3 (after it beats Hard): mostly its own earlier versions, with Hard and Normal games kept in so it does not forget how to beat them
+  // stage 3 (after it beats Hard): 35% its own earlier versions, 50% Hard and 15% Normal, so it keeps what it learned against the scripted bots
   if(st>=2&&S.hof.length&&pr>=acc){hofTh=S.hof[Math.random()*S.hof.length|0];opp='self';lvlB=2;main=false}
   const eps=Array.from({length:POP},()=>Float64Array.from({length:np},gauss));
   const games=Array.from({length:POP},()=>rndG(R)); // the same games for a candidate and its mirror image
@@ -125,7 +125,13 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   if(S.gen%2===0)live({opp,meanFit:+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),maxFit:+Math.max(...f).toFixed(3),win:+genWin.toFixed(3),ema:+(S.ema||0).toFixed(3),sigma:+sigma.toFixed(4),lr:+lr.toFixed(4)});
   const mean=f.reduce((a,b)=>a+b,0)/f.length;
   if(S.gen%5===0||S.gen<3)log('gen',S.gen,'meanFit',mean.toFixed(3),'max',Math.max(...f).toFixed(3),'opp',opp,'stage',S.stage,'win',(genWin*100).toFixed(0)+'%','ema',((S.ema||0)*100).toFixed(0)+'%','sigma',sigma.toFixed(3),'R',R);
-  if(S.gen%25===0){const e=await evalVs(theta,40);S.lastWin=e.win;log('  vs Hard: win',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2));}
+  if(S.gen%25===0){let e=await evalVs(theta,100);S.lastWin=e.win;log('  vs Hard: win',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'(100 games)');
+   // guard against forgetting: track the best weights seen against Hard; if a check falls more than 10 points below it AND a second check agrees, go back to the best
+   if(!S.gbest&&S.best)S.gbest={win:S.best.win,theta:S.best.theta};
+   if(S.gbest&&e.win<S.gbest.win-.1){const e2=await evalVs(theta,100),avg=(e.win+e2.win)/2;log('  guard: second check',(e2.win*100).toFixed(0)+'%, average',(avg*100).toFixed(0)+'% vs best',(S.gbest.win*100).toFixed(0)+'%');
+    if(avg<S.gbest.win-.1){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);S.restores=(S.restores||0)+1;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,win:avg}}
+   // the best is only replaced by a clearly better one, so one lucky check does not become the target
+   if(!S.gbest||e.win>S.gbest.win+.03)S.gbest={win:e.win,theta:Array.from(theta)};}
   if(S.gen%(S.stage>=3?25:40)===0&&S.stage>=1){S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift()}
   const marks=MARKS.slice();for(let h=36;h<=24*365;h+=12)marks.push([h*3600,h+'h']);
   for(const [sec,name] of marks)if(S.elapsed>=sec&&!S.done.includes(name)){
