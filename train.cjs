@@ -127,7 +127,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   // training games at the current step (a mix of the other levels stays in so nothing is forgotten). From stage 2 it also plays
   // earlier versions of itself (a league).
   const pr=Math.random();let hofTh=null,lvlB=2,opp='hard',main=false;
-  const st=S.stage|0,mix=[[[0,.8],[1,.2]],[[1,.7],[2,.2],[0,.1]],[[2,.6],[1,.15]],[[2,.5],[1,.15]],[[2,.75],[1,.1]]][st];
+  const st=S.stage|0,mix=[[[0,.8],[1,.2]],[[1,.7],[2,.2],[0,.1]],[[2,.6],[1,.15]],[[2,.5],[1,.15]],[[2,.6],[1,.25]]][st];
   let acc=0;lvlB=Math.min(st,2);for(const [lv,pw] of mix){acc+=pw;if(pr<acc){lvlB=lv;break}}
   opp=['easy','normal','hard'][lvlB];main=lvlB===st;
   // stage 3 (after it beats Hard): 35% its own earlier versions, 50% Hard and 15% Normal, so it keeps what it learned against the scripted bots
@@ -158,13 +158,17 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   if(S.gen%2===0)live({opp,meanFit:+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),maxFit:+Math.max(...f).toFixed(3),win:+genWin.toFixed(3),ema:+(S.ema||0).toFixed(3),sigma:+sigma.toFixed(4),lr:+lr.toFixed(4)});
   const mean=f.reduce((a,b)=>a+b,0)/f.length;
   if(S.gen%5===0||S.gen<3)log('gen',S.gen,'meanFit',mean.toFixed(3),'max',Math.max(...f).toFixed(3),'opp',opp,'stage',S.stage,'win',(genWin*100).toFixed(0)+'%','ema',((S.ema||0)*100).toFixed(0)+'%','sigma',sigma.toFixed(3),'R',R);
-  if(S.gen%40===0){let e=await evalVs(theta,100);S.lastWin=e.win;log('  vs Hard: win',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'(100 games)');
-   // guard against forgetting: track the best weights seen against Hard; if a check falls more than 10 points below it AND a second check agrees, go back to the best
+  if(S.gen%40===0){
+   // one check = 100 games against Hard and 60 against Normal; c is the combined number the guard watches (60% Hard, 40% Normal)
+   const chk=async()=>{const h=await evalVs(theta,100),n=await evalVs(theta,60,null,1);return {...h,n:n.win,c:.6*h.win+.4*n.win}};
+   let e=await chk();S.lastWin=e.win;log('  vs Hard: win',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'(100 games), vs Normal',(e.n*100).toFixed(0)+'% (60 games)');
+   // guard against forgetting: track the best weights seen; if a check falls more than 8 points (combined) below it AND a second check agrees, go back to the best
    if(!S.gbest&&S.best)S.gbest={win:S.best.win,theta:S.best.theta};
-   if(S.gbest&&e.win<S.gbest.win-.1){const e2=await evalVs(theta,100),avg=(e.win+e2.win)/2;log('  guard: second check',(e2.win*100).toFixed(0)+'%, average',(avg*100).toFixed(0)+'% vs best',(S.gbest.win*100).toFixed(0)+'%');
-    if(avg<S.gbest.win-.1){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);S.restores=(S.restores||0)+1;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,win:avg}}
+   if(S.gbest&&S.gbest.c==null)S.gbest.c=.6*S.gbest.win+.4*.7;
+   if(S.gbest&&e.c<S.gbest.c-.08){const e2=await chk(),avg=(e.c+e2.c)/2;log('  guard: second check Hard',(e2.win*100).toFixed(0)+'%, Normal',(e2.n*100).toFixed(0)+'%, combined average',(avg*100).toFixed(0)+'% vs best',(S.gbest.c*100).toFixed(0)+'%');
+    if(avg<S.gbest.c-.08){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);S.restores=(S.restores||0)+1;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,c:avg,win:(e.win+e2.win)/2}}
    // the best is only replaced by a clearly better one, so one lucky check does not become the target
-   if(!S.gbest||e.win>S.gbest.win+.03){S.gbest={win:e.win,theta:Array.from(theta)};S.gbestGen=S.gen}
+   if(!S.gbest||e.c>S.gbest.c+.03){S.gbest={win:e.win,c:e.c,theta:Array.from(theta)};S.gbestGen=S.gen}
    // learn from its own wins (from step 4 on, every 3rd check): a very small nudge towards the moves of games it won against Hard,
    // kept only if the 100-game win rate against Hard does not drop by more than 2 points
    if(S.stage>=3&&S.gen%120===0){try{
@@ -180,11 +184,14 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   if(TAKE&&S.took)for(let h=15;h<=336;h+=3)if(!marks.some(k=>k[0]===h*3600))marks.push([h*3600,h+'h']); // once public: a checkpoint every 3 hours of training so the site follows
   if(TAKE&&!S.took)for(let m=90;m<36*60;m+=30)if(!marks.some(k=>k[0]===m*60))marks.push([m*60,m%60===0?m/60+'h':m+'m']); // the hidden run is compared with the public one every 30 minutes from 1h30m on
   for(const [sec,name] of marks)if(S.elapsed>=sec&&sec>(S.doneBelow||0)&&!S.done.includes(name)){
-   let e=await evalVs(theta,120),ckTh=theta,note='';S.done.push(name);
-   // never ship a regression: if the current weights are clearly worse than the best seen so far, ship (and go back to) the best
-   if(S.best&&S.best.win>e.win+.05){const eb=await evalVs(Float64Array.from(S.best.theta),120);if(eb.win>e.win){ckTh=Float64Array.from(S.best.theta);e=eb;note=' (best so far, current was worse)';if(S.best.win>e.win+.1)theta=Float64Array.from(S.best.theta)}}
-   if(!S.best||e.win>=S.best.win)S.best={win:e.win,theta:Array.from(ckTh)};
-   const eE=await evalVs(ckTh,60,null,0),eN=await evalVs(ckTh,60,null,1);
+   let e=await evalVs(theta,120),eN=await evalVs(theta,60,null,1),ckTh=theta,note='';S.done.push(name);
+   // never ship a regression: judged on the combined number (60% Hard, 40% Normal). If the current weights are clearly worse than the best
+   // seen so far, ship (and go back to) the best. A best from before Normal was tracked counts as 70% against Normal.
+   const comb=(h,n)=>.6*h+.4*n,bestC=()=>S.best?(S.best.c!=null?S.best.c:comb(S.best.win,.7)):-1;
+   if(S.best&&bestC()>comb(e.win,eN.win)+.04){const eb=await evalVs(Float64Array.from(S.best.theta),120),nb=await evalVs(Float64Array.from(S.best.theta),60,null,1);
+    if(comb(eb.win,nb.win)>comb(e.win,eN.win)){const gap=bestC()-comb(e.win,eN.win);ckTh=Float64Array.from(S.best.theta);e=eb;eN=nb;note=' (best so far, current was worse)';if(gap>.08)theta=Float64Array.from(S.best.theta)}}
+   if(!S.best||comb(e.win,eN.win)>=bestC())S.best={win:e.win,c:comb(e.win,eN.win),theta:Array.from(ckTh)};
+   const eE=await evalVs(ckTh,60,null,0);
    const ck={rev:REV,vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:H1,h2:H2,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
    fs.writeFileSync(path.join(out,`ck-${name}.json`),JSON.stringify(ck));fs.writeFileSync(path.join(out,'latest.json'),JSON.stringify(ck));
    if(process.env.GOD_PUBLISH){const d=path.join(PUB,'blob-brawl/god');fs.mkdirSync(d,{recursive:true});for(const n of[`ck-${name}.json`,'latest.json'])fs.copyFileSync(path.join(out,n),path.join(d,n.replace('ck-','')));const ip=path.join(d,'index.json');let idx=[];try{idx=JSON.parse(fs.readFileSync(ip))}catch{}idx=idx.filter(c=>c.stage!==name);idx.push({stage:name,trainSeconds:ck.trainSeconds,gen:ck.gen,win:e.win});fs.writeFileSync(ip,JSON.stringify(idx))}
