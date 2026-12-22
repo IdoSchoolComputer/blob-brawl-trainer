@@ -1,0 +1,309 @@
+18:16:41 collecting imitation data
+18:17:23 samples 36416
+18:17:23 imitation done loss 1.483 ni 225 secs 42
+18:18:07 gen 1 meanFit -1.604 max -1.043 opp hard sigma 0.050 R 6
+18:18:48 gen 2 meanFit -1.566 max -1.081 opp hard sigma 0.050 R 6
+18:20:56 gen 5 meanFit -1.563 max -1.054 opp hard sigma 0.050 R 6
+18:22:28 CHECKPOINT 5m win vs Hard 3% loss 94% stockDiff -2.49
+18:22:29 uploaded 5m
+18:24:31 gen 10 meanFit -1.594 max -1.159 opp hard sigma 0.050 R 6
+18:27:30 CHECKPOINT 10m win vs Hard 0% loss 98% stockDiff -2.68
+18:27:31 uploaded 10m
+18:28:13 gen 15 meanFit -1.548 max -0.821 opp hard sigma 0.049 R 6
+18:31:39 gen 20 meanFit -1.559 max -1.019 opp hard sigma 0.049 R 6
+18:35:11 gen 25 meanFit -1.525 max -1.041 opp hard sigma 0.049 R 6
+18:35:16   vs Hard: win 0% loss 100% stockDiff -2.65
+18:38:53 gen 30 meanFit -1.517 max -1.095 opp hard sigma 0.049 R 6
+18:42:33 gen 35 meanFit -1.524 max -1.022 opp hard sigma 0.049 R 6
+18:46:09 gen 40 meanFit -1.509 max -0.864 opp hard sigma 0.049 R 6
+18:47:05 CHECKPOINT 30m win vs Hard 2% loss 98% stockDiff -2.48
+18:47:06 uploaded 30m
+18:49:58 gen 45 meanFit -1.449 max -0.383 opp hard sigma 0.048 R 6
+18:53:42 gen 50 meanFit -1.507 max -0.703 opp hard sigma 0.048 R 6
+18:53:46   vs Hard: win 0% loss 100% stockDiff -2.58
+18:57:27 gen 55 meanFit -1.484 max -0.797 opp hard sigma 0.048 R 6
+19:01:00 gen 60 meanFit -1.381 max -0.535 opp hard sigma 0.048 R 6
+19:06:01 gen 65 meanFit -1.390 max -0.604 opp hard sigma 0.048 R 6
+19:13:34 gen 70 meanFit 0.170 max 1.217 opp self sigma 0.047 R 6
+19:17:27 CHECKPOINT 60m win vs Hard 4% loss 93% stockDiff -2.25
+19:17:28 uploaded 60m
+19:19:01 gen 75 meanFit -1.273 max -0.143 opp normal sigma 0.047 R 6
+19:19:06   vs Hard: win 5% loss 88% stockDiff -2.13
+19:24:11 gen 80 meanFit -1.322 max -0.633 opp hard sigma 0.047 R 6
+19:29:31 gen 85 meanFit 0.224 max 1.316 opp self sigma 0.047 R 6
+19:36:53 saved state is from an older network layout (rev  ), starting over
+19:36:53 collecting imitation data
+19:38:18 samples 65289
+19:38:18 imitation done loss 0.826 ni 241 secs 86
+19:38:48 gen 1 meanFit -1.528 max -0.674 opp normal stage 0 win 2% ema 0% sigma 0.050 R 6
+19:39:14 gen 2 meanFit -1.522 max -0.632 opp normal stage 0 win 2% ema 0% sigma 0.050 R 6
+19:40:31 gen 5 meanFit -1.452 max -0.607 opp normal stage 0 win 4% ema 6% sigma 0.050 R 6
+19:42:49 gen 10 meanFit -1.444 max -0.726 opp normal stage 0 win 3% ema 9% sigma 0.050 R 6
+19:43:51 CHECKPOINT 5m win vs Hard 1% loss 95% stockDiff -2.37
+19:43:52 uploaded 5m
+19:45:16 gen 15 meanFit -0.994 max -0.265 opp easy stage 0 win 15% ema 12% sigma 0.050 R 6
+19:47:34 gen 20 meanFit -1.423 max -0.505 opp normal stage 0 win 4% ema 14% sigma 0.050 R 6
+19:48:35 CHECKPOINT 10m win vs Hard 3% loss 93% stockDiff -2.34
+19:48:36 uploaded 10m
+19:49:53 gen 25 meanFit -0.749 max 0.278 opp easy stage 0 win 22% ema 17% sigma 0.049 R 6
+19:49:55   vs Hard: win 0% loss 98% stockDiff -2.45
+19:52:03 gen 30 meanFit -1.408 max -0.774 opp normal stage 0 win 4% ema 19% sigma 0.049 R 6
+19:56:15 resumed at 824 s gen 30 stage 0
+19:59:43 gen 35 meanFit -0.514 max 0.720 opp easy stage 0 win 29% ema 24% sigma 0.049 R 6
+20:03:03 gen 40 meanFit -0.341 max 0.746 opp easy stage 0 win 35% ema 30% sigma 0.049 R 6
+20:06:52 saved state is from an older network layout (rev 3 ), starting over
+20:06:52 collecting imitation data
+20:07:57 samples 76714
+20:07:57 imitation done loss 0.766 ni 241 secs 65
+20:08:19 gen 1 meanFit -1.313 max -0.465 opp easy stage 0 win 7% ema 7% sigma 0.050 R 6
+20:08:39 gen 2 meanFit -1.311 max -0.329 opp easy stage 0 win 6% ema 7% sigma 0.050 R 6
+20:09:41 gen 5 meanFit -1.275 max -0.150 opp easy stage 0 win 8% ema 7% sigma 0.050 R 6
+20:11:24 gen 10 meanFit -1.107 max -0.172 opp easy stage 0 win 11% ema 8% sigma 0.050 R 6
+20:13:37 saved state is from an older network layout (rev 4 ), starting over
+20:13:37 collecting imitation data
+20:14:42 samples 71377
+20:14:42 imitation done loss 0.804 ni 241 secs 65
+20:15:04 gen 1 meanFit -1.527 max -1.031 opp normal stage 0 win 2% ema 0% sigma 0.050 R 6
+20:15:26 gen 2 meanFit -1.292 max -0.242 opp easy stage 0 win 6% ema 6% sigma 0.050 R 6
+20:16:24 gen 5 meanFit -1.245 max -0.385 opp easy stage 0 win 7% ema 6% sigma 0.050 R 6
+20:18:03 gen 10 meanFit -1.220 max -0.187 opp easy stage 0 win 8% ema 8% sigma 0.050 R 6
+20:19:37 gen 15 meanFit -1.225 max -0.032 opp easy stage 0 win 7% ema 8% sigma 0.050 R 6
+20:20:07 CHECKPOINT 5m win vs Hard 5% loss 92% stockDiff -2.26 | vs Easy 2% vs Normal 12%
+20:20:08 uploaded 5m
+20:21:21 gen 20 meanFit -1.166 max -0.123 opp easy stage 0 win 9% ema 9% sigma 0.050 R 6
+20:22:53 gen 25 meanFit -1.020 max -0.076 opp easy stage 0 win 13% ema 11% sigma 0.050 R 6
+20:22:55   vs Hard: win 5% loss 90% stockDiff -2.10
+20:24:32 gen 30 meanFit -0.974 max 0.232 opp easy stage 0 win 14% ema 12% sigma 0.050 R 6
+20:25:03 CHECKPOINT 10m win vs Hard 8% loss 84% stockDiff -1.98 | vs Easy 13% vs Normal 8%
+20:25:05 uploaded 10m
+20:26:25 gen 35 meanFit -0.953 max 0.778 opp easy stage 0 win 15% ema 14% sigma 0.049 R 6
+20:28:12 gen 40 meanFit -0.930 max 0.385 opp easy stage 0 win 15% ema 14% sigma 0.049 R 6
+20:29:59 gen 45 meanFit -0.932 max 0.042 opp easy stage 0 win 15% ema 16% sigma 0.049 R 6
+20:31:48 gen 50 meanFit -0.828 max 0.369 opp easy stage 0 win 19% ema 17% sigma 0.049 R 6
+20:31:50   vs Hard: win 18% loss 78% stockDiff -1.77
+20:33:38 gen 55 meanFit -0.721 max 0.836 opp easy stage 0 win 23% ema 20% sigma 0.049 R 6
+20:35:27 gen 60 meanFit -1.060 max 0.270 opp normal stage 0 win 14% ema 21% sigma 0.049 R 6
+20:37:19 gen 65 meanFit -0.679 max 0.938 opp easy stage 0 win 22% ema 22% sigma 0.049 R 6
+20:39:16 gen 70 meanFit -0.610 max 1.359 opp easy stage 0 win 26% ema 24% sigma 0.049 R 6
+20:41:17 gen 75 meanFit -0.486 max 0.868 opp easy stage 0 win 31% ema 25% sigma 0.049 R 6
+20:41:20   vs Hard: win 25% loss 57% stockDiff -0.90
+20:43:20 gen 80 meanFit -0.563 max 0.952 opp easy stage 0 win 27% ema 25% sigma 0.049 R 6
+20:45:16 CHECKPOINT 30m win vs Hard 25% loss 65% stockDiff -1.13 | vs Easy 27% vs Normal 12%
+20:45:18 uploaded 30m
+20:45:43 gen 85 meanFit -0.463 max 0.984 opp easy stage 0 win 28% ema 28% sigma 0.049 R 6
+20:47:51 gen 90 meanFit -0.427 max 0.816 opp easy stage 0 win 30% ema 28% sigma 0.048 R 6
+20:49:51 gen 95 meanFit -0.976 max 0.567 opp normal stage 0 win 16% ema 29% sigma 0.048 R 6
+20:51:49 gen 100 meanFit -0.307 max 0.824 opp easy stage 0 win 35% ema 30% sigma 0.048 R 6
+20:51:52   vs Hard: win 15% loss 80% stockDiff -1.75
+20:53:53 gen 105 meanFit -0.337 max 1.166 opp easy stage 0 win 34% ema 33% sigma 0.048 R 6
+20:55:58 gen 110 meanFit -0.124 max 1.130 opp easy stage 0 win 41% ema 36% sigma 0.048 R 6
+20:57:58 gen 115 meanFit -0.996 max -0.090 opp normal stage 0 win 15% ema 37% sigma 0.048 R 6
+20:59:53 saved state is from an older network layout (rev 5 ), starting over
+20:59:53 collecting imitation data
+21:01:29 samples 67900
+21:01:29 imitation done loss 1.170 ni 237 secs 96
+21:01:59 gen 1 meanFit -1.376 max -0.484 opp easy stage 0 win 4% ema 4% sigma 0.050 R 6
+21:02:28 gen 2 meanFit -1.301 max -0.204 opp easy stage 0 win 7% ema 5% sigma 0.050 R 6
+21:03:54 gen 5 meanFit -1.133 max -0.399 opp easy stage 0 win 11% ema 8% sigma 0.050 R 6
+21:06:18 gen 10 meanFit -0.909 max 0.042 opp easy stage 0 win 18% ema 13% sigma 0.050 R 6
+21:07:02 CHECKPOINT 5m win vs Hard 6% loss 94% stockDiff -2.18 | vs Easy 27% vs Normal 5%
+21:07:03 uploaded 5m
+21:09:02 gen 15 meanFit -0.565 max 0.771 opp easy stage 0 win 28% ema 21% sigma 0.050 R 6
+21:11:25 gen 20 meanFit -0.460 max 1.415 opp easy stage 0 win 32% ema 28% sigma 0.050 R 6
+21:12:11 CHECKPOINT 10m win vs Hard 7% loss 93% stockDiff -2.01 | vs Easy 33% vs Normal 10%
+21:12:12 uploaded 10m
+21:14:11 gen 25 meanFit -0.181 max 1.341 opp easy stage 0 win 41% ema 34% sigma 0.049 R 6
+21:14:14   vs Hard: win 5% loss 90% stockDiff -2.00
+21:16:43 gen 30 meanFit 0.035 max 1.424 opp easy stage 0 win 48% ema 41% sigma 0.049 R 6
+21:18:12 resumed at 913 s gen 30 stage 0
+21:21:44 resumed at 913 s gen 30 stage 0
+21:25:07 gen 35 meanFit 0.052 max 1.527 opp easy stage 0 win 50% ema 46% sigma 0.049 R 6
+21:28:24 gen 40 meanFit -0.939 max 0.096 opp normal stage 0 win 20% ema 50% sigma 0.049 R 6
+21:31:42 gen 45 meanFit 0.253 max 1.534 opp easy stage 0 win 57% ema 54% sigma 0.049 R 6
+21:35:02 gen 50 meanFit -0.769 max 0.084 opp normal stage 0 win 24% ema 55% sigma 0.049 R 6
+21:35:07   vs Hard: win 5% loss 95% stockDiff -2.17
+21:37:29 CHECKPOINT 30m win vs Hard 13% loss 86% stockDiff -1.68 | vs Easy 65% vs Normal 37%
+21:37:30 uploaded 30m
+21:38:50 gen 55 meanFit 0.391 max 1.531 opp easy stage 0 win 60% ema 59% sigma 0.048 R 6
+21:40:10 CURRICULUM: now training against Normal
+21:42:07 gen 60 meanFit 0.551 max 1.772 opp easy stage 1 win 65% ema 22% sigma 0.048 R 6
+21:45:25 gen 65 meanFit -0.607 max 0.584 opp normal stage 1 win 30% ema 25% sigma 0.048 R 6
+21:48:46 gen 70 meanFit -0.485 max 0.989 opp normal stage 1 win 33% ema 29% sigma 0.048 R 6
+21:52:11 gen 75 meanFit -0.508 max 0.519 opp normal stage 1 win 33% ema 32% sigma 0.048 R 6
+21:52:16   vs Hard: win 20% loss 80% stockDiff -1.38
+21:55:38 gen 80 meanFit -0.885 max 0.356 opp hard stage 1 win 21% ema 33% sigma 0.048 R 6
+21:59:04 gen 85 meanFit -0.205 max 1.379 opp normal stage 1 win 42% ema 37% sigma 0.048 R 6
+22:02:27 gen 90 meanFit -0.197 max 0.970 opp normal stage 1 win 42% ema 39% sigma 0.047 R 6
+22:05:51 gen 95 meanFit -0.151 max 1.075 opp normal stage 1 win 45% ema 41% sigma 0.047 R 6
+22:06:56 CHECKPOINT 60m win vs Hard 33% loss 67% stockDiff -0.67 | vs Easy 68% vs Normal 48%
+22:06:57 uploaded 60m
+22:09:38 gen 100 meanFit -0.257 max 0.977 opp normal stage 1 win 41% ema 41% sigma 0.047 R 6
+22:09:43   vs Hard: win 28% loss 73% stockDiff -1.00
+22:13:06 gen 105 meanFit -0.082 max 1.054 opp normal stage 1 win 47% ema 42% sigma 0.047 R 6
+22:16:26 gen 110 meanFit 0.045 max 1.368 opp normal stage 1 win 51% ema 44% sigma 0.047 R 6
+22:19:52 gen 115 meanFit -0.141 max 0.959 opp normal stage 1 win 45% ema 45% sigma 0.047 R 6
+22:23:18 gen 120 meanFit -0.083 max 1.388 opp normal stage 1 win 46% ema 47% sigma 0.046 R 6
+22:26:47 gen 125 meanFit -0.173 max 0.979 opp normal stage 1 win 43% ema 47% sigma 0.046 R 6
+22:26:52   vs Hard: win 35% loss 65% stockDiff -0.60
+22:30:25 gen 130 meanFit 0.042 max 1.333 opp normal stage 1 win 51% ema 49% sigma 0.046 R 6
+22:34:02 gen 135 meanFit 0.108 max 1.489 opp normal stage 1 win 52% ema 49% sigma 0.046 R 6
+22:37:38 gen 140 meanFit -0.533 max 0.428 opp hard stage 1 win 33% ema 51% sigma 0.046 R 6
+22:41:15 gen 145 meanFit 0.050 max 0.976 opp normal stage 1 win 51% ema 51% sigma 0.046 R 6
+22:44:55 gen 150 meanFit -0.426 max 0.991 opp hard stage 1 win 36% ema 51% sigma 0.046 R 6
+22:45:00   vs Hard: win 55% loss 45% stockDiff 0.25
+22:48:35 gen 155 meanFit 0.186 max 1.351 opp normal stage 1 win 56% ema 53% sigma 0.045 R 6
+22:52:16 gen 160 meanFit 0.173 max 1.353 opp normal stage 1 win 56% ema 52% sigma 0.045 R 6
+22:55:56 gen 165 meanFit 0.125 max 1.444 opp normal stage 1 win 54% ema 53% sigma 0.045 R 6
+22:59:35 gen 170 meanFit 0.214 max 1.403 opp normal stage 1 win 57% ema 55% sigma 0.045 R 6
+23:03:10 gen 175 meanFit -0.063 max 1.341 opp normal stage 1 win 47% ema 52% sigma 0.045 R 6
+23:03:15   vs Hard: win 40% loss 57% stockDiff -0.45
+23:06:52 gen 180 meanFit 0.147 max 1.496 opp normal stage 1 win 55% ema 54% sigma 0.045 R 6
+23:07:18 CHECKPOINT 120m win vs Hard 43% loss 57% stockDiff -0.25 | vs Easy 87% vs Normal 57%
+23:07:19 uploaded 120m
+23:11:02 gen 185 meanFit 0.055 max 1.482 opp normal stage 1 win 51% ema 54% sigma 0.044 R 6
+23:14:34 gen 190 meanFit 0.906 max 1.741 opp easy stage 1 win 77% ema 54% sigma 0.044 R 6
+23:18:07 gen 195 meanFit 0.093 max 1.411 opp normal stage 1 win 52% ema 54% sigma 0.044 R 6
+23:21:43 gen 200 meanFit 0.090 max 1.469 opp normal stage 1 win 53% ema 54% sigma 0.044 R 6
+23:21:47   vs Hard: win 50% loss 50% stockDiff -0.03
+23:25:18 gen 205 meanFit 0.163 max 1.012 opp normal stage 1 win 55% ema 55% sigma 0.044 R 6
+23:28:56 gen 210 meanFit 0.273 max 1.613 opp normal stage 1 win 58% ema 56% sigma 0.044 R 6
+23:32:33 gen 215 meanFit 0.253 max 1.449 opp normal stage 1 win 58% ema 58% sigma 0.044 R 6
+23:36:07 gen 220 meanFit 0.302 max 1.434 opp normal stage 1 win 60% ema 58% sigma 0.043 R 6
+23:39:46 gen 225 meanFit 0.156 max 1.337 opp normal stage 1 win 55% ema 58% sigma 0.043 R 6
+23:39:51   vs Hard: win 55% loss 45% stockDiff -0.07
+23:43:28 gen 230 meanFit 0.359 max 1.515 opp normal stage 1 win 62% ema 60% sigma 0.043 R 6
+23:46:56 gen 235 meanFit 0.189 max 1.477 opp normal stage 1 win 57% ema 59% sigma 0.043 R 6
+23:50:17 gen 240 meanFit 0.270 max 1.388 opp normal stage 1 win 59% ema 57% sigma 0.043 R 6
+23:53:47 gen 245 meanFit 0.229 max 1.068 opp normal stage 1 win 58% ema 57% sigma 0.043 R 6
+23:57:18 gen 250 meanFit -0.355 max 0.865 opp hard stage 1 win 39% ema 57% sigma 0.043 R 6
+23:57:23   vs Hard: win 48% loss 50% stockDiff -0.20
+00:01:00 gen 255 meanFit 0.288 max 1.462 opp normal stage 1 win 59% ema 58% sigma 0.042 R 6
+00:04:37 gen 260 meanFit 0.313 max 1.452 opp normal stage 1 win 61% ema 60% sigma 0.042 R 6
+00:08:08 gen 265 meanFit 0.269 max 1.252 opp normal stage 1 win 60% ema 59% sigma 0.042 R 6
+00:11:47 gen 270 meanFit 0.263 max 1.424 opp normal stage 1 win 59% ema 59% sigma 0.042 R 6
+00:15:21 gen 275 meanFit 0.295 max 1.264 opp normal stage 1 win 60% ema 59% sigma 0.042 R 6
+00:15:26   vs Hard: win 38% loss 63% stockDiff -0.40
+00:16:58 CURRICULUM: now training against Hard
+00:20:40 gen 280 meanFit -0.395 max 0.939 opp hard stage 2 win 38% ema 42% sigma 0.042 R 6
+00:25:57 gen 285 meanFit -0.285 max 0.941 opp hard stage 2 win 42% ema 42% sigma 0.042 R 6
+00:29:53 gen 290 meanFit -0.392 max 0.884 opp hard stage 2 win 37% ema 41% sigma 0.041 R 6
+00:37:59 gen 295 meanFit -0.162 max 1.287 opp hard stage 2 win 46% ema 42% sigma 0.041 R 6
+00:44:46 gen 300 meanFit -0.428 max 1.207 opp hard stage 2 win 37% ema 40% sigma 0.041 R 6
+00:44:51   vs Hard: win 48% loss 53% stockDiff -0.23
+00:48:45 gen 305 meanFit -0.277 max 0.922 opp hard stage 2 win 42% ema 42% sigma 0.041 R 6
+00:55:21 gen 310 meanFit 0.056 max 1.241 opp self stage 2 win 43% ema 42% sigma 0.041 R 6
+01:00:30 gen 315 meanFit -0.195 max 1.112 opp hard stage 2 win 44% ema 44% sigma 0.040 R 6
+01:05:43 gen 320 meanFit -0.281 max 0.971 opp hard stage 2 win 41% ema 42% sigma 0.040 R 6
+01:12:27 gen 325 meanFit 0.058 max 1.165 opp self stage 2 win 44% ema 43% sigma 0.040 R 6
+01:12:32   vs Hard: win 48% loss 53% stockDiff -0.35
+01:17:55 gen 330 meanFit -0.341 max 1.105 opp hard stage 2 win 39% ema 41% sigma 0.040 R 6
+01:24:42 gen 335 meanFit -0.065 max 0.749 opp self stage 2 win 39% ema 42% sigma 0.040 R 6
+01:29:52 gen 340 meanFit 0.325 max 1.461 opp normal stage 2 win 61% ema 44% sigma 0.039 R 6
+01:35:09 gen 345 meanFit -0.179 max 0.945 opp hard stage 2 win 45% ema 43% sigma 0.039 R 6
+01:41:40 gen 350 meanFit 0.189 max 1.110 opp self stage 2 win 50% ema 43% sigma 0.039 R 6
+01:41:45   vs Hard: win 45% loss 50% stockDiff -0.03
+01:46:48 gen 355 meanFit 0.340 max 1.507 opp normal stage 2 win 61% ema 44% sigma 0.039 R 6
+01:51:55 gen 360 meanFit -0.329 max 0.954 opp hard stage 2 win 40% ema 43% sigma 0.039 R 6
+01:59:44 gen 365 meanFit -0.201 max 0.876 opp hard stage 2 win 43% ema 43% sigma 0.038 R 6
+02:04:54 gen 370 meanFit -0.155 max 1.275 opp hard stage 2 win 47% ema 45% sigma 0.038 R 6
+02:11:04 gen 375 meanFit -0.259 max 1.390 opp hard stage 2 win 42% ema 44% sigma 0.038 R 6
+02:11:08   vs Hard: win 60% loss 40% stockDiff 0.25
+02:14:47 gen 380 meanFit -0.368 max 0.925 opp hard stage 2 win 39% ema 43% sigma 0.038 R 6
+02:19:46 gen 385 meanFit -0.337 max 0.951 opp hard stage 2 win 39% ema 42% sigma 0.038 R 6
+02:25:58 gen 390 meanFit -0.168 max 0.879 opp hard stage 2 win 45% ema 43% sigma 0.037 R 6
+02:31:01 gen 395 meanFit -0.178 max 1.185 opp hard stage 2 win 45% ema 45% sigma 0.037 R 6
+02:35:57 gen 400 meanFit -0.122 max 1.168 opp self stage 2 win 40% ema 46% sigma 0.037 R 6
+02:36:02   vs Hard: win 53% loss 48% stockDiff 0.00
+02:42:07 gen 405 meanFit -0.084 max 1.401 opp hard stage 2 win 48% ema 45% sigma 0.037 R 6
+02:47:00 gen 410 meanFit -0.188 max 1.031 opp hard stage 2 win 45% ema 45% sigma 0.037 R 6
+02:51:54 gen 415 meanFit -0.256 max 1.382 opp hard stage 2 win 42% ema 44% sigma 0.037 R 6
+02:56:41 gen 420 meanFit -0.187 max 0.812 opp hard stage 2 win 45% ema 45% sigma 0.037 R 6
+03:01:45 gen 425 meanFit -0.344 max 0.611 opp hard stage 2 win 39% ema 44% sigma 0.036 R 6
+03:01:49   vs Hard: win 43% loss 57% stockDiff -0.28
+03:01:49 budget done at 21314 s
+03:03:19 resumed at 21314 s gen 425 stage 2
+03:07:17 gen 430 meanFit -0.243 max 0.931 opp hard stage 2 win 42% ema 44% sigma 0.036 R 6
+03:09:07 CHECKPOINT 6h win vs Hard 52% loss 48% stockDiff -0.01 | vs Easy 87% vs Normal 75%
+03:09:08 uploaded 6h
+03:12:07 gen 435 meanFit -0.131 max 1.274 opp hard stage 2 win 46% ema 45% sigma 0.036 R 8
+03:18:23 gen 440 meanFit -0.162 max 1.278 opp hard stage 2 win 45% ema 44% sigma 0.036 R 8
+03:23:24 gen 445 meanFit -0.126 max 1.072 opp hard stage 2 win 47% ema 44% sigma 0.036 R 8
+03:27:01 gen 450 meanFit -0.170 max 0.680 opp hard stage 2 win 45% ema 46% sigma 0.036 R 8
+03:27:04   vs Hard: win 43% loss 55% stockDiff -0.30
+03:33:15 gen 455 meanFit 0.069 max 1.220 opp self stage 2 win 47% ema 45% sigma 0.036 R 8
+03:38:09 gen 460 meanFit 0.350 max 1.396 opp normal stage 2 win 62% ema 45% sigma 0.035 R 8
+03:41:48 gen 465 meanFit -0.120 max 0.956 opp hard stage 2 win 46% ema 46% sigma 0.035 R 8
+03:45:27 gen 470 meanFit -0.180 max 0.944 opp hard stage 2 win 45% ema 46% sigma 0.035 R 8
+03:54:28 gen 475 meanFit 0.359 max 1.372 opp self stage 2 win 56% ema 45% sigma 0.035 R 8
+03:54:32   vs Hard: win 40% loss 57% stockDiff -0.35
+04:00:51 gen 480 meanFit 0.483 max 1.506 opp self stage 2 win 61% ema 45% sigma 0.035 R 8
+04:04:36 gen 485 meanFit 0.405 max 1.490 opp normal stage 2 win 63% ema 45% sigma 0.035 R 8
+04:11:03 gen 490 meanFit 0.379 max 1.485 opp normal stage 2 win 63% ema 44% sigma 0.034 R 8
+04:14:43 gen 495 meanFit -0.165 max 0.828 opp hard stage 2 win 45% ema 45% sigma 0.034 R 8
+04:20:47 gen 500 meanFit 0.179 max 1.044 opp self stage 2 win 51% ema 44% sigma 0.034 R 8
+04:20:51   vs Hard: win 50% loss 50% stockDiff 0.05
+04:25:55 gen 505 meanFit 0.477 max 1.366 opp normal stage 2 win 67% ema 44% sigma 0.034 R 8
+04:32:08 gen 510 meanFit 0.418 max 1.562 opp normal stage 2 win 64% ema 45% sigma 0.034 R 8
+04:38:28 gen 515 meanFit -0.062 max 0.926 opp self stage 2 win 45% ema 45% sigma 0.034 R 8
+04:42:10 gen 520 meanFit 0.400 max 1.483 opp normal stage 2 win 63% ema 45% sigma 0.034 R 8
+04:45:47 gen 525 meanFit -0.138 max 0.987 opp hard stage 2 win 46% ema 45% sigma 0.034 R 8
+04:45:50   vs Hard: win 45% loss 55% stockDiff -0.25
+04:50:41 gen 530 meanFit -0.258 max 1.227 opp self stage 2 win 38% ema 46% sigma 0.033 R 8
+04:54:22 gen 535 meanFit -0.051 max 1.430 opp hard stage 2 win 49% ema 47% sigma 0.033 R 8
+04:59:15 gen 540 meanFit 0.093 max 1.025 opp self stage 2 win 49% ema 46% sigma 0.033 R 8
+05:05:23 gen 545 meanFit 0.452 max 1.421 opp normal stage 2 win 65% ema 44% sigma 0.033 R 8
+05:12:37 gen 550 meanFit -0.044 max 0.959 opp self stage 2 win 44% ema 44% sigma 0.033 R 8
+05:12:41   vs Hard: win 53% loss 48% stockDiff 0.07
+05:18:11 resumed at 29072 s gen 550 stage 2
+05:21:35 CURRICULUM: now training against its own earlier versions (league)
+05:21:35 gen 555 meanFit -0.222 max 0.838 opp hard stage 3 win 49% ema 0% sigma 0.033 R 8
+05:26:41 gen 560 meanFit -0.225 max 0.789 opp self stage 3 win 42% ema 0% sigma 0.033 R 8
+05:31:45 gen 565 meanFit -0.123 max 0.877 opp self stage 3 win 46% ema 0% sigma 0.033 R 8
+05:37:39 gen 570 meanFit 0.008 max 1.032 opp self stage 3 win 49% ema 0% sigma 0.032 R 8
+05:43:23 gen 575 meanFit -0.284 max 0.866 opp self stage 3 win 41% ema 0% sigma 0.032 R 8
+05:43:26   vs Hard: win 57% loss 43% stockDiff 0.13
+05:48:21 gen 580 meanFit -0.101 max 0.916 opp self stage 3 win 45% ema 0% sigma 0.032 R 8
+05:52:30 gen 585 meanFit -0.258 max 0.777 opp self stage 3 win 42% ema 0% sigma 0.032 R 8
+05:57:45 gen 590 meanFit -0.091 max 1.031 opp self stage 3 win 45% ema 0% sigma 0.032 R 8
+06:03:43 gen 595 meanFit -0.261 max 0.767 opp self stage 3 win 41% ema 0% sigma 0.032 R 8
+06:08:50 gen 600 meanFit -0.255 max 1.063 opp self stage 3 win 39% ema 0% sigma 0.032 R 8
+06:08:52   vs Hard: win 33% loss 68% stockDiff -0.57
+06:14:02 gen 605 meanFit -0.128 max 0.962 opp self stage 3 win 46% ema 0% sigma 0.032 R 8
+06:19:15 gen 610 meanFit -0.379 max 0.791 opp hard stage 3 win 41% ema 0% sigma 0.031 R 8
+06:24:33 gen 615 meanFit -0.313 max 0.768 opp self stage 3 win 38% ema 0% sigma 0.031 R 8
+06:29:17 gen 620 meanFit -0.162 max 0.964 opp self stage 3 win 42% ema 0% sigma 0.031 R 8
+06:32:28 resumed at 33339 s gen 620 stage 3
+06:37:23 gen 625 meanFit 0.156 max 1.230 opp normal stage 3 win 58% ema 0% sigma 0.031 R 8
+06:37:35   vs Hard: win 37% loss 61% stockDiff -0.58 (100 games)
+06:37:45   guard: second check 39%, average 38% vs best 52%
+06:37:45   GUARD: forgetting confirmed, back to the best weights (restore #1)
+06:45:43 gen 630 meanFit -0.331 max 0.860 opp self stage 3 win 40% ema 0% sigma 0.031 R 8
+06:51:44 gen 635 meanFit -0.412 max 0.730 opp normal stage 3 win 37% ema 0% sigma 0.031 R 8
+06:59:27 gen 640 meanFit -0.691 max 0.422 opp self stage 3 win 25% ema 0% sigma 0.031 R 8
+07:05:21 gen 645 meanFit -0.728 max 0.534 opp self stage 3 win 26% ema 0% sigma 0.031 R 8
+07:15:17 gen 650 meanFit -0.848 max 0.208 opp hard stage 3 win 24% ema 0% sigma 0.030 R 8
+07:15:27   vs Hard: win 15% loss 85% stockDiff -1.37 (100 games)
+07:15:37   guard: second check 27%, average 21% vs best 52%
+07:15:37   GUARD: forgetting confirmed, back to the best weights (restore #2)
+07:23:25 resumed at 35908 s gen 650 stage 3
+07:37:18 gen 655 meanFit -0.430 max 0.888 opp hard stage 3 win 40% ema 0% sigma 0.030 R 8
+07:56:58 gen 660 meanFit -0.330 max 0.871 opp self stage 3 win 38% ema 0% sigma 0.030 R 8
+08:10:27 gen 665 meanFit -0.563 max 0.548 opp hard stage 3 win 34% ema 0% sigma 0.029 R 8
+08:29:15 gen 670 meanFit -0.601 max 0.510 opp self stage 3 win 31% ema 0% sigma 0.029 R 8
+08:39:16 gen 675 meanFit -0.673 max 0.541 opp hard stage 3 win 31% ema 0% sigma 0.029 R 8
+08:39:27   vs Hard: win 36% loss 63% stockDiff -0.64 (100 games)
+08:39:39   guard: second check 36%, average 36% vs best 52%
+08:39:39   GUARD: forgetting confirmed, back to the best weights (restore #3)
+08:55:56 gen 680 meanFit -0.500 max 0.857 opp hard stage 3 win 37% ema 0% sigma 0.028 R 8
+09:03:57 resumed at 41459 s gen 680 stage 3
+09:10:47 gen 685 meanFit -0.705 max 0.716 opp hard stage 3 win 30% ema 0% sigma 0.028 R 8
+09:21:40 gen 690 meanFit -0.872 max 0.623 opp hard stage 3 win 24% ema 0% sigma 0.028 R 8
+09:28:26 gen 695 meanFit -0.847 max 0.372 opp hard stage 3 win 24% ema 0% sigma 0.028 R 8
+09:33:50 CHECKPOINT 12h (best so far, current was worse) win vs Hard 48% loss 51% stockDiff -0.08 | vs Easy 95% vs Normal 73%
+09:33:50 uploaded 12h
+09:41:26 gen 700 meanFit -0.825 max 0.134 opp hard stage 3 win 25% ema 0% sigma 0.028 R 10
+09:41:33   vs Hard: win 31% loss 68% stockDiff -0.78 (100 games)
+09:41:41   guard: second check 27%, average 29% vs best 52%
+09:41:41   GUARD: forgetting confirmed, back to the best weights (restore #4)
+09:41:53   refresh from Hard: 11% vs 27% before (dropped)
+09:53:21 gen 705 meanFit -0.468 max 0.389 opp hard stage 3 win 39% ema 0% sigma 0.028 R 10
