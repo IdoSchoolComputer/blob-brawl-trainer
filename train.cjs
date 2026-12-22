@@ -81,6 +81,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  evSink=m=>{(S.events=S.events||[]).push([S.gen,m.slice(0,170)]);if(S.events.length>400)S.events.shift()};
  const np=S.theta.length;let theta=Float64Array.from(S.theta);
  const adam=S.adam?{m:Float64Array.from(S.adam.m),v:Float64Array.from(S.adam.v),t:S.adam.t}:{m:new Float64Array(np),v:new Float64Array(np),t:0};
+ // one-time reset (set GOD_RESET_ID in the workflow): go back to the best weights with fresh Adam moments, once per id
+ if(process.env.GOD_RESET_ID&&S.resetId!==process.env.GOD_RESET_ID&&S.gbest){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);adam.t=0;S.resetId=process.env.GOD_RESET_ID;S.restoreGen=S.gen;log('reset to the best weights, fresh optimiser state (',S.resetId,')')}
  const POP=+(process.env.GOD_POP||64),LR=.01; // 64 candidates (32 mirrored pairs) per generation
  // live view: every few generations the current weights go to the site (token-protected, one row that is overwritten) so the
  // Admin page can show them changing during training
@@ -188,7 +190,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
    if(!S.gbest&&S.best)S.gbest={win:S.best.win,theta:S.best.theta};
    if(S.gbest&&S.gbest.c==null)S.gbest.c=.6*S.gbest.win+.4*.7;
    if(!process.env.GOD_NOGUARD&&S.gbest&&e.c<S.gbest.c-.08){const e2=await chk(),avg=(e.c+e2.c)/2;log('  guard: second check Hard',(e2.win*100).toFixed(0)+'%, Normal',(e2.n*100).toFixed(0)+'%, combined average',(avg*100).toFixed(0)+'% vs best',(S.gbest.c*100).toFixed(0)+'%');
-    if(avg<S.gbest.c-.08){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);S.restores=(S.restores||0)+1;S.restoreGen=S.gen;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,c:avg,win:(e.win+e2.win)/2}}
+    if(avg<S.gbest.c-.08){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);adam.t=0;S.restores=(S.restores||0)+1;S.restoreGen=S.gen;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,c:avg,win:(e.win+e2.win)/2}}
    // the best is only replaced by a clearly better one, so one lucky check does not become the target
    if(!S.gbest||e.c>S.gbest.c+.03){S.gbest={win:e.win,c:e.c,theta:Array.from(theta)};S.gbestGen=S.gen}
    // learn from its own wins (from step 4 on, every 3rd check): a very small nudge towards the moves of games it won against Hard,
@@ -197,7 +199,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
     const r=await pages[0].evaluate(([w,g])=>trSelfImit(w,g,2,1,.00002),[Array.from(theta),rndG(40)]);
     if(!r.w)log('  learn from own wins: too few wins ('+r.won+' of 40 games)');
     else{const eb=await evalVs(Float64Array.from(r.w),100),ok=eb.win>=e.win-.02;log('  learn from own wins:',r.n,'steps from',r.won,'won games, Hard',(eb.win*100).toFixed(0)+'% vs',(e.win*100).toFixed(0)+'% before',ok?'(kept)':'(dropped)');
-     if(ok){theta=Float64Array.from(r.w);adam.m.fill(0);adam.v.fill(0)}}}catch(err){log('  learn from own wins failed:',err.message)}}
+     if(ok){theta=Float64Array.from(r.w);adam.m.fill(0);adam.v.fill(0);adam.t=0}}}catch(err){log('  learn from own wins failed:',err.message)}}
    // step 5 (Hard focus): when the league step has not found a new best for 100 generations, play mostly Hard with stricter scoring
    if(S.gbestGen==null)S.gbestGen=S.gen-100;
    if(S.stage===3&&S.gen-S.gbestGen>=100){S.stage=4;S.stageGens=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training mostly against Hard with stricter scoring (step 5)')}}
