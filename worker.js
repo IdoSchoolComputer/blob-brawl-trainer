@@ -62,10 +62,10 @@ function trCollect(games,every){
  return {X,Y};
 }
 // behaviour cloning (Adam, BCE with logits)
-function trBC(X,Y,epochs,seed,w0,lr0){ // w0: start from these weights instead of new ones (a refresh); lr0: base learning rate (default .002)
+function trBC(X,Y,epochs,seed,w0,lr0,flat){ // w0: start from these weights instead of new ones (a refresh); lr0: base learning rate (default .002)
  const n=X.length,ni=X[0].length,H1=GOD_H1,H2=GOD_H2,NO=GOD_NO,np=trNP(ni);
  const w=w0?Float32Array.from(w0):trInitW(ni,seed||7),m=new Float32Array(np),v=new Float32Array(np),g=new Float32Array(np);
- const pw=[1,1,1,1.5,1.5,1.5,4,4,3];
+ const pw=flat?[1,1,1,1,1,1,1,1,1]:[1,1,1,1.5,1.5,1.5,4,4,3]; // flat: no extra weight on rare buttons (for the bot's own games)
  const h1=new Float32Array(H1),h2=new Float32Array(H2),out=new Float32Array(NO),d2=new Float32Array(H2),d1=new Float32Array(H1),dout=new Float32Array(NO);
  const o1=0,b1=ni*H1,o2=b1+H1,b2=o2+H1*H2,o3=b2+H2,b3=o3+H2*NO;
  const idx=Array.from({length:n},(_,i)=>i);let t=0,lossLast=0;const BS=128;
@@ -92,4 +92,20 @@ function trBC(X,Y,epochs,seed,w0,lr0){ // w0: start from these weights instead o
   lossLast=loss/n;
  }
  return {w:Array.from(w),loss:lossLast,ni};
+}
+
+// self-imitation: play games with the current weights, keep every 3rd step of the games it won (inputs and the buttons it pressed),
+// and nudge the network towards those moves with a very small step
+function trSelfImit(theta,games,lvlB,epochs,lr){
+ const A=Float32Array.from(theta),X=[],Y=[];let won=0;
+ for(const gm of games){
+  const ia=trSetup(gm.wa,gm.wb,gm.ca,gm.cb,A,null,lvlB,gm.flip),me=G.fighters[ia],gx=[],gy=[];let k=0;
+  const orig=botInput;botInput=function(f){const inp=orig(f);
+   if(f===me&&!f.ko&&G.phase==='fight'&&f.nn&&++k%3===0){gx.push(Float32Array.from(f.nn.x.subarray(0,f.nn.ni)));const p=f.nn.prev;gy.push(GOD_BITS.map(b=>p&b?1:0))}
+   return inp};
+  try{trRun(60*150)}finally{botInput=orig}
+  if(G.roundWinner===ia){won++;for(let i=0;i<gx.length;i++){X.push(gx[i]);Y.push(gy[i])}}
+ }
+ if(X.length<500)return {w:null,n:X.length,won};
+ return {w:trBC(X,Y,epochs,3,theta,lr,true).w,n:X.length,won};
 }

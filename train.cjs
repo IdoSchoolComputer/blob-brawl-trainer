@@ -19,7 +19,7 @@ let URL;
 const MARKS=[[300,'5m'],[600,'10m'],[1800,'30m'],[3600,'60m'],[7200,'120m'],[21600,'6h'],[43200,'12h'],[86400,'24h']];
 const lib=fs.readFileSync(__dirname+'/worker.js','utf8');
 let evSink=null; // set once the state exists: notable lines (checks, guard, refresh, step changes, checkpoints) are also kept in state.events for the Admin page
-const log=(...a)=>{const m=a.join(' ');if(evSink&&/^\s*(vs Hard|guard|GUARD|refresh|step check|CURRICULUM|CHECKPOINT|TAKEOVER|started)/.test(m))evSink(m.trim());const s=new Date().toISOString().slice(11,19)+' '+m;console.log(s);fs.appendFileSync(path.join(out,'train.log'),s+'\n')};
+const log=(...a)=>{const m=a.join(' ');if(evSink&&/^\s*(vs Hard|guard|GUARD|learn from|refresh|step check|CURRICULUM|CHECKPOINT|TAKEOVER|started)/.test(m))evSink(m.trim());const s=new Date().toISOString().slice(11,19)+' '+m;console.log(s);fs.appendFileSync(path.join(out,'train.log'),s+'\n')};
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 (async()=>{
  if(process.env.GOD_GAME_URL)URL=process.env.GOD_GAME_URL.replace(/\/+$/,'')+'/blob-brawl/index.html';
@@ -165,6 +165,13 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
     if(avg<S.gbest.win-.1){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);S.restores=(S.restores||0)+1;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,win:avg}}
    // the best is only replaced by a clearly better one, so one lucky check does not become the target
    if(!S.gbest||e.win>S.gbest.win+.03){S.gbest={win:e.win,theta:Array.from(theta)};S.gbestGen=S.gen}
+   // learn from its own wins (from step 4 on, every 3rd check): a very small nudge towards the moves of games it won against Hard,
+   // kept only if the 100-game win rate against Hard does not drop by more than 2 points
+   if(S.stage>=3&&S.gen%120===0){try{
+    const r=await pages[0].evaluate(([w,g])=>trSelfImit(w,g,2,1,.00002),[Array.from(theta),rndG(40)]);
+    if(!r.w)log('  learn from own wins: too few wins ('+r.won+' of 40 games)');
+    else{const eb=await evalVs(Float64Array.from(r.w),100),ok=eb.win>=e.win-.02;log('  learn from own wins:',r.n,'steps from',r.won,'won games, Hard',(eb.win*100).toFixed(0)+'% vs',(e.win*100).toFixed(0)+'% before',ok?'(kept)':'(dropped)');
+     if(ok){theta=Float64Array.from(r.w);adam.m.fill(0);adam.v.fill(0)}}}catch(err){log('  learn from own wins failed:',err.message)}}
    // step 5 (Hard focus): when the league step has not found a new best for 100 generations, play mostly Hard with stricter scoring
    if(S.gbestGen==null)S.gbestGen=S.gen-100;
    if(S.stage===3&&S.gen-S.gbestGen>=100){S.stage=4;S.stageGens=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training mostly against Hard with stricter scoring (step 5)')}}
