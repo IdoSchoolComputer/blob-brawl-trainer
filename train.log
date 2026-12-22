@@ -1,0 +1,14 @@
+07:23:19 collecting imitation data
+07:27:30 samples 69343
+07:27:30 imitation done loss 1.016 ni 237 secs 251
+07:29:35 gen 1 meanFit -1.282 max -0.326 opp easy stage 0 win 9% ema 9% sigma 0.050 R 6
+07:31:18 gen 2 meanFit -1.554 max -0.679 opp normal stage 0 win 2% ema 9% sigma 0.050 R 6
+07:33:42 CHECKPOINT 5m win vs Hard 0% loss 100% stockDiff -2.48 | vs Easy 20% vs Normal 5%
+07:37:27 gen 5 meanFit -1.219 max -0.023 opp easy stage 0 win 10% ema 9% sigma 0.050 R 6
+07:39:55 CHECKPOINT 10m win vs Hard 3% loss 96% stockDiff -2.33 | vs Easy 32% vs Normal 8%
+07:47:37 gen 10 meanFit -1.119 max 0.587 opp easy stage 0 win 12% ema 11% sigma 0.049 R 6
+07:57:56 gen 15 meanFit -1.323 max -0.293 opp normal stage 0 win 8% ema 13% sigma 0.049 R 6
+07:58:39 CHECKPOINT 30m win vs Hard 6% loss 92% stockDiff -2.08 | vs Easy 37% vs Normal 15%
+08:01:59 resumed at 1826 s gen 15 stage 0
+08:08:43 gen 20 meanFit -0.904 max 0.544 opp easy stage 0 win 19% ema 18% sigma 0.048 R 6
+08:13:35 resumed at 2229 s gen 20 stage 0
