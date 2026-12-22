@@ -177,6 +177,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
    if(S.stage===3&&S.gen-S.gbestGen>=100){S.stage=4;S.stageGens=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training mostly against Hard with stricter scoring (step 5)')}}
   if(S.gen%(S.stage>=3?25:40)===0&&S.stage>=1){S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift()}
   const marks=MARKS.slice();for(let h=36;h<=24*365;h+=12)marks.push([h*3600,h+'h']);
+  if(TAKE&&S.took)for(let h=15;h<=336;h+=3)if(!marks.some(k=>k[0]===h*3600))marks.push([h*3600,h+'h']); // once public: a checkpoint every 3 hours of training so the site follows
   if(TAKE&&!S.took)for(let m=90;m<36*60;m+=30)if(!marks.some(k=>k[0]===m*60))marks.push([m*60,m%60===0?m/60+'h':m+'m']); // the hidden run is compared with the public one every 30 minutes from 1h30m on
   for(const [sec,name] of marks)if(S.elapsed>=sec&&sec>(S.doneBelow||0)&&!S.done.includes(name)){
    let e=await evalVs(theta,120),ckTh=theta,note='';S.done.push(name);
