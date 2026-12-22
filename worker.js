@@ -21,17 +21,18 @@ function trEval(thetaA,thetaB,games,lvlB){
  for(const gm of games){
   const ia=trSetup(gm.wa,gm.wb,gm.ca,gm.cb,A,Bw,lvlB,gm.flip),ib=1-ia;
   // idling: steps where the learner pressed nothing at all, and steps spent in stretches of 8 s or more without dealing any damage
-  const me=G.fighters[ia],idl={n:0,idle:0,passive:0,lastD:0,still:0,k:0,pa:0,pd:0};
+  const me=G.fighters[ia],idl={n:0,idle:0,passive:0,lastD:0,still:0,k:0,pa:0,pd:0,sw:0,wi:me.wi};
   const orig=botInput;botInput=function(f){const inp=orig(f);
-   if(f===me&&!f.ko&&G.phase==='fight'){idl.n++;if(inp.atk)idl.pa++;if(inp.dash)idl.pd++;if(!(inp.l||inp.r||inp.u||inp.d||inp.jumpHeld||inp.jump||inp.atkHeld||inp.atk||inp.dash||inp.swap||inp.heavyHeld||inp.heavy))idl.idle++;
+   if(f===me&&!f.ko&&G.phase==='fight'){idl.n++;if(inp.atk)idl.pa++;if(inp.dash)idl.pd++;if(me.wi!==idl.wi){idl.sw++;idl.wi=me.wi}if(!(inp.l||inp.r||inp.u||inp.d||inp.jumpHeld||inp.jump||inp.atkHeld||inp.atk||inp.dash||inp.swap||inp.heavyHeld||inp.heavy))idl.idle++;
     if(++idl.k%20===0){const d=statOf(G.players[ia]).d||0;if(d>idl.lastD){idl.lastD=d;idl.still=0}else idl.still+=20;if(idl.still>480)idl.passive+=20}}
    return inp};
   let steps;try{steps=trRun(60*150)}finally{botInput=orig}
   const a=G.fighters[ia],b=G.fighters[ib],sa=statOf(G.players[ia]),sb=statOf(G.players[ib]);
-  res.push({win:G.roundWinner===ia?1:G.roundWinner===ib?-1:0,sa:Math.max(0,a.stocks|0),sb:Math.max(0,b.stocks|0),da:sa.d||0,db:sb.d||0,t:steps/60,idle:idl.n?idl.idle/idl.n:0,passive:idl.n?idl.passive/idl.n:0,pa:idl.n?idl.pa/idl.n:0,pd:idl.n?idl.pd/idl.n:0});
+  res.push({win:G.roundWinner===ia?1:G.roundWinner===ib?-1:0,sa:Math.max(0,a.stocks|0),sb:Math.max(0,b.stocks|0),da:sa.d||0,db:sb.d||0,t:steps/60,idle:idl.n?idl.idle/idl.n:0,passive:idl.n?idl.passive/idl.n:0,pa:idl.n?idl.pa/idl.n:0,pd:idl.n?idl.pd/idl.n:0,sw:idl.sw});
  }
  return res;
 }
+function trShape(a,b){GOD_H1=a;GOD_H2=b} // wider networks: called once per page before anything else
 function trNP(ni){return ni*GOD_H1+GOD_H1+GOD_H1*GOD_H2+GOD_H2+GOD_H2*GOD_NO+GOD_NO}
 function trInitW(ni,seed){
  let s=seed||1;const r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
@@ -61,9 +62,9 @@ function trCollect(games,every){
  return {X,Y};
 }
 // behaviour cloning (Adam, BCE with logits)
-function trBC(X,Y,epochs,seed){
+function trBC(X,Y,epochs,seed,w0,lr0){ // w0: start from these weights instead of new ones (a refresh); lr0: base learning rate (default .002)
  const n=X.length,ni=X[0].length,H1=GOD_H1,H2=GOD_H2,NO=GOD_NO,np=trNP(ni);
- const w=trInitW(ni,seed||7),m=new Float32Array(np),v=new Float32Array(np),g=new Float32Array(np);
+ const w=w0?Float32Array.from(w0):trInitW(ni,seed||7),m=new Float32Array(np),v=new Float32Array(np),g=new Float32Array(np);
  const pw=[1,1,1,1.5,1.5,1.5,4,4,3];
  const h1=new Float32Array(H1),h2=new Float32Array(H2),out=new Float32Array(NO),d2=new Float32Array(H2),d1=new Float32Array(H1),dout=new Float32Array(NO);
  const o1=0,b1=ni*H1,o2=b1+H1,b2=o2+H1*H2,o3=b2+H2,b3=o3+H2*NO;
@@ -85,7 +86,7 @@ function trBC(X,Y,epochs,seed){
     for(let i=0;i<H1;i++){let a=0;for(let j=0;j<H2;j++)a+=w[o2+i*H2+j]*d2[j];d1[i]=a*(1-h1[i]*h1[i])}
     for(let j=0;j<H1;j++){g[b1+j]+=d1[j];for(let i=0;i<ni;i++)g[o1+i*H1+j]+=x[i]*d1[j]}
    }
-   t++;const lr=.002*(1-ep/epochs*.8),bs=e-s,c1=1-Math.pow(.9,t),c2=1-Math.pow(.999,t);
+   t++;const lr=(lr0||.002)*(1-ep/epochs*.8),bs=e-s,c1=1-Math.pow(.9,t),c2=1-Math.pow(.999,t);
    for(let k=0;k<np;k++){const gk=g[k]/bs;m[k]=.9*m[k]+.1*gk;v[k]=.999*v[k]+.001*gk*gk;w[k]-=lr*(m[k]/c1)/(Math.sqrt(v[k]/c2)+1e-8)}
   }
   lossLast=loss/n;

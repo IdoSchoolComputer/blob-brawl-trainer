@@ -26,7 +26,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  const b=await chromium.launch();const pages=[];
  for(let i=0;i<+NW;i++){const pg=await b.newPage();pg.on('pageerror',e=>log('PAGEERR',e.message));
   await pg.addInitScript(()=>{window.requestAnimationFrame=()=>0});
-  await pg.goto(URL);await pg.waitForTimeout(600);await pg.waitForFunction(()=>typeof godFeat==='function');await pg.addScriptTag({content:lib});pages.push(pg)}
+  await pg.goto(URL);await pg.waitForTimeout(600);await pg.waitForFunction(()=>typeof godFeat==='function');await pg.addScriptTag({content:lib});await pg.evaluate(([a,b])=>trShape(a,b),[+(process.env.GOD_H1||128),+(process.env.GOD_H2||64)]);pages.push(pg)}
  const ev=(pg,th,thB,games,lvlB)=>pg.evaluate(([a,b2,g,l])=>trEval(a,b2,g,l),[th,thB,games,lvlB]);
  const rndG=n=>{const R=k=>k[Math.random()*k.length|0];const all=[],ch=[];return Array.from({length:n},()=>({wa:Math.random()<.08?'fists':R(WK),wb:Math.random()<.08?'fists':R(WK),ca:R(CH),cb:R(CH),flip:Math.random()<.5}) /* flip: which side the learner starts on; the same for a candidate and its mirror image */)};
  const WK=await pages[0].evaluate(()=>TR_ALL),CH=await pages[0].evaluate(()=>TR_CH);
@@ -37,9 +37,13 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   // small penalties for doing nothing: pressing no button at all, and long stretches (8 s+) without dealing any damage
   return r.win*1+.5*(r.sa-r.sb)/3+.3*d+(r.win>0?.2*(1-r.t/100):0)-.15*(r.idle||0)-.1*(r.passive||0)
    // button mashing: the scripted Hard bot presses hit on 3.5% of steps and dash on 1.4%; going well beyond that costs a little
-   -.4*Math.max(0,(r.pa||0)-.08)-.6*Math.max(0,(r.pd||0)-.04)};
+   -.4*Math.max(0,(r.pa||0)-.08)-.6*Math.max(0,(r.pd||0)-.04)
+   // switching weapons (it never did): a small bonus for the first two real switches in a round, nothing for more
+   +.03*Math.min(2,r.sw||0)/2};
  const sf=path.join(out,'state.json');let S;
- const REV=6; // bump when the network's inputs change: old weights no longer fit, so training starts over
+ const H1=+(process.env.GOD_H1||128),H2=+(process.env.GOD_H2||64); // hidden layer sizes (a wider network: GOD_H1=256 GOD_H2=128 GOD_REV=7)
+ const TAKE=!!process.env.GOD_TAKEOVER; // a second run that trains in secret and only goes public (and stops the older run) once it beats the one on the site
+ const REV=+(process.env.GOD_REV||6); // bump when the network's inputs change: old weights no longer fit, so training starts over
  if(fs.existsSync(sf)){try{S=JSON.parse(fs.readFileSync(sf))}catch{S=null}
   if(S&&S.rev!==REV){log('saved state is from an older network layout (rev',S.rev,'), starting over');for(const f of fs.readdirSync(out))if(/^(ck-.*|latest)\.json$/.test(f)||f==='state.json')fs.unlinkSync(path.join(out,f));S=null}
   if(S)log('resumed at',S.elapsed|0,'s gen',S.gen,'stage',S.stage)}
@@ -54,13 +58,13 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  }
  const np=S.theta.length;let theta=Float64Array.from(S.theta);
  const adam=S.adam?{m:Float64Array.from(S.adam.m),v:Float64Array.from(S.adam.v),t:S.adam.t}:{m:new Float64Array(np),v:new Float64Array(np),t:0};
- const POP=32,LR=.01;
+ const POP=+(process.env.GOD_POP||64),LR=.01; // 64 candidates (32 mirrored pairs) per generation
  // live view: every few generations the current weights go to the site (token-protected, one row that is overwritten) so the
  // Admin page can show them changing during training
  let liveBusy=false;
  const live=async(extra)=>{
-  if(liveBusy||!process.env.GOD_UPLOAD_URL||!TOKEN)return;liveBusy=true;
-  try{const body=JSON.stringify({v:3,hist:S.hist||[],gen:S.gen,elapsed:Math.round(S.elapsed),stage:S.stage,ni:S.ni,groups:S.groups,w:Array.from(theta,v=>+v.toFixed(3)),...extra});
+  if(liveBusy||!process.env.GOD_UPLOAD_URL||!TOKEN||(TAKE&&!S.took))return;liveBusy=true;
+  try{const body=JSON.stringify({v:3,h1:H1,h2:H2,hist:S.hist||[],gen:S.gen,elapsed:Math.round(S.elapsed),stage:S.stage,ni:S.ni,groups:S.groups,w:Array.from(theta,v=>+v.toFixed(3)),...extra});
    const r=await fetch(process.env.GOD_UPLOAD_URL.replace(/\/+$/,'')+'/api/blob-brawl/god/live',{method:'POST',headers:{Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body});
    if(!r.ok&&r.status!==429)log('live upload failed:',r.status)}catch(e){log('live upload failed:',e.message)}
   liveBusy=false};
@@ -83,11 +87,16 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   catch(e){log('upload of',name,'failed:',e.message);return false}
  };
  const uploadPending=async()=>{
-  if(!process.env.GOD_UPLOAD_URL||!TOKEN)return;
+  if(!process.env.GOD_UPLOAD_URL||!TOKEN||(TAKE&&!S.took))return;
   const names=fs.readdirSync(out).map(f=>/^ck-(.+)\.json$/.exec(f)).filter(Boolean).map(m=>m[1]).filter(n=>!(S.uploaded||[]).includes(n));
   for(const n of names)if(!(await upload(n)))break; // one failure (token, site down) stops the rest for now
   save();
  };
+ // when the hidden run takes over: disable the older workflow and cancel its running job (its state is saved on cancel and stays on the "state" branch as a backup)
+ const stopOld=()=>{try{const {execSync}=require('child_process'),R=process.env.GITHUB_REPOSITORY;if(!R||!process.env.GH_TOKEN){log('cannot stop the old run from here (no GitHub token): stop it by hand');return}
+  execSync(`gh api -X PUT repos/${R}/actions/workflows/train.yml/disable`,{stdio:'pipe'});
+  for(const st of['in_progress','queued']){const ids=execSync(`gh api "repos/${R}/actions/workflows/train.yml/runs?status=${st}" --jq '.workflow_runs[].id'`).toString().split(/\s+/).filter(Boolean);for(const id of ids)execSync(`gh api -X POST repos/${R}/actions/runs/${id}/cancel`,{stdio:'pipe'})}
+  log('the older run is disabled and cancelled; its last state is on the state branch')}catch(err){log('could not stop the older run:',err.message)}};
  await uploadPending();
  while(now()-base<+budget&&(!TOTAL||now()<TOTAL)){
   // opponents: the Hard bot, or an earlier version of ourselves
@@ -116,10 +125,14 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   for(let i=0;i<POP;i++){const c=rk[2*i]-rk[2*i+1];for(let k=0;k<np;k++)grad[k]+=c*eps[i][k]}
   adam.t++;const c1=1-Math.pow(.9,adam.t),c2=1-Math.pow(.999,adam.t);
   for(let k=0;k<np;k++){const g=-grad[k]/(POP*sigma)/2;adam.m[k]=.9*adam.m[k]+.1*g;adam.v[k]=.999*adam.v[k]+.001*g*g;theta[k]-=lr*(adam.m[k]/c1)/(Math.sqrt(adam.v[k]/c2)+1e-8)+1e-5*theta[k]}
-  S.gen++;S.elapsed=now();
+  S.gen++;S.elapsed=now();let realCheck=null;
   if(main){S.ema=S.gen>1&&S.ema?S.ema*.8+genWin*.2:genWin;S.stageGens=(S.stageGens|0)+1;S.lastWin=S.ema;
-   // the smoothed win rate is measured with randomly perturbed copies, about 8 points below the real network, so the step up from Hard needs less (.45)
-   if(st<3&&S.stageGens>=10&&S.ema>(st===2?.45:.6)){S.stage=st+1;S.stageGens=0;S.ema=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training against',['Easy','Normal','Hard','its own earlier versions (league)'][S.stage])}}
+   // steps 0 and 1: the smoothed win rate of the training games decides (> 60%). Step 2 (Hard) is judged on the real network instead of the
+   // randomly perturbed copies (those win about 8 points less): every 10 generations it plays 100 games against Hard and needs 50%.
+   const advance=()=>{S.stage=st+1;S.stageGens=0;S.ema=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training against',['Easy','Normal','Hard','its own earlier versions (league)'][S.stage])};
+   if(st<2&&S.stageGens>=10&&S.ema>.6)advance();
+   else if(st===2&&S.stageGens>=10&&S.stageGens%10===0)realCheck=advance}
+  if(realCheck){const e=await evalVs(theta,100);log('  step check vs Hard (real network, 100 games):',(e.win*100).toFixed(0)+'%');if(e.win>=.5)realCheck()}
   (S.hist=S.hist||[]).push([S.gen,+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),+Math.max(...f).toFixed(3),+genWin.toFixed(3),+(S.ema||0).toFixed(3),S.stage|0]); // [gen, mean fitness, best fitness, win rate, smoothed win rate, step] for the Admin progress graph
   if(S.hist.length>1500)S.hist=S.hist.filter((_,i)=>i%2===0||i>S.hist.length-300);
   if(S.gen%2===0)live({opp,meanFit:+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),maxFit:+Math.max(...f).toFixed(3),win:+genWin.toFixed(3),ema:+(S.ema||0).toFixed(3),sigma:+sigma.toFixed(4),lr:+lr.toFixed(4)});
@@ -131,19 +144,33 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
    if(S.gbest&&e.win<S.gbest.win-.1){const e2=await evalVs(theta,100),avg=(e.win+e2.win)/2;log('  guard: second check',(e2.win*100).toFixed(0)+'%, average',(avg*100).toFixed(0)+'% vs best',(S.gbest.win*100).toFixed(0)+'%');
     if(avg<S.gbest.win-.1){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);S.restores=(S.restores||0)+1;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,win:avg}}
    // the best is only replaced by a clearly better one, so one lucky check does not become the target
-   if(!S.gbest||e.win>S.gbest.win+.03)S.gbest={win:e.win,theta:Array.from(theta)};}
+   if(!S.gbest||e.win>S.gbest.win+.03)S.gbest={win:e.win,theta:Array.from(theta)};
+   // refresh from the scripted Hard bot every 100 generations (from step 2 on): a short, gentle round of copying its habits, kept only if it does not play worse against Hard
+   if(S.stage>=2&&S.gen%100===0){
+    try{const w0=Array.from(theta),w1=await pages[0].evaluate(w=>{const {X,Y}=trCollect(12,4);return trBC(X,Y,2,5,w,.00005).w},w0);
+     const eb=await evalVs(Float64Array.from(w1),100);log('  refresh from Hard:',(eb.win*100).toFixed(0)+'% vs',(e.win*100).toFixed(0)+'% before',eb.win>=e.win-.02?'(kept)':'(dropped)');
+     if(eb.win>=e.win-.02){theta=Float64Array.from(w1);adam.m.fill(0);adam.v.fill(0)}}catch(err){log('  refresh failed:',err.message)}}}
   if(S.gen%(S.stage>=3?25:40)===0&&S.stage>=1){S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift()}
   const marks=MARKS.slice();for(let h=36;h<=24*365;h+=12)marks.push([h*3600,h+'h']);
+  if(TAKE&&!S.took)for(let h=8;h<36;h+=2)if(!marks.some(m=>m[1]===h+'h'))marks.push([h*3600,h+'h']); // the hidden run is compared with the public one every 2 hours from 6h on
   for(const [sec,name] of marks)if(S.elapsed>=sec&&!S.done.includes(name)){
    let e=await evalVs(theta,120),ckTh=theta,note='';S.done.push(name);
    // never ship a regression: if the current weights are clearly worse than the best seen so far, ship (and go back to) the best
    if(S.best&&S.best.win>e.win+.05){const eb=await evalVs(Float64Array.from(S.best.theta),120);if(eb.win>e.win){ckTh=Float64Array.from(S.best.theta);e=eb;note=' (best so far, current was worse)';if(S.best.win>e.win+.1)theta=Float64Array.from(S.best.theta)}}
    if(!S.best||e.win>=S.best.win)S.best={win:e.win,theta:Array.from(ckTh)};
    const eE=await evalVs(ckTh,60,null,0),eN=await evalVs(ckTh,60,null,1);
-   const ck={rev:REV,vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:128,h2:64,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
+   const ck={rev:REV,vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:H1,h2:H2,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
    fs.writeFileSync(path.join(out,`ck-${name}.json`),JSON.stringify(ck));fs.writeFileSync(path.join(out,'latest.json'),JSON.stringify(ck));
    if(process.env.GOD_PUBLISH){const d=path.join(PUB,'blob-brawl/god');fs.mkdirSync(d,{recursive:true});for(const n of[`ck-${name}.json`,'latest.json'])fs.copyFileSync(path.join(out,n),path.join(d,n.replace('ck-','')));const ip=path.join(d,'index.json');let idx=[];try{idx=JSON.parse(fs.readFileSync(ip))}catch{}idx=idx.filter(c=>c.stage!==name);idx.push({stage:name,trainSeconds:ck.trainSeconds,gen:ck.gen,win:e.win});fs.writeFileSync(ip,JSON.stringify(idx))}
    log('CHECKPOINT',name+note,'win vs Hard',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'| vs Easy',(eE.win*100).toFixed(0)+'%','vs Normal',(eN.win*100).toFixed(0)+'%');
+   if(TAKE&&!S.took&&sec>=21600){
+    // is the hidden run better than the bot on the site? Its win rate against Hard (320 games in all) must beat the public checkpoint's by 3 points
+    try{const e2=await evalVs(ckTh,200),big=(e.win*120+e2.win*200)/320;
+     const list=await fetch(process.env.GOD_UPLOAD_URL.replace(/\/+$/,'')+'/api/blob-brawl/god').then(r=>r.json());
+     const cur=list.filter(c=>c.win!=null).sort((a,b)=>b.trainSeconds-a.trainSeconds)[0];
+     log('TAKEOVER CHECK: hidden run',(big*100).toFixed(0)+'% vs Hard, public bot',cur?(cur.win*100).toFixed(0)+'% ('+cur.stage+')':'none');
+     if(!cur||big>=cur.win+.03){S.took=true;log('TAKEOVER: the hidden run is better, publishing it');await uploadPending();stopOld()}}
+    catch(err){log('takeover check failed:',err.message)}}
    await uploadPending();
   }
   if(S.gen%5===0)save();
