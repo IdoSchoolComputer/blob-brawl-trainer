@@ -36,7 +36,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  const score=r=>{ // fitness of a finished round for the learner
   const d=Math.max(-1,Math.min(1,(r.da-r.db)/200));
   // small penalties for doing nothing: pressing no button at all, and long stretches (8 s+) without dealing any damage
-  return r.win*1+.5*(r.sa-r.sb)/3+.3*d+(r.win>0?.2*(1-r.t/100):0)-.15*(r.idle||0)-.1*(r.passive||0)
+  const strict=S&&S.stage>=4; // step 5: winning counts more, partial credit (damage) less
+  return r.win*(strict?1.6:1)+(strict?.4:.5)*(r.sa-r.sb)/3+(strict?.12:.3)*d+(r.win>0?.2*(1-r.t/100):0)-.15*(r.idle||0)-.1*(r.passive||0)
    // button mashing: the scripted Hard bot presses hit on 3.5% of steps and dash on 1.4%; going well beyond that costs a little
    -.4*Math.max(0,(r.pa||0)-.08)-.6*Math.max(0,(r.pd||0)-.04)
    // switching weapons (it never did): a small bonus for the first two real switches in a round, nothing for more
@@ -120,13 +121,13 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  while(now()-base<+budget&&(!TOTAL||now()<TOTAL)){
   // opponents: the Hard bot, or an earlier version of ourselves
   // schedules: smaller steps and more rounds per candidate as training goes on (less noise, finer tuning)
-  const sigma=.05*(.3+.7*Math.exp(-S.elapsed/43200)),lr=LR*(.3+.7*Math.exp(-S.elapsed/86400)),R=6+2*Math.min(5,Math.floor(S.elapsed/21600));
+  const sigma=.05*(.3+.7*Math.exp(-S.elapsed/43200)),lr=LR*(.3+.7*Math.exp(-S.elapsed/86400)),R=6; // rounds per candidate: fixed at 6 (it used to grow to 10, which made generations too slow)
   // opponents: mostly the Hard bot; some earlier versions of itself; some Normal bots while it still loses to Hard (an easier signal)
   // curriculum: while it cannot beat the Hard bot it learns against Easy, then Normal, and moves up when it wins more than 60% of its
   // training games at the current step (a mix of the other levels stays in so nothing is forgotten). From stage 2 it also plays
   // earlier versions of itself (a league).
   const pr=Math.random();let hofTh=null,lvlB=2,opp='hard',main=false;
-  const st=S.stage|0,mix=[[[0,.8],[1,.2]],[[1,.7],[2,.2],[0,.1]],[[2,.6],[1,.15]],[[2,.5],[1,.15]]][st];
+  const st=S.stage|0,mix=[[[0,.8],[1,.2]],[[1,.7],[2,.2],[0,.1]],[[2,.6],[1,.15]],[[2,.5],[1,.15]],[[2,.75],[1,.1]]][st];
   let acc=0;lvlB=Math.min(st,2);for(const [lv,pw] of mix){acc+=pw;if(pr<acc){lvlB=lv;break}}
   opp=['easy','normal','hard'][lvlB];main=lvlB===st;
   // stage 3 (after it beats Hard): 35% its own earlier versions, 50% Hard and 15% Normal, so it keeps what it learned against the scripted bots
@@ -157,18 +158,16 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   if(S.gen%2===0)live({opp,meanFit:+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),maxFit:+Math.max(...f).toFixed(3),win:+genWin.toFixed(3),ema:+(S.ema||0).toFixed(3),sigma:+sigma.toFixed(4),lr:+lr.toFixed(4)});
   const mean=f.reduce((a,b)=>a+b,0)/f.length;
   if(S.gen%5===0||S.gen<3)log('gen',S.gen,'meanFit',mean.toFixed(3),'max',Math.max(...f).toFixed(3),'opp',opp,'stage',S.stage,'win',(genWin*100).toFixed(0)+'%','ema',((S.ema||0)*100).toFixed(0)+'%','sigma',sigma.toFixed(3),'R',R);
-  if(S.gen%25===0){let e=await evalVs(theta,100);S.lastWin=e.win;log('  vs Hard: win',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'(100 games)');
+  if(S.gen%40===0){let e=await evalVs(theta,100);S.lastWin=e.win;log('  vs Hard: win',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'(100 games)');
    // guard against forgetting: track the best weights seen against Hard; if a check falls more than 10 points below it AND a second check agrees, go back to the best
    if(!S.gbest&&S.best)S.gbest={win:S.best.win,theta:S.best.theta};
    if(S.gbest&&e.win<S.gbest.win-.1){const e2=await evalVs(theta,100),avg=(e.win+e2.win)/2;log('  guard: second check',(e2.win*100).toFixed(0)+'%, average',(avg*100).toFixed(0)+'% vs best',(S.gbest.win*100).toFixed(0)+'%');
     if(avg<S.gbest.win-.1){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);S.restores=(S.restores||0)+1;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,win:avg}}
    // the best is only replaced by a clearly better one, so one lucky check does not become the target
-   if(!S.gbest||e.win>S.gbest.win+.03)S.gbest={win:e.win,theta:Array.from(theta)};
-   // refresh from the scripted Hard bot every 100 generations (from step 2 on): a short, gentle round of copying its habits, kept only if it does not play worse against Hard
-   if(S.stage>=2&&S.gen%100===0){
-    try{const w0=Array.from(theta),w1=await pages[0].evaluate(w=>{const {X,Y}=trCollect(12,4);return trBC(X,Y,2,5,w,.00005).w},w0);
-     const eb=await evalVs(Float64Array.from(w1),100);log('  refresh from Hard:',(eb.win*100).toFixed(0)+'% vs',(e.win*100).toFixed(0)+'% before',eb.win>=e.win-.02?'(kept)':'(dropped)');
-     if(eb.win>=e.win-.02){theta=Float64Array.from(w1);adam.m.fill(0);adam.v.fill(0)}}catch(err){log('  refresh failed:',err.message)}}}
+   if(!S.gbest||e.win>S.gbest.win+.03){S.gbest={win:e.win,theta:Array.from(theta)};S.gbestGen=S.gen}
+   // step 5 (Hard focus): when the league step has not found a new best for 100 generations, play mostly Hard with stricter scoring
+   if(S.gbestGen==null)S.gbestGen=S.gen-100;
+   if(S.stage===3&&S.gen-S.gbestGen>=100){S.stage=4;S.stageGens=0;S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift();log('CURRICULUM: now training mostly against Hard with stricter scoring (step 5)')}}
   if(S.gen%(S.stage>=3?25:40)===0&&S.stage>=1){S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift()}
   const marks=MARKS.slice();for(let h=36;h<=24*365;h+=12)marks.push([h*3600,h+'h']);
   if(TAKE&&!S.took)for(let m=90;m<36*60;m+=30)if(!marks.some(k=>k[0]===m*60))marks.push([m*60,m%60===0?m/60+'h':m+'m']); // the hidden run is compared with the public one every 30 minutes from 1h30m on
