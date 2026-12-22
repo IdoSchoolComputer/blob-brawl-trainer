@@ -1,0 +1,72 @@
+name: train-pg
+# THIRD run: policy-gradient training (GOD_MODE=pg) of the 256+128 network, starting from the best weights of the train-big run (state on branch "state-pg"). It uploads nothing until it beats the bot on the site
+# (compared every 2 hours from 6h of training); then it publishes itself and disables/cancels the first workflow. Original comment: trains the God bot for 14 days of training time, in chained ~5h40m runs, and uploads each checkpoint
+# to the site. State (weights + training clock) is kept on the orphan branch "state". Public repo = free minutes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "27 */6 * * *"   # safety net: restarts the chain if a run was lost
+permissions:
+  contents: write            # push the state branch
+  actions: write             # start the next run
+concurrency:
+  group: train-pg
+  cancel-in-progress: false
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Restore state
+        run: |
+          mkdir -p run
+          if git ls-remote --exit-code --heads origin state-pg >/dev/null 2>&1; then
+            git fetch --depth=1 origin state-pg && git --work-tree=run checkout FETCH_HEAD -- . && git reset -q
+          else
+            # first start: begin as a widened copy of the smaller run's latest state
+            mkdir -p init && git fetch --depth=1 origin state-big2 && git --work-tree=init checkout FETCH_HEAD -- state.json && git reset -q
+          fi
+          ls run || true
+      - name: Check whether training is finished
+        id: fin
+        run: |
+          if [ -f run/state.json ] && node -e 'const s=JSON.parse(require("fs").readFileSync("run/state.json"));process.exit(s.elapsed>=1209600?0:1)'; then echo done=true >> "$GITHUB_OUTPUT"; else echo done=false >> "$GITHUB_OUTPUT"; fi
+      - name: Install
+        if: steps.fin.outputs.done == 'false'
+        run: npm i --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Train
+        if: steps.fin.outputs.done == 'false'
+        env:
+          GOD_UPLOAD_TOKEN: ${{ secrets.GOD_UPLOAD_TOKEN }}
+          GOD_GAME_URL: ${{ vars.SITE_URL || 'https://alon.gensh.workers.dev' }}
+          GOD_UPLOAD_URL: ${{ vars.SITE_URL || 'https://alon.gensh.workers.dev' }}
+          GOD_TOTAL: "1209600"
+          GOD_H1: "256"
+          GOD_H2: "128"
+          GOD_REV: "8"
+          GOD_TAKEOVER: "1"
+          GOD_MODE: pg
+          GOD_INIT_BEST: "1"
+          GOD_STOP_WORKFLOW: train-big.yml
+          GOD_INIT_FROM: init/state.json
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # every 30 minutes a copy of the state goes to the "state" branch, so a lost runner costs at most 30 minutes
+          ( while true; do sleep 1800; ./save-state.sh run "${{ github.repository }}" "${{ github.token }}" state-pg || true; done ) &
+          SAVER=$!
+          trap 'kill $SAVER 2>/dev/null' EXIT
+          node train.cjs run 20400 "$(nproc)"
+      - name: Save state
+        if: always() && steps.fin.outputs.done == 'false'
+        run: |
+          cd run && rm -rf .git
+          git init -q -b state-pg && git config user.name "trainer" && git config user.email "trainer@users.noreply.github.com"
+          git add -A && git commit -qm "state $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" state-pg
+      - name: Start the next run
+        if: steps.fin.outputs.done == 'false'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run train-pg.yml --repo "${{ github.repository }}"

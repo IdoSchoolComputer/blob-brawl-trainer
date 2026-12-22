@@ -109,3 +109,57 @@ function trSelfImit(theta,games,lvlB,epochs,lr){
  if(X.length<500)return {w:null,n:X.length,won};
  return {w:trBC(X,Y,epochs,3,theta,lr,true).w,n:X.length,won};
 }
+
+// ---- policy gradient (REINFORCE with a batch baseline). Each button is a coin flip with probability sigmoid(output); the game
+// itself still presses a button when the output is above 0. trPGcollect plays games with the sampled buttons and keeps every 3rd step;
+// trPGgrad then returns the gradient of -sum(advantage * log probability) over those steps.
+let PGB=null;
+function trPGcollect(theta,hofTh,games,lvlB){
+ const A=Float32Array.from(theta),Bw=hofTh&&Float32Array.from(hofTh),traj=[];let n=0,sum=0,sq=0,wins=0;
+ for(const gm of games){
+  const ia=trSetup(gm.wa,gm.wb,gm.ca,gm.cb,A,Bw,lvlB,gm.flip),ib=1-ia,me=G.fighters[ia],en=G.fighters[ib];
+  const xs=[],as=[],rw=[];let k=0,pd=0,pe=0,pm=me.stocks,pn=en.stocks;
+  const sa=statOf(G.players[ia]),sb=statOf(G.players[ib]);
+  GOD_SAMPLE=function(f,nn,out){
+   if(f!==me)return null;
+   let on=0;const a=new Uint8Array(GOD_NO);
+   for(let j=0;j<GOD_NO;j++){const p=Math.min(.97,Math.max(.03,1/(1+Math.exp(-out[j]))));if(Math.random()<p){a[j]=1;on|=GOD_BITS[j]}}
+   if(k++%3===0){
+    const da=sa.d||0,db=sb.d||0,m=me.stocks,e=en.stocks;
+    if(xs.length)rw[rw.length-1]+=.5*((da-pd)-(db-pe))/100+.5*((pn-e)-(pm-m));
+    pd=da;pe=db;pm=m;pn=e;
+    xs.push(Float32Array.from(nn.x.subarray(0,nn.ni)));as.push(a);rw.push(0)}
+   return on};
+  try{trRun(60*150)}finally{GOD_SAMPLE=null}
+  const win=G.roundWinner===ia?1:G.roundWinner===ib?-1:0;if(win>0)wins++;
+  if(!xs.length)continue;
+  rw[rw.length-1]+=win+.5*(((sa.d||0)-pd)-((sb.d||0)-pe))/100;
+  const ret=new Float32Array(rw.length);let g=0;for(let i=rw.length-1;i>=0;i--){g=rw[i]+.99*g;ret[i]=g}
+  for(const v of ret){sum+=v;sq+=v*v}n+=ret.length;traj.push({xs,as,ret});
+ }
+ PGB={traj,A};return {n,sum,sq,wins,games:games.length};
+}
+function trPGgrad(mean,std){
+ const {traj,A:w}=PGB,ni=traj[0]?traj[0].xs[0].length:0,H1=GOD_H1,H2=GOD_H2,NO=GOD_NO,np=trNP(ni);
+ const g=new Float32Array(np),h1=new Float32Array(H1),h2=new Float32Array(H2),out=new Float32Array(NO),d2=new Float32Array(H2),d1=new Float32Array(H1),dout=new Float32Array(NO);
+ const o2=ni*H1+H1,b2=o2+H1*H2,o3=b2+H2,b3=o3+H2*NO,b1=ni*H1;let n=0;
+ for(const t of traj)for(let q=0;q<t.xs.length;q++){
+  const x=t.xs[q],a=t.as[q];let adv=(t.ret[q]-mean)/std;adv=Math.max(-4,Math.min(4,adv));n++;
+  for(let j=0;j<H1;j++)h1[j]=w[b1+j];
+  for(let i=0;i<ni;i++){const v=x[i];if(v===0)continue;const b=i*H1;for(let j=0;j<H1;j++)h1[j]+=v*w[b+j]}
+  for(let j=0;j<H1;j++)h1[j]=Math.tanh(h1[j]);
+  for(let j=0;j<H2;j++)h2[j]=w[b2+j];
+  for(let i=0;i<H1;i++){const v=h1[i],b=o2+i*H2;for(let j=0;j<H2;j++)h2[j]+=v*w[b+j]}
+  for(let j=0;j<H2;j++)h2[j]=Math.tanh(h2[j]);
+  for(let j=0;j<NO;j++)out[j]=w[b3+j];
+  for(let i=0;i<H2;i++){const v=h2[i],b=o3+i*NO;for(let j=0;j<NO;j++)out[j]+=v*w[b+j]}
+  for(let j=0;j<NO;j++)dout[j]=-adv*(a[j]-1/(1+Math.exp(-out[j])));
+  for(let j=0;j<NO;j++){g[b3+j]+=dout[j];for(let i=0;i<H2;i++)g[o3+i*NO+j]+=h2[i]*dout[j]}
+  for(let i=0;i<H2;i++){let s=0;for(let j=0;j<NO;j++)s+=w[o3+i*NO+j]*dout[j];d2[i]=s*(1-h2[i]*h2[i])}
+  for(let j=0;j<H2;j++){g[b2+j]+=d2[j];for(let i=0;i<H1;i++)g[o2+i*H2+j]+=h1[i]*d2[j]}
+  for(let i=0;i<H1;i++){let s=0;for(let j=0;j<H2;j++)s+=w[o2+i*H2+j]*d2[j];d1[i]=s*(1-h1[i]*h1[i])}
+  for(let j=0;j<H1;j++){g[b1+j]+=d1[j]}
+  for(let i=0;i<ni;i++){const v=x[i];if(v===0)continue;const b=i*H1;for(let j=0;j<H1;j++)g[b+j]+=v*d1[j]}
+ }
+ return {g:Array.from(g),n};
+}
