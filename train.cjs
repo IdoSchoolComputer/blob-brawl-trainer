@@ -47,6 +47,23 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  if(fs.existsSync(sf)){try{S=JSON.parse(fs.readFileSync(sf))}catch{S=null}
   if(S&&S.rev!==REV){log('saved state is from an older network layout (rev',S.rev,'), starting over');for(const f of fs.readdirSync(out))if(/^(ck-.*|latest)\.json$/.test(f)||f==='state.json')fs.unlinkSync(path.join(out,f));S=null}
   if(S)log('resumed at',S.elapsed|0,'s gen',S.gen,'stage',S.stage)}
+ // Net2Net widening: a (128,64) network becomes a (256,128) one that computes exactly the same function (every hidden unit is
+ // copied once and the weights leaving a copied unit are halved), so the wider run starts as strong as the smaller one.
+ const widen=(w,ni)=>{const h1=128,h2=64,A=256,B=128,NO=9,o2=ni*h1+h1,b2=o2+h1*h2,o3=b2+h2,b3=o3+h2*NO,n=new Array(ni*A+A+A*B+B+B*NO+NO);
+  const p2=ni*A+A,q2=p2+A*B,p3=q2+B,q3=p3+B*NO;
+  for(let i=0;i<ni;i++)for(let j=0;j<A;j++)n[i*A+j]=w[i*h1+j%h1];
+  for(let j=0;j<A;j++)n[ni*A+j]=w[ni*h1+j%h1];
+  for(let i=0;i<A;i++)for(let j=0;j<B;j++)n[p2+i*B+j]=w[o2+(i%h1)*h2+j%h2]/2;
+  for(let j=0;j<B;j++)n[q2+j]=w[b2+j%h2];
+  for(let i=0;i<B;i++)for(let k=0;k<NO;k++)n[p3+i*NO+k]=w[o3+(i%h2)*NO+k]/2;
+  for(let k=0;k<NO;k++)n[q3+k]=w[b3+k];
+  return n};
+ if(!S&&process.env.GOD_INIT_FROM&&H1===256&&fs.existsSync(process.env.GOD_INIT_FROM)){
+  const src=JSON.parse(fs.readFileSync(process.env.GOD_INIT_FROM));
+  S={...src,rev:REV,theta:widen(src.theta,src.ni),adam:null,hof:src.hof.map(t=>widen(t,src.ni)),uploaded:[],done:[],doneBelow:src.elapsed,took:false};
+  if(src.best)S.best={win:src.best.win,theta:widen(src.best.theta,src.ni)};
+  if(src.gbest)S.gbest={win:src.gbest.win,theta:widen(src.gbest.theta,src.ni)};
+  log('started as a widened copy of the smaller run: gen',S.gen,'training seconds',Math.round(S.elapsed),'stage',S.stage)}
  if(!S){
   S={rev:REV,elapsed:0,gen:0,done:[],hof:[],adam:null,sigma:.04,stage:0,ema:0,stageGens:0};
   const t0=Date.now();log('collecting imitation data');
@@ -153,7 +170,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   if(S.gen%(S.stage>=3?25:40)===0&&S.stage>=1){S.hof.push(fl(theta));if(S.hof.length>12)S.hof.shift()}
   const marks=MARKS.slice();for(let h=36;h<=24*365;h+=12)marks.push([h*3600,h+'h']);
   if(TAKE&&!S.took)for(let m=90;m<36*60;m+=30)if(!marks.some(k=>k[0]===m*60))marks.push([m*60,m%60===0?m/60+'h':m+'m']); // the hidden run is compared with the public one every 30 minutes from 1h30m on
-  for(const [sec,name] of marks)if(S.elapsed>=sec&&!S.done.includes(name)){
+  for(const [sec,name] of marks)if(S.elapsed>=sec&&sec>(S.doneBelow||0)&&!S.done.includes(name)){
    let e=await evalVs(theta,120),ckTh=theta,note='';S.done.push(name);
    // never ship a regression: if the current weights are clearly worse than the best seen so far, ship (and go back to) the best
    if(S.best&&S.best.win>e.win+.05){const eb=await evalVs(Float64Array.from(S.best.theta),120);if(eb.win>e.win){ckTh=Float64Array.from(S.best.theta);e=eb;note=' (best so far, current was worse)';if(S.best.win>e.win+.1)theta=Float64Array.from(S.best.theta)}}
