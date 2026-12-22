@@ -18,7 +18,8 @@ await_listen=()=>new Promise(ok=>srv.listen(0,'127.0.0.1',ok));
 let URL;
 const MARKS=[[300,'5m'],[600,'10m'],[1800,'30m'],[3600,'60m'],[7200,'120m'],[21600,'6h'],[43200,'12h'],[86400,'24h']];
 const lib=fs.readFileSync(__dirname+'/worker.js','utf8');
-const log=(...a)=>{const s=new Date().toISOString().slice(11,19)+' '+a.join(' ');console.log(s);fs.appendFileSync(path.join(out,'train.log'),s+'\n')};
+let evSink=null; // set once the state exists: notable lines (checks, guard, refresh, step changes, checkpoints) are also kept in state.events for the Admin page
+const log=(...a)=>{const m=a.join(' ');if(evSink&&/^\s*(vs Hard|guard|GUARD|refresh|step check|CURRICULUM|CHECKPOINT|TAKEOVER|started)/.test(m))evSink(m.trim());const s=new Date().toISOString().slice(11,19)+' '+m;console.log(s);fs.appendFileSync(path.join(out,'train.log'),s+'\n')};
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 (async()=>{
  if(process.env.GOD_GAME_URL)URL=process.env.GOD_GAME_URL.replace(/\/+$/,'')+'/blob-brawl/index.html';
@@ -73,6 +74,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   S.theta=bc.w;S.ni=bc.ni;S.elapsed=0; // the training clock (and the 5m, 10m... checkpoint schedule) starts after the imitation step
   log('imitation done loss',bc.loss.toFixed(3),'ni',bc.ni,'secs',Math.round((Date.now()-t0)/1000));
  }
+ evSink=m=>{(S.events=S.events||[]).push([S.gen,m.slice(0,170)]);if(S.events.length>400)S.events.shift()};
  const np=S.theta.length;let theta=Float64Array.from(S.theta);
  const adam=S.adam?{m:Float64Array.from(S.adam.m),v:Float64Array.from(S.adam.v),t:S.adam.t}:{m:new Float64Array(np),v:new Float64Array(np),t:0};
  const POP=+(process.env.GOD_POP||64),LR=.01; // 64 candidates (32 mirrored pairs) per generation
@@ -81,7 +83,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  let liveBusy=false;
  const live=async(extra)=>{
   if(liveBusy||!process.env.GOD_UPLOAD_URL||!TOKEN||(TAKE&&!S.took))return;liveBusy=true;
-  try{const body=JSON.stringify({v:3,h1:H1,h2:H2,hist:S.hist||[],gen:S.gen,elapsed:Math.round(S.elapsed),stage:S.stage,ni:S.ni,groups:S.groups,w:Array.from(theta,v=>+v.toFixed(3)),...extra});
+  try{const body=JSON.stringify({v:3,h1:H1,h2:H2,hist:S.hist||[],events:S.events||[],gen:S.gen,elapsed:Math.round(S.elapsed),stage:S.stage,ni:S.ni,groups:S.groups,w:Array.from(theta,v=>+v.toFixed(3)),...extra});
    const r=await fetch(process.env.GOD_UPLOAD_URL.replace(/\/+$/,'')+'/api/blob-brawl/god/live',{method:'POST',headers:{Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body});
    if(!r.ok&&r.status!==429)log('live upload failed:',r.status)}catch(e){log('live upload failed:',e.message)}
   liveBusy=false};
@@ -150,7 +152,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
    if(st<2&&S.stageGens>=10&&S.ema>.6)advance();
    else if(st===2&&S.stageGens>=10&&S.stageGens%10===0)realCheck=advance}
   if(realCheck){const e=await evalVs(theta,100);log('  step check vs Hard (real network, 100 games):',(e.win*100).toFixed(0)+'%');if(e.win>=.5)realCheck()}
-  (S.hist=S.hist||[]).push([S.gen,+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),+Math.max(...f).toFixed(3),+genWin.toFixed(3),+(S.ema||0).toFixed(3),S.stage|0]); // [gen, mean fitness, best fitness, win rate, smoothed win rate, step] for the Admin progress graph
+  (S.hist=S.hist||[]).push([S.gen,+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),+Math.max(...f).toFixed(3),+genWin.toFixed(3),+(S.ema||0).toFixed(3),S.stage|0,['easy','normal','hard','self'].indexOf(opp),+sigma.toFixed(4),R]); // [gen, mean fitness, best fitness, win rate, smoothed win rate, step] for the Admin progress graph
   if(S.hist.length>1500)S.hist=S.hist.filter((_,i)=>i%2===0||i>S.hist.length-300);
   if(S.gen%2===0)live({opp,meanFit:+(f.reduce((a,b)=>a+b,0)/f.length).toFixed(3),maxFit:+Math.max(...f).toFixed(3),win:+genWin.toFixed(3),ema:+(S.ema||0).toFixed(3),sigma:+sigma.toFixed(4),lr:+lr.toFixed(4)});
   const mean=f.reduce((a,b)=>a+b,0)/f.length;
