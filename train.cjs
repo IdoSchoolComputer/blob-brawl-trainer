@@ -67,6 +67,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   S={...src,rev:REV,theta:wd(process.env.GOD_INIT_BEST&&src.gbest?src.gbest.theta:src.theta),adam:null,hof:src.hof.map(wd),uploaded:[],done:[],doneBelow:src.elapsed,took:false,events:[]};
   if(src.best)S.best={win:src.best.win,c:src.best.c,theta:wd(src.best.theta)};
   if(src.gbest)S.gbest={win:src.gbest.win,c:src.gbest.c,theta:wd(src.gbest.theta)};
+  S.startGen=S.gen;
   log('started as a widened copy of the smaller run: gen',S.gen,'training seconds',Math.round(S.elapsed),'stage',S.stage)}
  if(!S){
   S={rev:REV,elapsed:0,gen:0,done:[],hof:[],adam:null,sigma:.04,stage:0,ema:0,stageGens:0};
@@ -120,7 +121,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   for(const st of['in_progress','queued']){const ids=execSync(`gh api "repos/${R}/actions/workflows/${process.env.GOD_STOP_WORKFLOW||'train.yml'}/runs?status=${st}" --jq '.workflow_runs[].id'`).toString().split(/\s+/).filter(Boolean);for(const id of ids)execSync(`gh api -X POST repos/${R}/actions/runs/${id}/cancel`,{stdio:'pipe'})}
   log('the older run is disabled and cancelled; its last state is on the state branch')}catch(err){log('could not stop the older run:',err.message)}};
  // one policy-gradient iteration: the pages play games with sampled buttons, the gradient is summed over the pages, one Adam step
- const PGLR=+(process.env.GOD_PG_LR||2e-4),PGN=+(process.env.GOD_PG_GAMES||32);
+ const PGLR=+(process.env.GOD_PG_LR||.1),PGN=+(process.env.GOD_PG_GAMES||32);
  const pgIter=async()=>{
   const pr=Math.random();let lvl=2,hofTh=null,opp='hard';
   if(pr<.2){lvl=1;opp='normal'}else if(pr<.4&&S.hof.length){hofTh=S.hof[Math.random()*S.hof.length|0];opp='self'}
@@ -131,8 +132,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   const gs=await Promise.all(pages.map(pg=>pg.evaluate(([m,sd])=>trPGgrad(m,sd),[mean,std])));
   const grad=new Float64Array(np),tot=gs.reduce((a,c)=>a+c.n,0)||1;for(const c of gs)for(let k=0;k<np;k++)grad[k]+=c.g[k]/tot;
   let nm=0;for(let k=0;k<np;k++)nm+=grad[k]*grad[k];nm=Math.sqrt(nm);const sc=nm>1?1/nm:1; // clip the gradient length to 1
-  adam.t++;const c1=1-Math.pow(.9,adam.t),c2=1-Math.pow(.999,adam.t);
-  for(let k=0;k<np;k++){const g=grad[k]*sc;adam.m[k]=.9*adam.m[k]+.1*g;adam.v[k]=.999*adam.v[k]+.001*g*g;theta[k]-=PGLR*(adam.m[k]/c1)/(Math.sqrt(adam.v[k]/c2)+1e-8)}
+  // plain gradient steps with momentum (Adam turned the noise of 40,000 steps into full-size steps on every weight and made the bot worse)
+  for(let k=0;k<np;k++){adam.m[k]=.9*adam.m[k]+grad[k]*sc;theta[k]-=PGLR*adam.m[k]}
   if(S.gen%5===0)log('  pg: games',games,'steps',n,'return',mean.toFixed(3),'grad',nm.toFixed(3),'opp',opp);
   return {f:[mean],genWin:wins/games,opp}};
  await uploadPending();
@@ -186,8 +187,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
    // guard against forgetting: track the best weights seen; if a check falls more than 8 points (combined) below it AND a second check agrees, go back to the best
    if(!S.gbest&&S.best)S.gbest={win:S.best.win,theta:S.best.theta};
    if(S.gbest&&S.gbest.c==null)S.gbest.c=.6*S.gbest.win+.4*.7;
-   if(S.gbest&&e.c<S.gbest.c-.08){const e2=await chk(),avg=(e.c+e2.c)/2;log('  guard: second check Hard',(e2.win*100).toFixed(0)+'%, Normal',(e2.n*100).toFixed(0)+'%, combined average',(avg*100).toFixed(0)+'% vs best',(S.gbest.c*100).toFixed(0)+'%');
-    if(avg<S.gbest.c-.08){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);S.restores=(S.restores||0)+1;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,c:avg,win:(e.win+e2.win)/2}}
+   if(!process.env.GOD_NOGUARD&&S.gbest&&e.c<S.gbest.c-.08){const e2=await chk(),avg=(e.c+e2.c)/2;log('  guard: second check Hard',(e2.win*100).toFixed(0)+'%, Normal',(e2.n*100).toFixed(0)+'%, combined average',(avg*100).toFixed(0)+'% vs best',(S.gbest.c*100).toFixed(0)+'%');
+    if(avg<S.gbest.c-.08){theta=Float64Array.from(S.gbest.theta);adam.m.fill(0);adam.v.fill(0);S.restores=(S.restores||0)+1;S.restoreGen=S.gen;log('  GUARD: forgetting confirmed, back to the best weights (restore #'+S.restores+')');e=e2}else e={...e,c:avg,win:(e.win+e2.win)/2}}
    // the best is only replaced by a clearly better one, so one lucky check does not become the target
    if(!S.gbest||e.c>S.gbest.c+.03){S.gbest={win:e.win,c:e.c,theta:Array.from(theta)};S.gbestGen=S.gen}
    // learn from its own wins (from step 4 on, every 3rd check): a very small nudge towards the moves of games it won against Hard,
@@ -213,9 +214,9 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
     if(comb(eb.win,nb.win)>comb(e.win,eN.win)){const gap=bestC()-comb(e.win,eN.win);ckTh=Float64Array.from(S.best.theta);e=eb;eN=nb;note=' (best so far, current was worse)';if(gap>.08)theta=Float64Array.from(S.best.theta)}}
    if(!S.best||comb(e.win,eN.win)>=bestC())S.best={win:e.win,c:comb(e.win,eN.win),theta:Array.from(ckTh)};
    const eE=await evalVs(ckTh,60,null,0);
-   const ck={rev:REV,vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:H1,h2:H2,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
+   const ck={rev:REV,vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:PG?'p'+name:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:H1,h2:H2,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
    fs.writeFileSync(path.join(out,`ck-${name}.json`),JSON.stringify(ck));fs.writeFileSync(path.join(out,'latest.json'),JSON.stringify(ck));
-   if(process.env.GOD_PUBLISH){const d=path.join(PUB,'blob-brawl/god');fs.mkdirSync(d,{recursive:true});for(const n of[`ck-${name}.json`,'latest.json'])fs.copyFileSync(path.join(out,n),path.join(d,n.replace('ck-','')));const ip=path.join(d,'index.json');let idx=[];try{idx=JSON.parse(fs.readFileSync(ip))}catch{}idx=idx.filter(c=>c.stage!==name);idx.push({stage:name,trainSeconds:ck.trainSeconds,gen:ck.gen,win:e.win});fs.writeFileSync(ip,JSON.stringify(idx))}
+   if(process.env.GOD_PUBLISH){const d=path.join(PUB,'blob-brawl/god');fs.mkdirSync(d,{recursive:true});for(const n of[`ck-${name}.json`,'latest.json'])fs.copyFileSync(path.join(out,n),path.join(d,n.replace('ck-','')));const ip=path.join(d,'index.json');let idx=[];try{idx=JSON.parse(fs.readFileSync(ip))}catch{}idx=idx.filter(c=>c.stage!==name);idx.push({stage:PG?'p'+name:name,trainSeconds:ck.trainSeconds,gen:ck.gen,win:e.win});fs.writeFileSync(ip,JSON.stringify(idx))}
    log('CHECKPOINT',name+note,'win vs Hard',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'| vs Easy',(eE.win*100).toFixed(0)+'%','vs Normal',(eN.win*100).toFixed(0)+'%');
    if(TAKE&&!S.took&&sec>=5400){
     // is the hidden run better than the bot on the site? Its win rate against Hard (320 games in all) must beat the public checkpoint's by 3 points
@@ -224,7 +225,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
      if(cur&&e.win<cur.win-.15){log('TAKEOVER CHECK: hidden run',(e.win*100).toFixed(0)+'% vs Hard, public bot',(cur.win*100).toFixed(0)+'% - too far behind, skipping the long test');await uploadPending();continue}
      const e2=await evalVs(ckTh,PG?300:200),big=(e.win*120+e2.win*(PG?300:200))/(PG?420:320);
      log('TAKEOVER CHECK: hidden run',(big*100).toFixed(0)+'% vs Hard, public bot',cur?(cur.win*100).toFixed(0)+'% ('+cur.stage+')':'none');
-     if(!cur||(big>=cur.win+(PG?.05:.03)&&(!PG||(eN.win>=(cur.normal??0)-.05&&eE.win>=(cur.easy??0)-.05)))){S.took=true;log('TAKEOVER: the hidden run is better, publishing it');await uploadPending();stopOld()}}
+     if(PG&&(note||S.elapsed-S.doneBelow<5400||S.gen-(S.restoreGen||S.startGen||0)<100)){log('TAKEOVER CHECK skipped: weights not trained long enough by this run since the start or the last restore')}
+     else if(!cur||(big>=cur.win+(PG?.05:.03)&&(!PG||(eN.win>=(cur.normal??0)-.05&&eE.win>=(cur.easy??0)-.05)))){S.took=true;log('TAKEOVER: the hidden run is better, publishing it');await uploadPending();stopOld()}}
     catch(err){log('takeover check failed:',err.message)}}
    await uploadPending();
   }
