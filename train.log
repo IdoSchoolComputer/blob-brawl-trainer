@@ -1,0 +1,107 @@
+19:13:42 started as a widened copy of the smaller run: gen 995 training seconds 73807 stage 4
+19:13:54   pg: games 32 steps 39672 return -0.016 grad 0.101 opp normal
+19:14:44 gen 1000 meanFit -0.017 max -0.017 opp self stage 4 win 44% ema 0% sigma 0.000 R 0
+19:15:07   vs Hard: win 53% loss 45% stockDiff 0.03 (100 games), vs Normal 77% (60 games)
+19:15:16   pg: games 32 steps 36186 return -0.082 grad 0.128 opp hard
+19:15:52 gen 1005 meanFit -0.095 max -0.095 opp hard stage 4 win 19% ema 0% sigma 0.000 R 0
+19:16:09   pg: games 32 steps 48997 return -0.012 grad 0.090 opp self
+19:16:45 gen 1010 meanFit -0.044 max -0.044 opp hard stage 4 win 38% ema 0% sigma 0.000 R 0
+19:16:55   pg: games 32 steps 38936 return -0.025 grad 0.100 opp hard
+19:17:41 gen 1015 meanFit 0.013 max 0.013 opp self stage 4 win 50% ema 0% sigma 0.000 R 0
+19:17:51   pg: games 32 steps 37152 return -0.058 grad 0.107 opp hard
+19:18:37 gen 1020 meanFit -0.028 max -0.028 opp normal stage 4 win 41% ema 0% sigma 0.000 R 0
+19:18:54   pg: games 32 steps 46610 return -0.001 grad 0.099 opp self
+19:19:41 gen 1025 meanFit 0.004 max 0.004 opp self stage 4 win 50% ema 0% sigma 0.000 R 0
+19:20:00   pg: games 32 steps 51483 return -0.017 grad 0.087 opp self
+19:20:36 gen 1030 meanFit -0.069 max -0.069 opp hard stage 4 win 31% ema 0% sigma 0.000 R 0
+19:20:46   pg: games 32 steps 37568 return -0.070 grad 0.109 opp hard
+19:21:27 gen 1035 meanFit -0.061 max -0.061 opp hard stage 4 win 34% ema 0% sigma 0.000 R 0
+19:21:37   pg: games 32 steps 39701 return -0.025 grad 0.111 opp normal
+19:22:14 gen 1040 meanFit -0.035 max -0.035 opp normal stage 4 win 31% ema 0% sigma 0.000 R 0
+19:22:34   vs Hard: win 47% loss 51% stockDiff -0.10 (100 games), vs Normal 77% (60 games)
+19:22:43   pg: games 32 steps 36685 return -0.049 grad 0.105 opp hard
+19:23:26 gen 1045 meanFit -0.010 max -0.010 opp self stage 4 win 41% ema 0% sigma 0.000 R 0
+19:23:37   pg: games 32 steps 41357 return -0.047 grad 0.101 opp normal
+19:24:41 gen 1050 meanFit -0.019 max -0.019 opp self stage 4 win 31% ema 0% sigma 0.000 R 0
+19:24:51   pg: games 32 steps 39387 return -0.077 grad 0.099 opp hard
+19:25:26 gen 1055 meanFit -0.041 max -0.041 opp hard stage 4 win 44% ema 0% sigma 0.000 R 0
+19:25:36   pg: games 32 steps 40292 return -0.033 grad 0.107 opp normal
+19:26:21 gen 1060 meanFit -0.095 max -0.095 opp hard stage 4 win 28% ema 0% sigma 0.000 R 0
+19:26:37   pg: games 32 steps 46062 return -0.028 grad 0.088 opp self
+19:27:22 gen 1065 meanFit -0.019 max -0.019 opp normal stage 4 win 41% ema 0% sigma 0.000 R 0
+19:27:32   pg: games 32 steps 40452 return -0.032 grad 0.092 opp hard
+19:28:10 gen 1070 meanFit -0.030 max -0.030 opp hard stage 4 win 41% ema 0% sigma 0.000 R 0
+19:28:20   pg: games 32 steps 38440 return -0.094 grad 0.109 opp hard
+19:29:06 gen 1075 meanFit -0.105 max -0.105 opp hard stage 4 win 25% ema 0% sigma 0.000 R 0
+19:29:15   pg: games 32 steps 35464 return -0.090 grad 0.133 opp hard
+19:29:59 gen 1080 meanFit -0.009 max -0.009 opp self stage 4 win 41% ema 0% sigma 0.000 R 0
+19:30:19   vs Hard: win 49% loss 50% stockDiff -0.12 (100 games), vs Normal 62% (60 games)
+19:30:38   guard: second check Hard 52%, Normal 65%, combined average 56% vs best 64%
+19:30:38   GUARD: forgetting confirmed, back to the best weights (restore #4)
+19:30:47   pg: games 32 steps 34692 return -0.006 grad 0.111 opp normal
+19:31:41 gen 1085 meanFit -0.037 max -0.037 opp self stage 4 win 38% ema 0% sigma 0.000 R 0
+19:31:58   pg: games 32 steps 47531 return -0.020 grad 0.101 opp self
+19:32:47 gen 1090 meanFit -0.107 max -0.107 opp hard stage 4 win 22% ema 0% sigma 0.000 R 0
+19:32:56   pg: games 32 steps 36498 return -0.082 grad 0.115 opp hard
+19:33:32 gen 1095 meanFit -0.085 max -0.085 opp hard stage 4 win 25% ema 0% sigma 0.000 R 0
+19:33:42   pg: games 32 steps 37912 return -0.036 grad 0.116 opp normal
+19:34:18 gen 1100 meanFit -0.116 max -0.116 opp hard stage 4 win 22% ema 0% sigma 0.000 R 0
+19:34:27   pg: games 32 steps 35592 return -0.100 grad 0.100 opp hard
+19:35:11 gen 1105 meanFit -0.026 max -0.026 opp hard stage 4 win 47% ema 0% sigma 0.000 R 0
+19:35:28   pg: games 32 steps 49357 return -0.015 grad 0.086 opp self
+19:36:23 gen 1110 meanFit -0.057 max -0.057 opp self stage 4 win 19% ema 0% sigma 0.000 R 0
+19:36:33   pg: games 32 steps 36133 return -0.100 grad 0.116 opp hard
+19:37:26 gen 1115 meanFit -0.133 max -0.133 opp hard stage 4 win 13% ema 0% sigma 0.000 R 0
+19:37:36   pg: games 32 steps 41520 return -0.040 grad 0.102 opp normal
+19:38:20 gen 1120 meanFit -0.114 max -0.114 opp hard stage 4 win 13% ema 0% sigma 0.000 R 0
+19:38:41   vs Hard: win 37% loss 63% stockDiff -0.58 (100 games), vs Normal 38% (60 games)
+19:38:59   guard: second check Hard 24%, Normal 40%, combined average 34% vs best 64%
+19:38:59   GUARD: forgetting confirmed, back to the best weights (restore #5)
+19:39:08   pg: games 32 steps 32695 return -0.056 grad 0.114 opp hard
+19:40:01 gen 1125 meanFit -0.100 max -0.100 opp hard stage 4 win 19% ema 0% sigma 0.000 R 0
+19:40:10   pg: games 32 steps 33749 return -0.103 grad 0.110 opp hard
+19:40:57 gen 1130 meanFit -0.083 max -0.083 opp hard stage 4 win 25% ema 0% sigma 0.000 R 0
+19:41:06   pg: games 32 steps 35397 return -0.039 grad 0.093 opp hard
+19:41:50 gen 1135 meanFit -0.115 max -0.115 opp hard stage 4 win 19% ema 0% sigma 0.000 R 0
+19:42:00   pg: games 32 steps 37921 return -0.023 grad 0.136 opp normal
+19:42:42 gen 1140 meanFit -0.043 max -0.043 opp self stage 4 win 31% ema 0% sigma 0.000 R 0
+19:42:51   pg: games 32 steps 36981 return -0.090 grad 0.110 opp normal
+19:43:38 gen 1145 meanFit -0.105 max -0.105 opp hard stage 4 win 19% ema 0% sigma 0.000 R 0
+19:44:28 CHECKPOINT 21h (best so far, current was worse) win vs Hard 58% loss 42% stockDiff 0.25 | vs Easy 87% vs Normal 68%
+19:45:02 TAKEOVER CHECK: hidden run 53% vs Hard, public bot 47% (21h)
+19:45:02 TAKEOVER: the hidden run is better, publishing it
+19:45:03 uploaded 21h
+19:45:07 the older run is disabled and cancelled; its last state is on the state branch
+19:45:18   pg: games 32 steps 39097 return -0.082 grad 0.106 opp hard
+19:45:58 gen 1150 meanFit -0.059 max -0.059 opp hard stage 4 win 38% ema 0% sigma 0.000 R 0
+19:46:16   pg: games 32 steps 53144 return -0.004 grad 0.093 opp self
+19:47:04 gen 1155 meanFit -0.067 max -0.067 opp normal stage 4 win 31% ema 0% sigma 0.000 R 0
+19:47:14   pg: games 32 steps 40851 return -0.053 grad 0.100 opp hard
+19:48:00 gen 1160 meanFit -0.083 max -0.083 opp hard stage 4 win 22% ema 0% sigma 0.000 R 0
+19:48:20   vs Hard: win 39% loss 61% stockDiff -0.51 (100 games), vs Normal 58% (60 games)
+19:48:41   guard: second check Hard 35%, Normal 62%, combined average 46% vs best 64%
+19:48:41   GUARD: forgetting confirmed, back to the best weights (restore #6)
+19:48:58   pg: games 32 steps 47890 return -0.026 grad 0.099 opp self
+19:49:34 gen 1165 meanFit -0.052 max -0.052 opp hard stage 4 win 38% ema 0% sigma 0.000 R 0
+19:49:44   pg: games 32 steps 37823 return -0.023 grad 0.102 opp hard
+19:50:20 gen 1170 meanFit -0.092 max -0.092 opp hard stage 4 win 25% ema 0% sigma 0.000 R 0
+19:50:30   pg: games 32 steps 38144 return -0.066 grad 0.105 opp hard
+19:51:06 gen 1175 meanFit -0.100 max -0.100 opp hard stage 4 win 22% ema 0% sigma 0.000 R 0
+19:51:16   pg: games 32 steps 38382 return -0.028 grad 0.116 opp normal
+19:51:51 gen 1180 meanFit -0.122 max -0.122 opp hard stage 4 win 19% ema 0% sigma 0.000 R 0
+19:52:00   pg: games 32 steps 35805 return 0.005 grad 0.102 opp normal
+19:52:46 gen 1185 meanFit -0.046 max -0.046 opp self stage 4 win 31% ema 0% sigma 0.000 R 0
+19:52:55   pg: games 32 steps 33427 return -0.074 grad 0.122 opp normal
+19:53:30 gen 1190 meanFit -0.130 max -0.130 opp hard stage 4 win 9% ema 0% sigma 0.000 R 0
+19:53:39   pg: games 32 steps 34310 return -0.126 grad 0.125 opp normal
+19:54:26 gen 1195 meanFit -0.045 max -0.045 opp normal stage 4 win 38% ema 0% sigma 0.000 R 0
+19:54:41   pg: games 32 steps 43288 return -0.053 grad 0.089 opp self
+19:55:24 gen 1200 meanFit -0.027 max -0.027 opp self stage 4 win 41% ema 0% sigma 0.000 R 0
+19:55:45   vs Hard: win 28% loss 72% stockDiff -0.96 (100 games), vs Normal 43% (60 games)
+19:56:05   guard: second check Hard 32%, Normal 42%, combined average 35% vs best 64%
+19:56:05   GUARD: forgetting confirmed, back to the best weights (restore #7)
+19:56:14   pg: games 32 steps 35932 return -0.096 grad 0.125 opp hard
+19:57:06 gen 1205 meanFit 0.005 max 0.005 opp self stage 4 win 47% ema 0% sigma 0.000 R 0
+19:57:16   pg: games 32 steps 34985 return -0.049 grad 0.110 opp hard
+19:58:05 gen 1210 meanFit -0.033 max -0.033 opp self stage 4 win 34% ema 0% sigma 0.000 R 0
+19:58:15   pg: games 32 steps 39695 return -0.079 grad 0.105 opp hard
