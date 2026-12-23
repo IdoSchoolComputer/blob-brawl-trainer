@@ -32,7 +32,7 @@ function trEval(thetaA,thetaB,games,lvlB){
  }
  return res;
 }
-function trShape(a,b){GOD_H1=a;GOD_H2=b} // wider networks: called once per page before anything else
+function trShape(a,b,hold){GOD_H1=a;GOD_H2=b;GOD_HOLD=hold||1} // wider networks: called once per page before anything else
 function trNP(ni){return ni*GOD_H1+GOD_H1+GOD_H1*GOD_H2+GOD_H2+GOD_H2*GOD_NO+GOD_NO}
 function trInitW(ni,seed){
  let s=seed||1;const r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};

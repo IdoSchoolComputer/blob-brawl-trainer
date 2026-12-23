@@ -27,7 +27,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
  const b=await chromium.launch();const pages=[];
  for(let i=0;i<+NW;i++){const pg=await b.newPage();pg.on('pageerror',e=>log('PAGEERR',e.message));
   await pg.addInitScript(()=>{window.requestAnimationFrame=()=>0});
-  await pg.goto(URL);await pg.waitForTimeout(600);await pg.waitForFunction(()=>typeof godFeat==='function');await pg.addScriptTag({content:lib});await pg.evaluate(([a,b])=>trShape(a,b),[+(process.env.GOD_H1||128),+(process.env.GOD_H2||64)]);pages.push(pg)}
+  await pg.goto(URL);await pg.waitForTimeout(600);await pg.waitForFunction(()=>typeof godFeat==='function');await pg.addScriptTag({content:lib});await pg.evaluate(([a,b,c])=>trShape(a,b,c),[+(process.env.GOD_H1||128),+(process.env.GOD_H2||64),+(process.env.GOD_HOLD||1)]);pages.push(pg)}
  const ev=(pg,th,thB,games,lvlB)=>pg.evaluate(([a,b2,g,l])=>trEval(a,b2,g,l),[th,thB,games,lvlB]);
  const rndG=(n,rnd=Math.random)=>{const R=k=>k[rnd()*k.length|0];const all=[],ch=[];return Array.from({length:n},()=>({wa:rnd()<.08?'fists':R(WK),wb:rnd()<.08?'fists':R(WK),ca:R(CH),cb:R(CH),flip:rnd()<.5}) /* flip: which side the learner starts on; the same for a candidate and its mirror image */)};
  const WK=await pages[0].evaluate(()=>TR_ALL),CH=await pages[0].evaluate(()=>TR_CH);
@@ -109,6 +109,8 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   log('imitation done loss',bc.loss.toFixed(3),'ni',bc.ni,'secs',Math.round((Date.now()-t0)/1000));
  }
  evSink=m=>{(S.events=S.events||[]).push([S.gen,m.slice(0,170)]);if(S.events.length>400)S.events.shift()};
+ // hold test (GOD_HOLD=4): the network decides every 4th step only; the weights start from the old run, so its best-so-far records and league are cleared once
+ if(+process.env.GOD_HOLD>1&&!S.holdInit){S.holdInit=1;S.gbest=null;S.best=null;S.hof=[]}
  const np=S.theta.length;let theta=Float64Array.from(S.theta);
  const adam=S.adam?{m:Float64Array.from(S.adam.m),v:Float64Array.from(S.adam.v),t:S.adam.t}:{m:new Float64Array(np),v:new Float64Array(np),t:0};
  // one-time reset (set GOD_RESET_ID in the workflow): go back to the best weights with fresh Adam moments, once per id
@@ -252,7 +254,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
     if(comb(eb.win,nb.win)>comb(e.win,eN.win)){const gap=bestC()-comb(e.win,eN.win);ckTh=Float64Array.from(S.best.theta);e=eb;eN=nb;note=' (best so far, current was worse)';if(gap>.08)theta=Float64Array.from(S.best.theta)}}
    if(!S.best||comb(e.win,eN.win)>=bestC())S.best={win:e.win,c:comb(e.win,eN.win),theta:Array.from(ckTh)};
    const eE=await evalVs(ckTh,60,null,0);
-   const ck={rev:REV,vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:PG?'p'+name:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:H1,h2:H2,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
+   const ck={hold:+process.env.GOD_HOLD>1?+process.env.GOD_HOLD:undefined,rev:REV,vsEasy:{win:eE.win},vsNormal:{win:eN.win},v:3,stage:PG?'p'+name:name,trainSeconds:Math.round(S.elapsed),gen:S.gen,ni:S.ni,h1:H1,h2:H2,no:9,groups:S.groups,vsHard:e,w:fl(ckTh)};
    fs.writeFileSync(path.join(out,`ck-${name}.json`),JSON.stringify(ck));fs.writeFileSync(path.join(out,'latest.json'),JSON.stringify(ck));
    if(process.env.GOD_PUBLISH){const d=path.join(PUB,'blob-brawl/god');fs.mkdirSync(d,{recursive:true});for(const n of[`ck-${name}.json`,'latest.json'])fs.copyFileSync(path.join(out,n),path.join(d,n.replace('ck-','')));const ip=path.join(d,'index.json');let idx=[];try{idx=JSON.parse(fs.readFileSync(ip))}catch{}idx=idx.filter(c=>c.stage!==name);idx.push({stage:PG?'p'+name:name,trainSeconds:ck.trainSeconds,gen:ck.gen,win:e.win});fs.writeFileSync(ip,JSON.stringify(idx))}
    log('CHECKPOINT',name+note,'win vs Hard',(e.win*100).toFixed(0)+'%','loss',(e.loss*100).toFixed(0)+'%','stockDiff',e.stocks.toFixed(2),'| vs Easy',(eE.win*100).toFixed(0)+'%','vs Normal',(eN.win*100).toFixed(0)+'%');
