@@ -50,7 +50,8 @@ jobs:
           GOD_TAKEOVER: "1"
           GOD_RESET_ID: guard-fix-1
           GOD_INIT_FROM: init/state.json
-          GOD_POP: "32"
+          GOD_POP: "128"       # 4 machines (this one + 3 helpers from train-helper.yml) play 32 pairs each
+          GOD_WORKERS: "4"
           GH_TOKEN: ${{ github.token }}
         run: |
           # every 30 minutes a copy of the state goes to the "state" branch, so a lost runner costs at most 30 minutes

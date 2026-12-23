@@ -1,0 +1,35 @@
+name: train-helper
+# Three helper machines for train-big: each plays every 4th candidate of a generation (work comes through the site's relay), so
+# one generation has 4x the games in the same time. If they are missing the leader trains alone with a smaller population.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 */6 * * *"
+permissions:
+  contents: read
+jobs:
+  help:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix: { k: [1, 2, 3] }
+    concurrency:
+      group: helper-${{ matrix.k }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install
+        run: npm i --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Help
+        env:
+          GOD_UPLOAD_TOKEN: ${{ secrets.GOD_UPLOAD_TOKEN }}
+          GOD_GAME_URL: ${{ vars.SITE_URL || 'https://alon.gensh.workers.dev' }}
+          GOD_UPLOAD_URL: ${{ vars.SITE_URL || 'https://alon.gensh.workers.dev' }}
+          GOD_H1: "256"
+          GOD_H2: "128"
+          GOD_WORKERS: "4"
+          GOD_FOLLOW: ${{ matrix.k }}
+        run: node train.cjs helper${{ matrix.k }} 21000 "$(nproc)"

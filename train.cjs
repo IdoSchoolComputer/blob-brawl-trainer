@@ -29,20 +29,50 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   await pg.addInitScript(()=>{window.requestAnimationFrame=()=>0});
   await pg.goto(URL);await pg.waitForTimeout(600);await pg.waitForFunction(()=>typeof godFeat==='function');await pg.addScriptTag({content:lib});await pg.evaluate(([a,b])=>trShape(a,b),[+(process.env.GOD_H1||128),+(process.env.GOD_H2||64)]);pages.push(pg)}
  const ev=(pg,th,thB,games,lvlB)=>pg.evaluate(([a,b2,g,l])=>trEval(a,b2,g,l),[th,thB,games,lvlB]);
- const rndG=n=>{const R=k=>k[Math.random()*k.length|0];const all=[],ch=[];return Array.from({length:n},()=>({wa:Math.random()<.08?'fists':R(WK),wb:Math.random()<.08?'fists':R(WK),ca:R(CH),cb:R(CH),flip:Math.random()<.5}) /* flip: which side the learner starts on; the same for a candidate and its mirror image */)};
+ const rndG=(n,rnd=Math.random)=>{const R=k=>k[rnd()*k.length|0];const all=[],ch=[];return Array.from({length:n},()=>({wa:rnd()<.08?'fists':R(WK),wb:rnd()<.08?'fists':R(WK),ca:R(CH),cb:R(CH),flip:rnd()<.5}) /* flip: which side the learner starts on; the same for a candidate and its mirror image */)};
  const WK=await pages[0].evaluate(()=>TR_ALL),CH=await pages[0].evaluate(()=>TR_CH);
  // spread jobs over pages
  const par=async(jobs)=>{const res=new Array(jobs.length);let next=0;await Promise.all(pages.map(async pg=>{while(true){const i=next++;if(i>=jobs.length)return;res[i]=await jobs[i](pg)}}));return res};
  const score=r=>{ // fitness of a finished round for the learner
   const d=Math.max(-1,Math.min(1,(r.da-r.db)/200));
   // small penalties for doing nothing: pressing no button at all, and long stretches (8 s+) without dealing any damage
-  const strict=S&&S.stage>=4; // step 5: winning counts more, partial credit (damage) less
+  const strict=S?S.stage>=4:FSTRICT; // step 5: winning counts more, partial credit (damage) less
   return r.win*(strict?1.6:1)+(strict?.4:.5)*(r.sa-r.sb)/3+(strict?.12:.3)*d+(r.win>0?.2*(1-r.t/100):0)-.15*(r.idle||0)-.1*(r.passive||0)
    // button mashing: the scripted Hard bot presses hit on 3.5% of steps and dash on 1.4%; going well beyond that costs a little
    -.4*Math.max(0,(r.pa||0)-.08)-.6*Math.max(0,(r.pd||0)-.04)
    // switching weapons (it never did): a small bonus for the first two real switches in a round, nothing for more
    +.03*Math.min(2,r.sw||0)/2};
  const sf=path.join(out,'state.json');let S;
+
+ // ---- several machines: the leader (GOD_FOLLOW unset) shares each generation with helpers (GOD_FOLLOW=1..N-1) through the site's relay.
+ // Candidate pair i (a candidate and its mirror image) is played by machine i%N; noise and games come from a seed, so everybody makes the same ones.
+ let FSTRICT=false;
+ const NWK=+(process.env.GOD_WORKERS||1),FOL=+(process.env.GOD_FOLLOW||0),RTOK=process.env.GOD_UPLOAD_TOKEN;
+ const REL=(process.env.GOD_UPLOAD_URL||'').replace(/\/+$/,'')+'/api/blob-brawl/god/relay/';
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const rput=async(k,o)=>{try{const r=await fetch(REL+k,{method:'POST',headers:{Authorization:'Bearer '+RTOK,'Content-Type':'application/json'},body:JSON.stringify(o)});return r.ok}catch{return false}};
+ const rget=async k=>{try{const r=await fetch(REL+k,{headers:{Authorization:'Bearer '+RTOK}});return r.ok?await r.json():null}catch{return null}};
+ const mulb=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const gaussR=rnd=>{let u=0;while(!u)u=rnd();const v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+ const b64=a=>Buffer.from(new Float32Array(a).buffer).toString('base64');
+ const unb64=s=>Float64Array.from(new Float32Array(new Uint8Array(Buffer.from(s,'base64')).buffer));
+ const flr=a=>Array.from(a,v=>+v.toFixed(5));
+ const epsOf=(seed,i,n)=>{const r=mulb(seed*7919+i*104729+1);return Float64Array.from({length:n},()=>gaussR(r))};
+ const gamesOf=(seed,i,n)=>rndG(n,mulb(seed*6151+i*15485863+7));
+ const evalPair=(pg,th0,sigma,seed,i,sg,R,hofTh,lvlB)=>{const e=epsOf(seed,i,th0.length);
+  return ev(pg,flr(th0.map((v,k)=>v+sg*sigma*e[k])),hofTh,gamesOf(seed,i,R),lvlB).then(rs=>({s:rs.reduce((a,r)=>a+score(r),0)/rs.length,w:rs.filter(r=>r.win>0).length/rs.length}))};
+ const mine=(pop,k)=>{const o=[];for(let i=k;i<pop;i+=NWK)for(const sg of[1,-1])o.push([i,sg]);return o};
+ if(FOL){
+  log('helper',FOL,'of',NWK,'waiting for work from the leader');let last='',idle=Date.now();
+  while(Date.now()-idle<10800000){
+   const t=await rget('task');if(!t||t.gen+':'+t.seed===last){await sleep(6000);continue}
+   const th=await rget('theta'),hf=t.hof?await rget('hof'):null;if(!th||th.g!==t.gen||(t.hof&&(!hf||hf.g!==t.gen))){await sleep(2000);continue}
+   last=t.gen+':'+t.seed;idle=Date.now();FSTRICT=!!t.strict;
+   const th0=unb64(th.w),hofTh=hf?Array.from(unb64(hf.w)):null,m=mine(t.pop,FOL),t0=Date.now();
+   const fr=await par(m.map(([i,sg])=>pg=>evalPair(pg,th0,t.sigma,t.seed,i,sg,t.R,hofTh,t.lvl)));
+   const ok=await rput('res'+FOL,{gen:t.gen,seed:t.seed,v:fr.flatMap(x=>[+x.s.toFixed(4),+x.w.toFixed(3)])});
+   log('helper',FOL,'gen',t.gen,m.length,'games sets in',((Date.now()-t0)/1000|0)+'s',ok?'sent':'SEND FAILED')}
+  log('helper: no work for 3 hours, stopping');await b.close();srv.close();return}
  const H1=+(process.env.GOD_H1||128),H2=+(process.env.GOD_H2||64); // hidden layer sizes (a wider network: GOD_H1=256 GOD_H2=128 GOD_REV=7)
  const PG=process.env.GOD_MODE==='pg'; // policy gradient run instead of evolution strategies
  const TAKE=!!process.env.GOD_TAKEOVER; // a second run that trains in secret and only goes public (and stops the older run) once it beats the one on the site
@@ -155,19 +185,25 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Mat
   opp=['easy','normal','hard'][lvlB];main=lvlB===st;
   // stage 3 (after it beats Hard): 35% its own earlier versions, 50% Hard and 15% Normal, so it keeps what it learned against the scripted bots
   if(st>=2&&S.hof.length&&pr>=acc){hofTh=S.hof[Math.random()*S.hof.length|0];opp='self';lvlB=2;main=false}
-  const eps=Array.from({length:POP},()=>Float64Array.from({length:np},gauss));
-  const games=Array.from({length:POP},()=>rndG(R)); // the same games for a candidate and its mirror image
-  const jobs=[];
-  for(let i=0;i<POP;i++)for(const sg of[1,-1]){
-   const th=fl(theta.map((v,k)=>v+sg*sigma*eps[i][k]));
-   jobs.push(pg=>ev(pg,th,hofTh,games[i],lvlB).then(rs=>({s:rs.reduce((a,r)=>a+score(r),0)/rs.length,w:rs.filter(r=>r.win>0).length/rs.length})))}
-  const fr=await par(jobs);f=fr.map(x=>x.s);genWin=fr.reduce((a,x)=>a+x.w,0)/fr.length;
+  // helpers (if any) take every NWK-th candidate pair; without answers from them the leader plays a smaller population by itself
+  const seed=Math.floor(Math.random()*1e9),popE=NWK>1&&!S.helpers?Math.max(2,Math.ceil(POP/NWK)):POP,th0=Float64Array.from(Float32Array.from(theta)),tp=Date.now();
+  const fr=new Array(2*popE);const put=(i,sg,x)=>{fr[2*i+(sg===1?0:1)]=x};
+  if(NWK>1){const ok=await rput('theta',{g:S.gen,w:b64(th0)})&&(!hofTh||await rput('hof',{g:S.gen,w:b64(hofTh)}))&&await rput('task',{gen:S.gen,seed,sigma,R,pop:popE,lvl:lvlB,hof:!!hofTh,strict:S.stage>=4});if(!ok)log('relay: could not hand out the work')}
+  const m0=NWK>1?mine(popE,0):Array.from({length:popE},(_,i)=>i).flatMap(i=>[[i,1],[i,-1]]);
+  (await par(m0.map(([i,sg])=>pg=>evalPair(pg,th0,sigma,seed,i,sg,R,hofTh,lvlB)))).forEach((x,j)=>put(m0[j][0],m0[j][1],x));
+  if(NWK>1){const own=Date.now()-tp,wait=S.helpers?Math.max(120000,own*.7):15000,t1=Date.now(),got=new Set();
+   while(got.size<NWK-1&&Date.now()-t1<wait){for(let k=1;k<NWK;k++)if(!got.has(k)){const o=await rget('res'+k);if(o&&o.gen===S.gen&&o.seed===seed){mine(popE,k).forEach(([i,sg],j)=>put(i,sg,{s:o.v[2*j],w:o.v[2*j+1]}));got.add(k)}}
+    if(got.size<NWK-1)await sleep(4000)}
+   S.helpers=got.size;if(got.size<NWK-1&&got.size>0||S.gen%50===0)log('  helpers answered:',got.size,'of',NWK-1);
+   const miss=[];for(let i=0;i<popE;i++)for(const sg of[1,-1])if(!fr[2*i+(sg===1?0:1)])miss.push([i,sg]);
+   if(miss.length)(await par(miss.map(([i,sg])=>pg=>evalPair(pg,th0,sigma,seed,i,sg,R,hofTh,lvlB)))).forEach((x,j)=>put(miss[j][0],miss[j][1],x))}
+  f=fr.map(x=>x.s);genWin=fr.reduce((a,x)=>a+x.w,0)/fr.length;
   // antithetic, centered ranks
   const idxs=Array.from({length:f.length},(_,i)=>i).sort((a,b)=>f[a]-f[b]);const rk=new Array(f.length);idxs.forEach((id,r)=>rk[id]=r/(f.length-1)-.5);
   const grad=new Float64Array(np);
-  for(let i=0;i<POP;i++){const c=rk[2*i]-rk[2*i+1];for(let k=0;k<np;k++)grad[k]+=c*eps[i][k]}
+  for(let i=0;i<popE;i++){const c=rk[2*i]-rk[2*i+1],e=epsOf(seed,i,np);for(let k=0;k<np;k++)grad[k]+=c*e[k]}
   adam.t++;const c1=1-Math.pow(.9,adam.t),c2=1-Math.pow(.999,adam.t);
-  for(let k=0;k<np;k++){const g=-grad[k]/(POP*sigma)/2;adam.m[k]=.9*adam.m[k]+.1*g;adam.v[k]=.999*adam.v[k]+.001*g*g;theta[k]-=lr*(adam.m[k]/c1)/(Math.sqrt(adam.v[k]/c2)+1e-8)+1e-5*theta[k]}
+  for(let k=0;k<np;k++){const g=-grad[k]/(popE*sigma)/2;adam.m[k]=.9*adam.m[k]+.1*g;adam.v[k]=.999*adam.v[k]+.001*g*g;theta[k]-=lr*(adam.m[k]/c1)/(Math.sqrt(adam.v[k]/c2)+1e-8)+1e-5*theta[k]}
   }
   S.gen++;S.elapsed=now();let realCheck=null;
   if(main){S.ema=S.gen>1&&S.ema?S.ema*.8+genWin*.2:genWin;S.stageGens=(S.stageGens|0)+1;S.lastWin=S.ema;
