@@ -1,0 +1,1404 @@
+08:14:38 started as a widened copy of the smaller run: gen 655 training seconds 36741 stage 3
+08:34:11 gen 660 meanFit 0.108 max 0.964 opp normal stage 3 win 56% ema 0% sigma 0.030 R 8
+08:35:42 CHECKPOINT 630m (best so far, current was worse) win vs Hard 43% loss 54% stockDiff -0.27 | vs Easy 93% vs Normal 65%
+08:36:33 TAKEOVER CHECK: hidden run 48% vs Hard, public bot 52% (6h)
+08:47:52 gen 665 meanFit -0.438 max 0.896 opp hard stage 3 win 39% ema 0% sigma 0.029 R 8
+09:04:35 resumed at 38734 s gen 665 stage 3
+09:18:36 gen 670 meanFit -0.296 max 0.481 opp hard stage 3 win 45% ema 0% sigma 0.029 R 8
+09:22:03 CHECKPOINT 11h (best so far, current was worse) win vs Hard 49% loss 51% stockDiff -0.06 | vs Easy 90% vs Normal 62%
+09:22:50 TAKEOVER CHECK: hidden run 51% vs Hard, public bot 52% (6h)
+09:31:17 gen 675 meanFit -0.381 max 1.176 opp hard stage 3 win 42% ema 0% sigma 0.029 R 8
+09:31:39   vs Hard: win 40% loss 60% stockDiff -0.37 (100 games)
+09:32:03   guard: second check 43%, average 42% vs best 52%
+09:32:03   GUARD: forgetting confirmed, back to the best weights (restore #3)
+09:45:31 gen 680 meanFit -0.309 max 0.929 opp hard stage 3 win 46% ema 0% sigma 0.029 R 8
+09:53:53 CHECKPOINT 690m win vs Hard 52% loss 48% stockDiff 0.17 | vs Easy 97% vs Normal 72%
+09:54:36 TAKEOVER CHECK: hidden run 56% vs Hard, public bot 48% (12h)
+09:54:36 TAKEOVER: the hidden run is better, publishing it
+09:54:37 uploaded 11h
+09:54:38 uploaded 630m
+09:54:39 uploaded 690m
+09:54:41 the older run is disabled and cancelled; its last state is on the state branch
+10:03:53 gen 685 meanFit -0.204 max 1.167 opp hard stage 3 win 49% ema 0% sigma 0.028 R 8
+10:20:53 CHECKPOINT 12h win vs Hard 52% loss 48% stockDiff -0.08 | vs Easy 83% vs Normal 67%
+10:20:55 uploaded 12h
+10:34:21 gen 690 meanFit -0.168 max 0.662 opp self stage 3 win 48% ema 0% sigma 0.028 R 10
+10:50:54 gen 695 meanFit -0.125 max 0.879 opp self stage 3 win 48% ema 0% sigma 0.027 R 10
+11:12:10 gen 700 meanFit -0.273 max 0.711 opp self stage 3 win 44% ema 0% sigma 0.027 R 10
+11:12:33   vs Hard: win 50% loss 50% stockDiff 0.03 (100 games)
+11:13:08   refresh from Hard: 3% vs 50% before (dropped)
+11:34:07 gen 705 meanFit -0.285 max 0.611 opp self stage 3 win 41% ema 0% sigma 0.027 R 10
+11:59:03 gen 710 meanFit -0.206 max 0.914 opp self stage 3 win 45% ema 0% sigma 0.026 R 10
+12:15:58 gen 715 meanFit -0.236 max 0.450 opp hard stage 3 win 47% ema 0% sigma 0.026 R 10
+12:33:08 gen 720 meanFit -0.268 max 0.755 opp self stage 3 win 41% ema 0% sigma 0.026 R 10
+12:54:46 gen 725 meanFit -0.264 max 0.591 opp self stage 3 win 41% ema 0% sigma 0.025 R 10
+12:55:12   vs Hard: win 45% loss 54% stockDiff -0.08 (100 games)
+13:20:20 gen 730 meanFit -0.169 max 0.627 opp self stage 3 win 44% ema 0% sigma 0.025 R 10
+13:21:38 resumed at 54079 s gen 730 stage 3
+13:35:05 gen 735 meanFit 0.273 max 1.354 opp normal stage 3 win 64% ema 0% sigma 0.025 R 6
+13:48:20 gen 740 meanFit -0.306 max 0.830 opp hard stage 3 win 43% ema 0% sigma 0.025 R 6
+13:58:29 gen 745 meanFit -0.331 max 1.189 opp hard stage 3 win 44% ema 0% sigma 0.025 R 6
+14:11:44 gen 750 meanFit -0.350 max 1.266 opp hard stage 3 win 42% ema 0% sigma 0.024 R 6
+14:13:02 resumed at 57085 s gen 750 stage 3
+14:18:39 gen 755 meanFit -0.383 max 0.970 opp hard stage 3 win 42% ema 0% sigma 0.024 R 6
+14:24:06 gen 760 meanFit 0.123 max 0.866 opp normal stage 3 win 58% ema 0% sigma 0.024 R 6
+14:24:16   vs Hard: win 41% loss 58% stockDiff -0.39 (100 games)
+14:24:26   guard: second check 49%, average 45% vs best 52%
+14:24:26 CURRICULUM: now training mostly against Hard with stricter scoring (step 5)
+14:28:54 gen 765 meanFit -0.503 max 1.128 opp hard stage 4 win 40% ema 0% sigma 0.024 R 6
+14:32:19 gen 770 meanFit -0.256 max 1.113 opp hard stage 4 win 46% ema 0% sigma 0.024 R 6
+14:35:50 gen 775 meanFit -0.297 max 1.223 opp hard stage 4 win 45% ema 0% sigma 0.024 R 6
+14:39:14 gen 780 meanFit -0.210 max 1.853 opp hard stage 4 win 47% ema 0% sigma 0.024 R 6
+14:42:42 gen 785 meanFit -0.416 max 1.218 opp hard stage 4 win 42% ema 0% sigma 0.024 R 6
+14:47:06 gen 790 meanFit -0.317 max 1.775 opp hard stage 4 win 45% ema 0% sigma 0.024 R 6
+14:50:31 gen 795 meanFit 0.220 max 1.784 opp normal stage 4 win 58% ema 0% sigma 0.024 R 6
+14:53:59 gen 800 meanFit -0.394 max 1.196 opp hard stage 4 win 43% ema 0% sigma 0.024 R 6
+14:54:08   vs Hard: win 50% loss 50% stockDiff 0.00 (100 games)
+14:57:38 gen 805 meanFit 0.256 max 1.267 opp normal stage 4 win 59% ema 0% sigma 0.024 R 6
+15:01:06 gen 810 meanFit -0.302 max 1.123 opp hard stage 4 win 45% ema 0% sigma 0.024 R 6
+15:04:37 gen 815 meanFit -0.422 max 1.169 opp hard stage 4 win 42% ema 0% sigma 0.024 R 6
+15:08:06 gen 820 meanFit -0.326 max 1.147 opp hard stage 4 win 44% ema 0% sigma 0.024 R 6
+15:13:24 gen 825 meanFit -0.203 max 1.189 opp self stage 4 win 46% ema 0% sigma 0.024 R 6
+15:16:54 gen 830 meanFit -0.157 max 1.794 opp hard stage 4 win 49% ema 0% sigma 0.024 R 6
+15:20:23 gen 835 meanFit -0.220 max 1.723 opp hard stage 4 win 48% ema 0% sigma 0.024 R 6
+15:24:45 gen 840 meanFit 0.500 max 1.889 opp normal stage 4 win 66% ema 0% sigma 0.023 R 6
+15:24:55   vs Hard: win 54% loss 46% stockDiff 0.24 (100 games)
+15:25:23   learn from own wins: 23639 steps from 21 won games, Hard 41% vs 54% before (dropped)
+15:28:50 gen 845 meanFit -0.086 max 1.173 opp hard stage 4 win 51% ema 0% sigma 0.023 R 6
+15:35:12 gen 850 meanFit -0.114 max 1.863 opp self stage 4 win 47% ema 0% sigma 0.023 R 6
+15:40:37 gen 855 meanFit -0.190 max 1.256 opp self stage 4 win 44% ema 0% sigma 0.023 R 6
+15:44:09 gen 860 meanFit -0.390 max 1.789 opp hard stage 4 win 42% ema 0% sigma 0.023 R 6
+15:48:40 gen 865 meanFit -0.328 max 1.215 opp hard stage 4 win 43% ema 0% sigma 0.023 R 6
+15:52:03 resumed at 62823 s gen 865 stage 4
+15:53:40 CHECKPOINT 15h (best so far, current was worse) win vs Hard 48% loss 51% stockDiff -0.07 | vs Easy 92% vs Normal 47%
+15:53:40 uploaded 15h
+15:57:59 gen 870 meanFit -0.348 max 1.823 opp hard stage 4 win 43% ema 0% sigma 0.023 R 6
+16:01:58 gen 875 meanFit -0.276 max 1.215 opp hard stage 4 win 45% ema 0% sigma 0.023 R 6
+16:08:04 gen 880 meanFit -0.198 max 1.818 opp self stage 4 win 43% ema 0% sigma 0.023 R 6
+16:08:16   vs Hard: win 46% loss 54% stockDiff -0.15 (100 games)
+16:13:21 gen 885 meanFit -0.021 max 1.316 opp self stage 4 win 48% ema 0% sigma 0.023 R 6
+16:18:18 gen 890 meanFit -0.004 max 1.831 opp hard stage 4 win 52% ema 0% sigma 0.023 R 6
+16:22:15 gen 895 meanFit -0.196 max 1.266 opp hard stage 4 win 47% ema 0% sigma 0.023 R 6
+16:26:22 CHECKPOINT 18h (best so far, current was worse) win vs Hard 48% loss 52% stockDiff -0.09 | vs Easy 93% vs Normal 68%
+16:26:23 uploaded 18h
+16:27:57 gen 900 meanFit -0.099 max 1.846 opp hard stage 4 win 50% ema 0% sigma 0.023 R 6
+16:31:48 resumed at 64978 s gen 900 stage 4
+16:39:46 gen 905 meanFit 0.312 max 1.853 opp normal stage 4 win 60% ema 0% sigma 0.023 R 6
+16:45:49 gen 910 meanFit 0.435 max 1.838 opp normal stage 4 win 63% ema 0% sigma 0.023 R 6
+16:53:33 gen 915 meanFit -0.191 max 1.882 opp hard stage 4 win 47% ema 0% sigma 0.023 R 6
+17:01:06 gen 920 meanFit -0.041 max 1.501 opp self stage 4 win 49% ema 0% sigma 0.022 R 6
+17:01:36   vs Hard: win 48% loss 52% stockDiff -0.15 (100 games), vs Normal 63% (60 games)
+17:07:43 gen 925 meanFit -0.221 max 1.188 opp hard stage 4 win 47% ema 0% sigma 0.022 R 6
+17:18:29 gen 930 meanFit -0.201 max 1.726 opp hard stage 4 win 47% ema 0% sigma 0.022 R 6
+17:24:31 gen 935 meanFit -0.048 max 1.820 opp hard stage 4 win 51% ema 0% sigma 0.022 R 6
+17:30:35 gen 940 meanFit 0.198 max 1.723 opp hard stage 4 win 58% ema 0% sigma 0.022 R 6
+17:38:25 gen 945 meanFit -0.143 max 1.733 opp self stage 4 win 46% ema 0% sigma 0.022 R 6
+17:46:08 gen 950 meanFit 0.715 max 1.882 opp normal stage 4 win 71% ema 0% sigma 0.022 R 6
+17:54:05 gen 955 meanFit -0.048 max 1.743 opp hard stage 4 win 52% ema 0% sigma 0.022 R 6
+18:02:01 gen 960 meanFit -0.008 max 1.706 opp hard stage 4 win 53% ema 0% sigma 0.022 R 6
+18:02:29   vs Hard: win 63% loss 37% stockDiff 0.39 (100 games), vs Normal 67% (60 games)
+18:03:19   learn from own wins: 29597 steps from 20 won games, Hard 52% vs 63% before (dropped)
+18:16:21 gen 965 meanFit -0.111 max 1.836 opp self stage 4 win 47% ema 0% sigma 0.022 R 6
+18:24:14 gen 970 meanFit -0.285 max 1.159 opp hard stage 4 win 46% ema 0% sigma 0.022 R 6
+18:32:15 gen 975 meanFit -0.084 max 1.769 opp hard stage 4 win 51% ema 0% sigma 0.022 R 6
+18:38:28 gen 980 meanFit -0.234 max 1.181 opp hard stage 4 win 47% ema 0% sigma 0.022 R 6
+18:44:46 gen 985 meanFit 0.637 max 1.842 opp normal stage 4 win 70% ema 0% sigma 0.021 R 6
+18:50:57 gen 990 meanFit -0.071 max 1.832 opp hard stage 4 win 52% ema 0% sigma 0.021 R 6
+18:58:56 gen 995 meanFit -0.147 max 1.157 opp hard stage 4 win 50% ema 0% sigma 0.021 R 6
+19:05:12 gen 1000 meanFit -0.140 max 1.712 opp hard stage 4 win 50% ema 0% sigma 0.021 R 6
+19:05:42   vs Hard: win 49% loss 50% stockDiff -0.14 (100 games), vs Normal 60% (60 games)
+19:06:08   guard: second check Hard 50%, Normal 65%, combined average 55% vs best 64%
+19:06:08   GUARD: forgetting confirmed, back to the best weights (restore #4)
+19:12:15 gen 1005 meanFit 0.475 max 1.802 opp normal stage 4 win 66% ema 0% sigma 0.021 R 6
+19:20:04 gen 1010 meanFit -0.535 max 1.178 opp self stage 4 win 34% ema 0% sigma 0.021 R 6
+19:27:44 gen 1015 meanFit -0.574 max 1.771 opp hard stage 4 win 37% ema 0% sigma 0.021 R 6
+19:30:07 CHECKPOINT 21h (best so far, current was worse) win vs Hard 47% loss 53% stockDiff -0.13 | vs Easy 83% vs Normal 67%
+19:30:08 uploaded 21h
+19:34:56 gen 1020 meanFit 0.123 max 1.312 opp normal stage 4 win 54% ema 0% sigma 0.021 R 6
+19:42:27 gen 1025 meanFit -0.775 max 0.531 opp hard stage 4 win 32% ema 0% sigma 0.021 R 6
+19:46:14 resumed at 76417 s gen 1025 stage 4
+19:49:35 gen 1030 meanFit -0.846 max 0.635 opp hard stage 4 win 30% ema 0% sigma 0.021 R 6
+19:52:47 gen 1035 meanFit -0.413 max 1.178 opp normal stage 4 win 41% ema 0% sigma 0.021 R 6
+19:55:56 gen 1040 meanFit -1.049 max 0.575 opp hard stage 4 win 25% ema 0% sigma 0.021 R 6
+19:56:10   vs Hard: win 21% loss 79% stockDiff -1.14 (100 games), vs Normal 38% (60 games)
+19:56:24   guard: second check Hard 25%, Normal 42%, combined average 30% vs best 64%
+19:56:24   GUARD: forgetting confirmed, back to the best weights (restore #5)
+20:00:52 gen 1045 meanFit -0.356 max 1.205 opp hard stage 4 win 43% ema 0% sigma 0.021 R 6
+20:06:18 gen 1050 meanFit -0.548 max 1.171 opp hard stage 4 win 37% ema 0% sigma 0.021 R 6
+20:10:45 gen 1055 meanFit -0.961 max 0.504 opp hard stage 4 win 27% ema 0% sigma 0.021 R 6
+20:17:10 gen 1060 meanFit -0.996 max 0.852 opp self stage 4 win 25% ema 0% sigma 0.021 R 6
+20:21:35 gen 1065 meanFit -0.956 max 1.146 opp hard stage 4 win 27% ema 0% sigma 0.021 R 6
+20:26:51 resumed at 78538 s gen 1065 stage 4
+20:26:51 reset to the best weights, fresh optimiser state ( guard-fix-1 )
+20:33:05 gen 1070 meanFit -0.027 max 1.697 opp self stage 4 win 51% ema 0% sigma 0.021 R 6
+20:38:14 gen 1075 meanFit -0.177 max 1.194 opp hard stage 4 win 48% ema 0% sigma 0.021 R 6
+20:42:14 gen 1080 meanFit -0.181 max 1.830 opp hard stage 4 win 48% ema 0% sigma 0.021 R 6
+20:42:34   vs Hard: win 54% loss 45% stockDiff 0.07 (100 games), vs Normal 52% (60 games)
+20:42:53   guard: second check Hard 47%, Normal 58%, combined average 52% vs best 64%
+20:42:53   GUARD: forgetting confirmed, back to the best weights (restore #6)
+20:43:28   learn from own wins: 28553 steps from 22 won games, Hard 41% vs 47% before (dropped)
+20:48:36 gen 1085 meanFit -0.005 max 1.269 opp hard stage 4 win 53% ema 0% sigma 0.021 R 6
+20:53:51 gen 1090 meanFit 0.021 max 1.742 opp hard stage 4 win 54% ema 0% sigma 0.020 R 6
+20:57:56 gen 1095 meanFit -0.171 max 1.706 opp hard stage 4 win 49% ema 0% sigma 0.020 R 6
+21:03:02 gen 1100 meanFit 0.037 max 1.205 opp hard stage 4 win 54% ema 0% sigma 0.020 R 6
+21:08:18 gen 1105 meanFit -0.065 max 1.903 opp hard stage 4 win 52% ema 0% sigma 0.020 R 6
+21:13:31 gen 1110 meanFit 0.004 max 1.649 opp hard stage 4 win 53% ema 0% sigma 0.020 R 6
+21:18:45 gen 1115 meanFit 0.502 max 1.852 opp normal stage 4 win 65% ema 0% sigma 0.020 R 6
+21:22:50 gen 1120 meanFit -0.152 max 1.177 opp hard stage 4 win 49% ema 0% sigma 0.020 R 6
+21:23:10   vs Hard: win 55% loss 43% stockDiff 0.19 (100 games), vs Normal 65% (60 games)
+21:29:52 gen 1125 meanFit -0.229 max 1.131 opp self stage 4 win 44% ema 0% sigma 0.020 R 6
+21:33:59 gen 1130 meanFit -0.216 max 1.243 opp hard stage 4 win 47% ema 0% sigma 0.020 R 6
+21:38:05 gen 1135 meanFit -0.075 max 1.738 opp hard stage 4 win 50% ema 0% sigma 0.020 R 6
+21:42:12 gen 1140 meanFit -0.169 max 1.708 opp hard stage 4 win 48% ema 0% sigma 0.020 R 6
+21:47:29 gen 1145 meanFit -0.084 max 1.793 opp hard stage 4 win 50% ema 0% sigma 0.020 R 6
+21:51:31 gen 1150 meanFit 0.432 max 1.889 opp normal stage 4 win 63% ema 0% sigma 0.020 R 6
+21:57:56 gen 1155 meanFit -0.059 max 1.814 opp hard stage 4 win 50% ema 0% sigma 0.020 R 6
+22:01:55 gen 1160 meanFit -0.047 max 1.780 opp hard stage 4 win 51% ema 0% sigma 0.020 R 6
+22:02:14   vs Hard: win 50% loss 49% stockDiff 0.00 (100 games), vs Normal 73% (60 games)
+22:07:32 gen 1165 meanFit -0.319 max 1.265 opp hard stage 4 win 43% ema 0% sigma 0.020 R 6
+22:13:57 gen 1170 meanFit -0.295 max 1.171 opp hard stage 4 win 45% ema 0% sigma 0.020 R 6
+22:19:17 gen 1175 meanFit -0.092 max 1.743 opp hard stage 4 win 50% ema 0% sigma 0.020 R 6
+22:24:39 gen 1180 meanFit -0.296 max 1.871 opp hard stage 4 win 44% ema 0% sigma 0.020 R 6
+22:28:42 gen 1185 meanFit -0.073 max 1.752 opp hard stage 4 win 50% ema 0% sigma 0.020 R 6
+22:32:37 gen 1190 meanFit -0.213 max 1.820 opp hard stage 4 win 47% ema 0% sigma 0.020 R 6
+22:38:54 CHECKPOINT 24h (best so far, current was worse) win vs Hard 53% loss 48% stockDiff -0.08 | vs Easy 87% vs Normal 68%
+22:38:56 uploaded 24h
+22:39:45 gen 1195 meanFit -0.238 max 1.971 opp hard stage 4 win 46% ema 0% sigma 0.020 R 6
+22:45:57 gen 1200 meanFit -0.042 max 1.257 opp hard stage 4 win 51% ema 0% sigma 0.020 R 6
+22:46:15   vs Hard: win 50% loss 50% stockDiff -0.03 (100 games), vs Normal 63% (60 games)
+22:46:32   guard: second check Hard 45%, Normal 67%, combined average 54% vs best 64%
+22:46:32   GUARD: forgetting confirmed, back to the best weights (restore #7)
+22:47:00   learn from own wins: 17261 steps from 15 won games, Hard 51% vs 45% before (kept)
+22:52:39 gen 1205 meanFit 0.505 max 1.840 opp normal stage 4 win 65% ema 0% sigma 0.020 R 6
+22:56:48 gen 1210 meanFit 0.436 max 1.818 opp normal stage 4 win 63% ema 0% sigma 0.020 R 6
+23:03:32 gen 1215 meanFit 0.258 max 1.691 opp self stage 4 win 58% ema 0% sigma 0.020 R 6
+23:08:43 gen 1220 meanFit -0.306 max 1.134 opp self stage 4 win 43% ema 0% sigma 0.020 R 6
+23:12:58 gen 1225 meanFit -0.028 max 1.659 opp hard stage 4 win 53% ema 0% sigma 0.020 R 6
+23:17:09 gen 1230 meanFit -0.261 max 1.130 opp hard stage 4 win 46% ema 0% sigma 0.019 R 6
+23:21:18 gen 1235 meanFit 0.051 max 1.238 opp hard stage 4 win 55% ema 0% sigma 0.019 R 6
+23:25:24 gen 1240 meanFit -0.219 max 1.839 opp hard stage 4 win 47% ema 0% sigma 0.019 R 6
+23:25:44   vs Hard: win 51% loss 49% stockDiff 0.01 (100 games), vs Normal 58% (60 games)
+23:26:03   guard: second check Hard 54%, Normal 63%, combined average 56% vs best 64%
+23:26:03   GUARD: forgetting confirmed, back to the best weights (restore #8)
+23:31:11 gen 1245 meanFit -0.048 max 1.728 opp hard stage 4 win 53% ema 0% sigma 0.019 R 6
+23:37:38 gen 1250 meanFit 0.239 max 1.902 opp self stage 4 win 58% ema 0% sigma 0.019 R 6
+23:42:52 gen 1255 meanFit -0.085 max 1.494 opp hard stage 4 win 51% ema 0% sigma 0.019 R 6
+23:48:01 gen 1260 meanFit -0.080 max 1.717 opp hard stage 4 win 52% ema 0% sigma 0.019 R 6
+23:53:14 gen 1265 meanFit 0.408 max 1.807 opp normal stage 4 win 63% ema 0% sigma 0.019 R 6
+23:58:32 gen 1270 meanFit -0.360 max 1.079 opp self stage 4 win 41% ema 0% sigma 0.019 R 6
+00:03:43 gen 1275 meanFit 0.620 max 1.839 opp normal stage 4 win 69% ema 0% sigma 0.019 R 6
+00:09:00 gen 1280 meanFit -0.054 max 1.830 opp hard stage 4 win 52% ema 0% sigma 0.019 R 6
+00:09:19   vs Hard: win 52% loss 47% stockDiff 0.14 (100 games), vs Normal 77% (60 games)
+00:13:21 gen 1285 meanFit -0.241 max 1.810 opp hard stage 4 win 46% ema 0% sigma 0.019 R 6
+00:20:55 gen 1290 meanFit 0.464 max 1.869 opp normal stage 4 win 64% ema 0% sigma 0.019 R 6
+00:27:15 gen 1295 meanFit -0.350 max 1.617 opp self stage 4 win 40% ema 0% sigma 0.019 R 6
+00:31:24 gen 1300 meanFit 0.412 max 1.819 opp normal stage 4 win 63% ema 0% sigma 0.019 R 6
+00:35:32 gen 1305 meanFit 0.303 max 1.250 opp normal stage 4 win 60% ema 0% sigma 0.019 R 6
+00:39:48 gen 1310 meanFit 0.036 max 1.260 opp hard stage 4 win 54% ema 0% sigma 0.019 R 6
+00:43:53 gen 1315 meanFit -0.155 max 1.395 opp hard stage 4 win 49% ema 0% sigma 0.019 R 6
+00:48:03 gen 1320 meanFit -0.141 max 1.188 opp hard stage 4 win 49% ema 0% sigma 0.019 R 6
+00:48:23   vs Hard: win 48% loss 51% stockDiff -0.10 (100 games), vs Normal 65% (60 games)
+00:48:42   guard: second check Hard 54%, Normal 72%, combined average 58% vs best 64%
+00:49:16   learn from own wins: 25817 steps from 19 won games, Hard 37% vs 51% before (dropped)
+00:54:34 gen 1325 meanFit -0.365 max 1.786 opp self stage 4 win 39% ema 0% sigma 0.019 R 6
+00:59:50 gen 1330 meanFit -0.253 max 1.449 opp self stage 4 win 43% ema 0% sigma 0.019 R 6
+01:03:57 gen 1335 meanFit -0.184 max 1.209 opp hard stage 4 win 48% ema 0% sigma 0.019 R 6
+01:09:17 gen 1340 meanFit 0.357 max 1.842 opp normal stage 4 win 62% ema 0% sigma 0.019 R 6
+01:13:29 gen 1345 meanFit -0.245 max 1.650 opp hard stage 4 win 46% ema 0% sigma 0.019 R 6
+01:17:35 gen 1350 meanFit 0.487 max 1.893 opp normal stage 4 win 65% ema 0% sigma 0.019 R 6
+01:21:38 gen 1355 meanFit -0.109 max 1.812 opp hard stage 4 win 50% ema 0% sigma 0.019 R 6
+01:26:52 gen 1360 meanFit -0.023 max 1.872 opp hard stage 4 win 52% ema 0% sigma 0.019 R 6
+01:27:10   vs Hard: win 45% loss 55% stockDiff -0.08 (100 games), vs Normal 68% (60 games)
+01:27:28   guard: second check Hard 40%, Normal 70%, combined average 53% vs best 64%
+01:27:28   GUARD: forgetting confirmed, back to the best weights (restore #9)
+01:33:54 gen 1365 meanFit -0.188 max 1.790 opp hard stage 4 win 48% ema 0% sigma 0.019 R 6
+01:37:57 gen 1370 meanFit 0.568 max 1.933 opp normal stage 4 win 67% ema 0% sigma 0.019 R 6
+01:38:25 CHECKPOINT 27h win vs Hard 56% loss 43% stockDiff 0.24 | vs Easy 87% vs Normal 67%
+01:38:26 uploaded 27h
+01:44:52 gen 1375 meanFit -0.288 max 1.230 opp hard stage 4 win 46% ema 0% sigma 0.019 R 6
+01:49:00 gen 1380 meanFit -0.055 max 1.752 opp hard stage 4 win 51% ema 0% sigma 0.019 R 6
+01:54:10 gen 1385 meanFit -0.203 max 1.240 opp self stage 4 win 45% ema 0% sigma 0.019 R 6
+01:58:15 gen 1390 meanFit -0.048 max 1.727 opp hard stage 4 win 51% ema 0% sigma 0.019 R 6
+02:03:27 gen 1395 meanFit 0.653 max 1.912 opp normal stage 4 win 69% ema 0% sigma 0.019 R 6
+02:07:01 budget done at 98948 s
+02:08:29 resumed at 98948 s gen 1398 stage 4
+02:11:14 gen 1400 meanFit -0.292 max 1.379 opp self stage 4 win 42% ema 0% sigma 0.019 R 6
+02:11:34   vs Hard: win 47% loss 51% stockDiff 0.05 (100 games), vs Normal 72% (60 games)
+02:16:33 gen 1405 meanFit -0.160 max 1.778 opp self stage 4 win 46% ema 0% sigma 0.019 R 6
+02:21:36 gen 1410 meanFit 0.041 max 1.749 opp hard stage 4 win 53% ema 0% sigma 0.018 R 6
+02:27:48 gen 1415 meanFit -0.124 max 1.773 opp hard stage 4 win 49% ema 0% sigma 0.018 R 6
+02:31:43 gen 1420 meanFit -0.071 max 1.718 opp hard stage 4 win 51% ema 0% sigma 0.018 R 6
+02:36:50 gen 1425 meanFit -0.171 max 1.260 opp self stage 4 win 46% ema 0% sigma 0.018 R 6
+02:40:41 gen 1430 meanFit 0.051 max 1.833 opp hard stage 4 win 54% ema 0% sigma 0.018 R 6
+02:44:32 gen 1435 meanFit -0.015 max 1.204 opp hard stage 4 win 53% ema 0% sigma 0.018 R 6
+02:49:29 gen 1440 meanFit -0.086 max 1.669 opp hard stage 4 win 51% ema 0% sigma 0.018 R 6
+02:49:46   vs Hard: win 49% loss 51% stockDiff 0.08 (100 games), vs Normal 65% (60 games)
+02:50:05   guard: second check Hard 63%, Normal 60%, combined average 59% vs best 64%
+02:50:38   learn from own wins: 30044 steps from 24 won games, Hard 41% vs 56% before (dropped)
+02:54:31 gen 1445 meanFit -0.224 max 1.187 opp hard stage 4 win 47% ema 0% sigma 0.018 R 6
+02:59:29 gen 1450 meanFit -0.125 max 1.185 opp self stage 4 win 48% ema 0% sigma 0.018 R 6
+03:04:29 gen 1455 meanFit 0.626 max 1.898 opp normal stage 4 win 69% ema 0% sigma 0.018 R 6
+03:09:33 gen 1460 meanFit -0.050 max 1.781 opp hard stage 4 win 52% ema 0% sigma 0.018 R 6
+03:13:21 gen 1465 meanFit -0.120 max 1.800 opp hard stage 4 win 49% ema 0% sigma 0.018 R 6
+03:17:12 gen 1470 meanFit -0.003 max 1.321 opp hard stage 4 win 52% ema 0% sigma 0.018 R 6
+03:21:04 gen 1475 meanFit -0.114 max 1.260 opp hard stage 4 win 50% ema 0% sigma 0.018 R 6
+03:26:01 gen 1480 meanFit 0.557 max 1.933 opp normal stage 4 win 66% ema 0% sigma 0.018 R 6
+03:26:20   vs Hard: win 54% loss 46% stockDiff 0.06 (100 games), vs Normal 60% (60 games)
+03:26:37   guard: second check Hard 52%, Normal 65%, combined average 57% vs best 64%
+03:30:32 gen 1485 meanFit 0.018 max 1.822 opp hard stage 4 win 53% ema 0% sigma 0.018 R 6
+03:34:26 gen 1490 meanFit 0.492 max 1.856 opp normal stage 4 win 65% ema 0% sigma 0.018 R 6
+03:38:17 gen 1495 meanFit -0.005 max 1.819 opp hard stage 4 win 52% ema 0% sigma 0.018 R 6
+03:42:10 gen 1500 meanFit -0.275 max 1.292 opp hard stage 4 win 45% ema 0% sigma 0.018 R 6
+03:48:00 gen 1505 meanFit 0.515 max 1.786 opp normal stage 4 win 65% ema 0% sigma 0.018 R 6
+03:52:46 gen 1510 meanFit -0.058 max 1.809 opp hard stage 4 win 51% ema 0% sigma 0.018 R 6
+03:57:29 gen 1515 meanFit -0.173 max 1.199 opp hard stage 4 win 49% ema 0% sigma 0.018 R 6
+04:02:17 gen 1520 meanFit -0.022 max 1.786 opp hard stage 4 win 52% ema 0% sigma 0.018 R 6
+04:02:34   vs Hard: win 50% loss 48% stockDiff 0.08 (100 games), vs Normal 67% (60 games)
+04:07:18 gen 1525 meanFit -0.288 max 1.754 opp hard stage 4 win 45% ema 0% sigma 0.018 R 6
+04:11:03 gen 1530 meanFit 0.561 max 1.890 opp normal stage 4 win 67% ema 0% sigma 0.018 R 6
+04:14:48 gen 1535 meanFit 0.353 max 1.873 opp normal stage 4 win 61% ema 0% sigma 0.018 R 6
+04:21:39 gen 1540 meanFit -0.303 max 1.291 opp self stage 4 win 42% ema 0% sigma 0.018 R 6
+04:25:22 gen 1545 meanFit -0.029 max 1.772 opp hard stage 4 win 52% ema 0% sigma 0.018 R 6
+04:29:08 gen 1550 meanFit -0.004 max 1.251 opp hard stage 4 win 52% ema 0% sigma 0.018 R 6
+04:35:05 gen 1555 meanFit 0.695 max 1.904 opp normal stage 4 win 70% ema 0% sigma 0.018 R 6
+04:38:45 gen 1560 meanFit -0.215 max 1.839 opp hard stage 4 win 47% ema 0% sigma 0.018 R 6
+04:39:04   vs Hard: win 52% loss 48% stockDiff 0.04 (100 games), vs Normal 62% (60 games)
+04:39:21   guard: second check Hard 50%, Normal 65%, combined average 56% vs best 64%
+04:39:21   GUARD: forgetting confirmed, back to the best weights (restore #10)
+04:39:55   learn from own wins: 28005 steps from 26 won games, Hard 58% vs 50% before (kept)
+04:42:45 CHECKPOINT 30h (best so far, current was worse) win vs Hard 52% loss 48% stockDiff 0.15 | vs Easy 87% vs Normal 73%
+04:42:46 uploaded 30h
+04:47:01 gen 1565 meanFit 0.089 max 1.864 opp hard stage 4 win 54% ema 0% sigma 0.018 R 6
+04:51:05 gen 1570 meanFit -0.087 max 1.206 opp hard stage 4 win 51% ema 0% sigma 0.018 R 6
+04:55:00 gen 1575 meanFit 0.544 max 1.884 opp normal stage 4 win 66% ema 0% sigma 0.018 R 6
+05:01:06 gen 1580 meanFit 0.641 max 1.899 opp normal stage 4 win 69% ema 0% sigma 0.018 R 6
+05:04:21 resumed at 109305 s gen 1580 stage 4
+05:11:42 gen 1585 meanFit -0.054 max 1.832 opp self stage 4 win 50% ema 0% sigma 0.018 R 6
+05:18:17 gen 1590 meanFit -0.079 max 1.863 opp hard stage 4 win 51% ema 0% sigma 0.018 R 6
+05:23:32 gen 1595 meanFit -0.098 max 1.829 opp hard stage 4 win 50% ema 0% sigma 0.018 R 6
+05:28:56 gen 1600 meanFit 0.562 max 1.954 opp normal stage 4 win 67% ema 0% sigma 0.018 R 6
+05:29:17   vs Hard: win 51% loss 49% stockDiff 0.05 (100 games), vs Normal 80% (60 games)
+05:30:23   helpers answered: 3 of 3
+05:34:48 gen 1605 meanFit -0.098 max 1.790 opp hard stage 4 win 50% ema 0% sigma 0.018 R 6
+05:41:24 gen 1610 meanFit -0.016 max 1.815 opp hard stage 4 win 52% ema 0% sigma 0.018 R 6
+05:48:53 gen 1615 meanFit 0.528 max 1.988 opp normal stage 4 win 65% ema 0% sigma 0.018 R 6
+05:55:14 gen 1620 meanFit -0.044 max 1.848 opp hard stage 4 win 51% ema 0% sigma 0.018 R 6
+06:00:25 gen 1625 meanFit 0.556 max 1.953 opp normal stage 4 win 66% ema 0% sigma 0.018 R 6
+06:05:36 gen 1630 meanFit -0.082 max 1.854 opp hard stage 4 win 50% ema 0% sigma 0.018 R 6
+06:10:54 gen 1635 meanFit -0.068 max 1.756 opp hard stage 4 win 50% ema 0% sigma 0.018 R 6
+06:16:16 gen 1640 meanFit -0.105 max 1.837 opp hard stage 4 win 49% ema 0% sigma 0.018 R 6
+06:16:37   vs Hard: win 49% loss 50% stockDiff -0.04 (100 games), vs Normal 67% (60 games)
+06:16:58   guard: second check Hard 50%, Normal 77%, combined average 58% vs best 64%
+06:23:22 gen 1645 meanFit 0.599 max 1.951 opp normal stage 4 win 66% ema 0% sigma 0.018 R 6
+06:31:08 gen 1650 meanFit 0.541 max 1.942 opp normal stage 4 win 65% ema 0% sigma 0.017 R 6
+06:32:10   helpers answered: 3 of 3
+06:36:37 gen 1655 meanFit -0.062 max 1.805 opp hard stage 4 win 50% ema 0% sigma 0.017 R 6
+06:41:58 gen 1660 meanFit -0.054 max 1.839 opp hard stage 4 win 50% ema 0% sigma 0.017 R 6
+06:48:14 gen 1665 meanFit -0.036 max 1.933 opp hard stage 4 win 51% ema 0% sigma 0.017 R 6
+06:54:21 gen 1670 meanFit 0.630 max 1.926 opp normal stage 4 win 67% ema 0% sigma 0.017 R 6
+06:59:33 gen 1675 meanFit 0.729 max 1.954 opp normal stage 4 win 70% ema 0% sigma 0.017 R 6
+07:06:44 gen 1680 meanFit 0.680 max 1.970 opp normal stage 4 win 69% ema 0% sigma 0.017 R 6
+07:07:05   vs Hard: win 55% loss 44% stockDiff 0.14 (100 games), vs Normal 65% (60 games)
+07:07:39   learn from own wins: 23485 steps from 21 won games, Hard 45% vs 55% before (dropped)
+07:12:48 gen 1685 meanFit 0.006 max 1.808 opp hard stage 4 win 52% ema 0% sigma 0.017 R 6
+07:19:08 gen 1690 meanFit -0.049 max 1.848 opp hard stage 4 win 51% ema 0% sigma 0.017 R 6
+07:25:26 gen 1695 meanFit -0.022 max 1.892 opp hard stage 4 win 51% ema 0% sigma 0.017 R 6
+07:32:37 gen 1700 meanFit -0.140 max 1.879 opp self stage 4 win 48% ema 0% sigma 0.017 R 6
+07:33:38   helpers answered: 3 of 3
+07:37:47 gen 1705 meanFit 0.734 max 1.937 opp normal stage 4 win 70% ema 0% sigma 0.017 R 6
+07:42:45 gen 1710 meanFit -0.044 max 1.821 opp hard stage 4 win 51% ema 0% sigma 0.017 R 6
+07:43:36 CHECKPOINT 33h (best so far, current was worse) win vs Hard 53% loss 47% stockDiff 0.16 | vs Easy 88% vs Normal 65%
+07:43:38 uploaded 33h
+07:50:47 gen 1715 meanFit -0.110 max 1.839 opp self stage 4 win 48% ema 0% sigma 0.017 R 6
+07:55:52 gen 1720 meanFit 0.626 max 1.956 opp normal stage 4 win 67% ema 0% sigma 0.017 R 6
+07:56:13   vs Hard: win 58% loss 41% stockDiff 0.22 (100 games), vs Normal 70% (60 games)
+08:01:25 gen 1725 meanFit -0.003 max 1.837 opp hard stage 4 win 52% ema 0% sigma 0.017 R 6
+08:06:35 gen 1730 meanFit -0.105 max 1.959 opp hard stage 4 win 49% ema 0% sigma 0.017 R 6
+08:14:02 gen 1735 meanFit -0.032 max 1.946 opp hard stage 4 win 51% ema 0% sigma 0.017 R 6
+08:20:00 gen 1740 meanFit 0.056 max 1.914 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+08:26:09 gen 1745 meanFit 0.679 max 1.983 opp normal stage 4 win 69% ema 0% sigma 0.017 R 6
+08:31:12 gen 1750 meanFit 0.030 max 1.900 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+08:32:13   helpers answered: 3 of 3
+08:36:18 gen 1755 meanFit 0.029 max 1.908 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+08:42:20 gen 1760 meanFit -0.027 max 1.848 opp hard stage 4 win 51% ema 0% sigma 0.017 R 6
+08:42:40   vs Hard: win 47% loss 53% stockDiff -0.07 (100 games), vs Normal 75% (60 games)
+08:49:36 gen 1765 meanFit 0.034 max 1.897 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+08:54:44 gen 1770 meanFit 0.035 max 1.855 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+09:00:02 gen 1775 meanFit 0.069 max 1.956 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+09:06:23 gen 1780 meanFit 0.126 max 1.868 opp hard stage 4 win 55% ema 0% sigma 0.017 R 6
+09:12:28 gen 1785 meanFit 0.050 max 1.910 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+09:18:45 gen 1790 meanFit 0.115 max 1.938 opp hard stage 4 win 55% ema 0% sigma 0.017 R 6
+09:24:55 gen 1795 meanFit 0.057 max 1.806 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+09:32:11 gen 1800 meanFit 0.135 max 1.963 opp hard stage 4 win 55% ema 0% sigma 0.017 R 6
+09:32:31   vs Hard: win 50% loss 50% stockDiff 0.00 (100 games), vs Normal 75% (60 games)
+09:33:11   learn from own wins: 29772 steps from 21 won games, Hard 30% vs 50% before (dropped)
+09:34:13   helpers answered: 3 of 3
+09:40:36 gen 1805 meanFit 0.151 max 1.882 opp hard stage 4 win 56% ema 0% sigma 0.017 R 6
+09:45:48 gen 1810 meanFit 0.097 max 1.941 opp hard stage 4 win 54% ema 0% sigma 0.017 R 6
+09:50:50 gen 1815 meanFit 0.054 max 1.919 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+09:57:10 gen 1820 meanFit 0.094 max 1.926 opp hard stage 4 win 54% ema 0% sigma 0.017 R 6
+10:03:28 gen 1825 meanFit 0.004 max 1.956 opp self stage 4 win 51% ema 0% sigma 0.017 R 6
+10:08:41 gen 1830 meanFit 0.040 max 1.927 opp hard stage 4 win 52% ema 0% sigma 0.017 R 6
+10:13:55 gen 1835 meanFit 0.661 max 1.974 opp normal stage 4 win 68% ema 0% sigma 0.017 R 6
+10:19:16 gen 1840 meanFit 0.049 max 1.903 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+10:19:36   vs Hard: win 61% loss 39% stockDiff 0.34 (100 games), vs Normal 67% (60 games)
+10:26:03 gen 1845 meanFit 0.164 max 1.821 opp hard stage 4 win 56% ema 0% sigma 0.017 R 6
+10:31:20 gen 1850 meanFit 0.093 max 1.826 opp hard stage 4 win 54% ema 0% sigma 0.017 R 6
+10:32:22   helpers answered: 3 of 3
+10:36:27 gen 1855 meanFit 0.183 max 1.814 opp hard stage 4 win 56% ema 0% sigma 0.017 R 6
+10:42:40 gen 1860 meanFit 0.146 max 1.887 opp hard stage 4 win 56% ema 0% sigma 0.017 R 6
+10:43:10 CHECKPOINT 36h win vs Hard 64% loss 36% stockDiff 0.57 | vs Easy 92% vs Normal 68%
+10:43:12 uploaded 36h
+10:45:19 budget done at 129762 s
+10:46:18 resumed at 129762 s gen 1862 stage 4
+10:50:32 gen 1865 meanFit -0.007 max 1.759 opp self stage 4 win 51% ema 0% sigma 0.017 R 6
+10:55:55 gen 1870 meanFit 0.168 max 1.850 opp hard stage 4 win 56% ema 0% sigma 0.017 R 6
+11:02:45   helpers answered: 2 of 3
+11:03:28 gen 1875 meanFit 0.822 max 1.959 opp normal stage 4 win 72% ema 0% sigma 0.017 R 6
+11:13:54 gen 1880 meanFit 0.337 max 1.908 opp self stage 4 win 59% ema 0% sigma 0.017 R 6
+11:14:10   vs Hard: win 61% loss 38% stockDiff 0.26 (100 games), vs Normal 77% (60 games)
+11:19:16 gen 1885 meanFit 0.081 max 1.819 opp hard stage 4 win 53% ema 0% sigma 0.017 R 6
+11:26:10 gen 1890 meanFit 0.358 max 1.902 opp hard stage 4 win 61% ema 0% sigma 0.017 R 6
+11:32:10 gen 1895 meanFit 0.708 max 1.934 opp normal stage 4 win 70% ema 0% sigma 0.017 R 6
+11:37:54 gen 1900 meanFit 0.151 max 1.876 opp hard stage 4 win 56% ema 0% sigma 0.017 R 6
+11:38:34   helpers answered: 0 of 3
+11:43:40 gen 1905 meanFit -0.021 max 1.933 opp hard stage 4 win 52% ema 0% sigma 0.017 R 6
+11:48:38 gen 1910 meanFit 0.251 max 1.818 opp hard stage 4 win 59% ema 0% sigma 0.017 R 6
+11:53:44 gen 1915 meanFit 0.125 max 1.831 opp hard stage 4 win 55% ema 0% sigma 0.017 R 6
+11:59:31 gen 1920 meanFit 0.181 max 1.864 opp hard stage 4 win 57% ema 0% sigma 0.017 R 6
+11:59:47   vs Hard: win 53% loss 45% stockDiff 0.11 (100 games), vs Normal 70% (60 games)
+12:00:18   learn from own wins: 30143 steps from 24 won games, Hard 53% vs 53% before (kept)
+12:06:37 gen 1925 meanFit -0.335 max 1.794 opp hard stage 4 win 42% ema 0% sigma 0.017 R 6
+12:11:56 gen 1930 meanFit 0.436 max 1.875 opp normal stage 4 win 62% ema 0% sigma 0.017 R 6
+12:17:07 gen 1935 meanFit 0.667 max 1.980 opp normal stage 4 win 68% ema 0% sigma 0.017 R 6
+12:22:15 gen 1940 meanFit -0.122 max 1.645 opp hard stage 4 win 48% ema 0% sigma 0.017 R 6
+12:28:16 gen 1945 meanFit 0.236 max 1.913 opp hard stage 4 win 57% ema 0% sigma 0.017 R 6
+12:33:22 gen 1950 meanFit 0.067 max 1.914 opp hard stage 4 win 53% ema 0% sigma 0.016 R 6
+12:34:04   helpers answered: 0 of 3
+12:39:16 gen 1955 meanFit 0.187 max 1.801 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+12:44:21 gen 1960 meanFit 0.045 max 1.825 opp hard stage 4 win 52% ema 0% sigma 0.016 R 6
+12:44:36   vs Hard: win 53% loss 45% stockDiff 0.01 (100 games), vs Normal 72% (60 games)
+12:49:38 gen 1965 meanFit 0.845 max 1.911 opp normal stage 4 win 74% ema 0% sigma 0.016 R 6
+12:54:38 gen 1970 meanFit 0.688 max 1.976 opp normal stage 4 win 69% ema 0% sigma 0.016 R 6
+12:59:41 gen 1975 meanFit -0.032 max 1.907 opp hard stage 4 win 51% ema 0% sigma 0.016 R 6
+13:04:42 gen 1980 meanFit 0.159 max 1.871 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+13:09:43 gen 1985 meanFit 0.174 max 1.260 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+13:16:23 gen 1990 meanFit 0.262 max 1.921 opp hard stage 4 win 59% ema 0% sigma 0.016 R 6
+13:21:25 gen 1995 meanFit 0.033 max 1.840 opp hard stage 4 win 52% ema 0% sigma 0.016 R 6
+13:26:24 gen 2000 meanFit -0.013 max 1.758 opp hard stage 4 win 51% ema 0% sigma 0.016 R 6
+13:26:39   vs Hard: win 61% loss 39% stockDiff 0.38 (100 games), vs Normal 77% (60 games)
+13:27:08   helpers answered: 0 of 3
+13:31:41 gen 2005 meanFit 0.189 max 1.799 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+13:37:35 gen 2010 meanFit 0.660 max 1.888 opp normal stage 4 win 68% ema 0% sigma 0.016 R 6
+13:42:36 gen 2015 meanFit 0.217 max 1.882 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+13:44:48 CHECKPOINT 39h win vs Hard 57% loss 42% stockDiff 0.32 | vs Easy 87% vs Normal 73%
+13:44:49 uploaded 39h
+13:48:56 gen 2020 meanFit 0.117 max 1.690 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+13:54:58 gen 2025 meanFit -0.043 max 1.231 opp hard stage 4 win 51% ema 0% sigma 0.016 R 6
+13:59:08 gen 2030 meanFit 0.127 max 1.882 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+14:05:56 gen 2035 meanFit -0.119 max 1.792 opp self stage 4 win 47% ema 0% sigma 0.016 R 6
+14:10:24 gen 2040 meanFit 0.077 max 1.926 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+14:10:41   vs Hard: win 55% loss 45% stockDiff 0.01 (100 games), vs Normal 67% (60 games)
+14:11:12   learn from own wins: 32238 steps from 26 won games, Hard 48% vs 55% before (dropped)
+14:16:39 gen 2045 meanFit 0.579 max 1.985 opp normal stage 4 win 66% ema 0% sigma 0.016 R 6
+14:22:20 gen 2050 meanFit 0.050 max 1.949 opp self stage 4 win 52% ema 0% sigma 0.016 R 6
+14:23:15   helpers answered: 3 of 3
+14:28:04 gen 2055 meanFit -0.125 max 1.784 opp self stage 4 win 48% ema 0% sigma 0.016 R 6
+14:32:44 gen 2060 meanFit -0.014 max 1.801 opp hard stage 4 win 51% ema 0% sigma 0.016 R 6
+14:37:23 gen 2065 meanFit 0.079 max 1.991 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+14:41:47 gen 2070 meanFit 0.036 max 1.922 opp hard stage 4 win 53% ema 0% sigma 0.016 R 6
+14:47:27 gen 2075 meanFit 0.023 max 1.837 opp self stage 4 win 51% ema 0% sigma 0.016 R 6
+14:54:09 gen 2080 meanFit 0.154 max 1.963 opp self stage 4 win 55% ema 0% sigma 0.016 R 6
+14:54:26   vs Hard: win 60% loss 40% stockDiff 0.29 (100 games), vs Normal 73% (60 games)
+14:58:51 gen 2085 meanFit 0.754 max 1.976 opp normal stage 4 win 71% ema 0% sigma 0.016 R 6
+15:04:29 gen 2090 meanFit 0.113 max 1.907 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+15:10:03 gen 2095 meanFit 0.133 max 1.847 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+15:16:41 gen 2100 meanFit -0.101 max 1.867 opp self stage 4 win 48% ema 0% sigma 0.016 R 6
+15:17:34   helpers answered: 3 of 3
+15:21:17 gen 2105 meanFit 0.131 max 1.913 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+15:25:52 gen 2110 meanFit 0.725 max 1.968 opp normal stage 4 win 70% ema 0% sigma 0.016 R 6
+15:30:29 gen 2115 meanFit 0.150 max 1.847 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+15:37:20 gen 2120 meanFit 0.104 max 1.810 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+15:37:37   vs Hard: win 55% loss 45% stockDiff 0.21 (100 games), vs Normal 60% (60 games)
+15:42:05 gen 2125 meanFit 0.167 max 1.971 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+15:47:35 gen 2130 meanFit -0.101 max 1.411 opp self stage 4 win 48% ema 0% sigma 0.016 R 6
+15:52:10 gen 2135 meanFit 0.070 max 1.960 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+15:56:46 gen 2140 meanFit 0.177 max 1.816 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+16:02:24 gen 2145 meanFit 0.151 max 1.877 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+16:09:03 gen 2150 meanFit 0.194 max 1.880 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+16:09:55   helpers answered: 3 of 3
+16:13:42 gen 2155 meanFit 0.113 max 1.924 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+16:19:22 gen 2160 meanFit 0.167 max 1.866 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+16:19:39   vs Hard: win 57% loss 43% stockDiff 0.25 (100 games), vs Normal 65% (60 games)
+16:20:11   learn from own wins: 35896 steps from 29 won games, Hard 49% vs 57% before (dropped)
+16:26:51 gen 2165 meanFit 0.216 max 1.891 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+16:26:52 budget done at 150196 s
+16:27:57 resumed at 150196 s gen 2165 stage 4
+16:34:58 gen 2170 meanFit 0.137 max 1.966 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+16:41:51 gen 2175 meanFit 0.221 max 1.929 opp hard stage 4 win 58% ema 0% sigma 0.016 R 6
+16:45:59 CHECKPOINT 42h win vs Hard 55% loss 42% stockDiff 0.23 | vs Easy 83% vs Normal 73%
+16:46:01 uploaded 42h
+16:46:56 gen 2180 meanFit 0.834 max 1.987 opp normal stage 4 win 72% ema 0% sigma 0.016 R 6
+16:52:43 gen 2185 meanFit 0.211 max 1.830 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+16:58:30 gen 2190 meanFit 0.034 max 1.835 opp self stage 4 win 52% ema 0% sigma 0.016 R 6
+17:06:26 gen 2195 meanFit 0.757 max 1.964 opp normal stage 4 win 71% ema 0% sigma 0.016 R 6
+17:10:56 gen 2200 meanFit 0.126 max 1.857 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+17:11:15   vs Hard: win 65% loss 35% stockDiff 0.48 (100 games), vs Normal 65% (60 games)
+17:12:11   helpers answered: 3 of 3
+17:15:51 gen 2205 meanFit 0.267 max 1.978 opp hard stage 4 win 59% ema 0% sigma 0.016 R 6
+17:21:38 gen 2210 meanFit 0.195 max 1.852 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+17:26:17 gen 2215 meanFit 0.213 max 1.851 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+17:30:45 gen 2220 meanFit 0.820 max 1.958 opp normal stage 4 win 72% ema 0% sigma 0.016 R 6
+17:36:28 gen 2225 meanFit 0.212 max 1.866 opp self stage 4 win 55% ema 0% sigma 0.016 R 6
+17:41:07 gen 2230 meanFit 0.163 max 1.891 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+17:46:57 gen 2235 meanFit 0.830 max 1.956 opp normal stage 4 win 72% ema 0% sigma 0.016 R 6
+17:52:29 gen 2240 meanFit 0.085 max 1.909 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+17:52:47   vs Hard: win 54% loss 46% stockDiff 0.08 (100 games), vs Normal 73% (60 games)
+17:59:41 gen 2245 meanFit -0.091 max 1.848 opp self stage 4 win 48% ema 0% sigma 0.016 R 6
+18:05:21 gen 2250 meanFit -0.078 max 1.757 opp self stage 4 win 48% ema 0% sigma 0.016 R 6
+18:06:18   helpers answered: 3 of 3
+18:10:04 gen 2255 meanFit 0.160 max 1.887 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+18:14:36 gen 2260 meanFit 0.742 max 2.004 opp normal stage 4 win 70% ema 0% sigma 0.016 R 6
+18:19:24 gen 2265 meanFit 0.135 max 1.950 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+18:25:13 gen 2270 meanFit 0.197 max 1.885 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+18:29:56 gen 2275 meanFit 0.180 max 1.911 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+18:34:32 gen 2280 meanFit 0.288 max 1.981 opp hard stage 4 win 59% ema 0% sigma 0.016 R 6
+18:34:51   vs Hard: win 66% loss 33% stockDiff 0.48 (100 games), vs Normal 78% (60 games)
+18:35:31   learn from own wins: 37879 steps from 27 won games, Hard 29% vs 66% before (dropped)
+18:42:26 gen 2285 meanFit 0.186 max 1.897 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+18:46:59 gen 2290 meanFit 0.215 max 1.914 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+18:51:37 gen 2295 meanFit 0.231 max 1.911 opp hard stage 4 win 58% ema 0% sigma 0.016 R 6
+18:56:08 gen 2300 meanFit 0.852 max 2.005 opp normal stage 4 win 73% ema 0% sigma 0.016 R 6
+18:56:59   helpers answered: 3 of 3
+19:00:43 gen 2305 meanFit 0.066 max 1.839 opp hard stage 4 win 53% ema 0% sigma 0.016 R 6
+19:06:16 gen 2310 meanFit -0.289 max 1.637 opp self stage 4 win 43% ema 0% sigma 0.016 R 6
+19:11:56 gen 2315 meanFit -0.221 max 1.793 opp self stage 4 win 45% ema 0% sigma 0.016 R 6
+19:16:23 gen 2320 meanFit 0.141 max 1.948 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+19:16:44   vs Hard: win 54% loss 45% stockDiff 0.26 (100 games), vs Normal 72% (60 games)
+19:17:03   guard: second check Hard 47%, Normal 70%, combined average 59% vs best 71%
+19:17:03   GUARD: forgetting confirmed, back to the best weights (restore #11)
+19:22:45 gen 2325 meanFit -0.263 max 1.854 opp self stage 4 win 43% ema 0% sigma 0.016 R 6
+19:27:15 gen 2330 meanFit 0.807 max 2.001 opp normal stage 4 win 72% ema 0% sigma 0.016 R 6
+19:31:53 gen 2335 meanFit 0.161 max 1.972 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+19:37:28 gen 2340 meanFit 0.208 max 1.892 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+19:42:58 gen 2345 meanFit 0.204 max 1.879 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+19:46:03 CHECKPOINT 45h win vs Hard 57% loss 43% stockDiff 0.20 | vs Easy 93% vs Normal 75%
+19:46:04 uploaded 45h
+19:47:50 gen 2350 meanFit 0.821 max 2.029 opp normal stage 4 win 72% ema 0% sigma 0.016 R 6
+19:48:41   helpers answered: 3 of 3
+20:02:17 gen 2355 meanFit 0.821 max 1.946 opp normal stage 4 win 71% ema 0% sigma 0.016 R 6
+20:09:06 gen 2360 meanFit 0.186 max 1.900 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+20:09:24   vs Hard: win 60% loss 40% stockDiff 0.35 (100 games), vs Normal 73% (60 games)
+20:16:11 gen 2365 meanFit 0.135 max 1.818 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+20:21:47 gen 2370 meanFit 0.539 max 1.905 opp hard stage 4 win 65% ema 0% sigma 0.016 R 6
+20:28:27 gen 2375 meanFit 0.233 max 1.794 opp hard stage 4 win 58% ema 0% sigma 0.016 R 6
+20:34:03 gen 2380 meanFit 0.108 max 1.834 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+20:39:41 gen 2385 meanFit 0.006 max 1.881 opp hard stage 4 win 52% ema 0% sigma 0.016 R 6
+20:48:28 gen 2390 meanFit 0.778 max 1.996 opp normal stage 4 win 71% ema 0% sigma 0.016 R 6
+20:54:04 gen 2395 meanFit 0.199 max 1.310 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+20:59:42 gen 2400 meanFit 0.002 max 1.760 opp hard stage 4 win 52% ema 0% sigma 0.016 R 6
+20:59:59   vs Hard: win 52% loss 46% stockDiff 0.11 (100 games), vs Normal 65% (60 games)
+21:00:18   guard: second check Hard 51%, Normal 78%, combined average 60% vs best 71%
+21:00:18   GUARD: forgetting confirmed, back to the best weights (restore #12)
+21:00:51   learn from own wins: 28537 steps from 25 won games, Hard 48% vs 51% before (dropped)
+21:01:21   helpers answered: 0 of 3
+21:08:39 gen 2405 meanFit 0.833 max 1.938 opp normal stage 4 win 72% ema 0% sigma 0.016 R 6
+21:14:22 gen 2410 meanFit 0.659 max 1.855 opp normal stage 4 win 68% ema 0% sigma 0.016 R 6
+21:19:55 gen 2415 meanFit 0.215 max 1.904 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+21:27:45 gen 2420 meanFit -0.112 max 1.774 opp self stage 4 win 46% ema 0% sigma 0.016 R 6
+21:35:38 gen 2425 meanFit 0.257 max 1.887 opp hard stage 4 win 58% ema 0% sigma 0.016 R 6
+21:42:21 gen 2430 meanFit 0.075 max 1.813 opp hard stage 4 win 53% ema 0% sigma 0.016 R 6
+21:47:51 gen 2435 meanFit 0.815 max 1.964 opp normal stage 4 win 72% ema 0% sigma 0.016 R 6
+21:55:35 gen 2440 meanFit -0.223 max 1.267 opp self stage 4 win 45% ema 0% sigma 0.016 R 6
+21:55:54   vs Hard: win 61% loss 39% stockDiff 0.31 (100 games), vs Normal 82% (60 games)
+22:03:51 gen 2445 meanFit -0.152 max 1.162 opp self stage 4 win 45% ema 0% sigma 0.016 R 6
+22:08:19 budget done at 170617 s
+22:09:08 resumed at 170617 s gen 2449 stage 4
+22:09:59 gen 2450 meanFit 0.125 max 1.296 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+22:10:25   helpers answered: 0 of 3
+22:14:26 gen 2455 meanFit 0.200 max 1.698 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+22:18:54 gen 2460 meanFit 0.284 max 1.808 opp hard stage 4 win 59% ema 0% sigma 0.016 R 6
+22:22:49 gen 2465 meanFit 0.083 max 1.833 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+22:27:46 gen 2470 meanFit -0.256 max 1.262 opp self stage 4 win 44% ema 0% sigma 0.016 R 6
+22:32:38 gen 2475 meanFit -0.190 max 1.846 opp self stage 4 win 46% ema 0% sigma 0.016 R 6
+22:36:32 gen 2480 meanFit 0.333 max 1.841 opp hard stage 4 win 60% ema 0% sigma 0.016 R 6
+22:36:42   vs Hard: win 59% loss 41% stockDiff 0.36 (100 games), vs Normal 82% (60 games)
+22:40:32 gen 2485 meanFit 0.203 max 1.839 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+22:45:32 gen 2490 meanFit -0.217 max 1.489 opp self stage 4 win 44% ema 0% sigma 0.016 R 6
+22:45:48 CHECKPOINT 48h win vs Hard 62% loss 38% stockDiff 0.55 | vs Easy 93% vs Normal 75%
+22:45:49 uploaded 48h
+22:50:59 gen 2495 meanFit -0.186 max 1.800 opp self stage 4 win 45% ema 0% sigma 0.016 R 6
+22:55:39 gen 2500 meanFit 0.844 max 1.993 opp normal stage 4 win 73% ema 0% sigma 0.016 R 6
+22:56:04   helpers answered: 0 of 3
+22:59:35 gen 2505 meanFit 0.263 max 1.266 opp hard stage 4 win 59% ema 0% sigma 0.016 R 6
+23:02:54   helpers answered: 2 of 3
+23:05:02 gen 2510 meanFit 0.012 max 1.891 opp self stage 4 win 51% ema 0% sigma 0.016 R 6
+23:09:53 gen 2515 meanFit 0.130 max 1.962 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+23:15:48 gen 2520 meanFit 0.241 max 1.910 opp hard stage 4 win 58% ema 0% sigma 0.016 R 6
+23:15:59   vs Hard: win 61% loss 39% stockDiff 0.41 (100 games), vs Normal 65% (60 games)
+23:16:10   guard: second check Hard 62%, Normal 65%, combined average 63% vs best 71%
+23:16:10   GUARD: forgetting confirmed, back to the best weights (restore #13)
+23:16:32   learn from own wins: 36998 steps from 25 won games, Hard 46% vs 62% before (dropped)
+23:22:16 gen 2525 meanFit -0.197 max 1.928 opp self stage 4 win 45% ema 0% sigma 0.016 R 6
+23:29:14 gen 2530 meanFit 0.105 max 1.984 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+23:35:07 gen 2535 meanFit -0.127 max 1.773 opp self stage 4 win 46% ema 0% sigma 0.016 R 6
+23:41:59 gen 2540 meanFit 0.235 max 1.863 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+23:46:46 gen 2545 meanFit 0.177 max 1.915 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+23:52:26 gen 2550 meanFit 0.113 max 1.942 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+23:53:23   helpers answered: 3 of 3
+23:58:14 gen 2555 meanFit 0.675 max 1.997 opp normal stage 4 win 68% ema 0% sigma 0.016 R 6
+00:02:54 gen 2560 meanFit 0.158 max 1.908 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+00:03:06   vs Hard: win 59% loss 41% stockDiff 0.30 (100 games), vs Normal 65% (60 games)
+00:03:17   guard: second check Hard 52%, Normal 70%, combined average 60% vs best 71%
+00:03:17   GUARD: forgetting confirmed, back to the best weights (restore #14)
+00:09:05 gen 2565 meanFit 0.164 max 1.891 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+00:13:46 gen 2570 meanFit 0.794 max 2.000 opp normal stage 4 win 72% ema 0% sigma 0.016 R 6
+00:18:32 gen 2575 meanFit 0.763 max 1.976 opp normal stage 4 win 71% ema 0% sigma 0.016 R 6
+00:23:25 gen 2580 meanFit 0.761 max 1.970 opp normal stage 4 win 71% ema 0% sigma 0.016 R 6
+00:28:12 gen 2585 meanFit 0.755 max 1.978 opp normal stage 4 win 71% ema 0% sigma 0.016 R 6
+00:35:07 gen 2590 meanFit 0.194 max 1.841 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+00:40:00 gen 2595 meanFit 0.210 max 1.892 opp hard stage 4 win 57% ema 0% sigma 0.016 R 6
+00:45:54 gen 2600 meanFit -0.003 max 1.813 opp self stage 4 win 51% ema 0% sigma 0.016 R 6
+00:46:07   vs Hard: win 62% loss 38% stockDiff 0.49 (100 games), vs Normal 67% (60 games)
+00:47:00   helpers answered: 3 of 3
+00:50:46 gen 2605 meanFit 0.254 max 1.966 opp hard stage 4 win 59% ema 0% sigma 0.016 R 6
+00:57:38 gen 2610 meanFit 0.761 max 1.953 opp normal stage 4 win 71% ema 0% sigma 0.016 R 6
+01:03:21 gen 2615 meanFit 0.105 max 1.874 opp hard stage 4 win 55% ema 0% sigma 0.016 R 6
+01:08:14 gen 2620 meanFit 0.671 max 1.992 opp normal stage 4 win 69% ema 0% sigma 0.016 R 6
+01:12:59 gen 2625 meanFit 0.744 max 1.988 opp normal stage 4 win 71% ema 0% sigma 0.016 R 6
+01:17:39 gen 2630 meanFit 0.794 max 1.961 opp normal stage 4 win 72% ema 0% sigma 0.016 R 6
+01:23:23 gen 2635 meanFit 0.267 max 1.906 opp hard stage 4 win 59% ema 0% sigma 0.016 R 6
+01:29:08 gen 2640 meanFit -0.036 max 1.835 opp self stage 4 win 49% ema 0% sigma 0.016 R 6
+01:29:19   vs Hard: win 52% loss 48% stockDiff 0.19 (100 games), vs Normal 73% (60 games)
+01:29:31   guard: second check Hard 54%, Normal 77%, combined average 62% vs best 71%
+01:29:31   GUARD: forgetting confirmed, back to the best weights (restore #15)
+01:29:49   learn from own wins: 26846 steps from 24 won games, Hard 46% vs 54% before (dropped)
+01:34:30 gen 2645 meanFit 0.178 max 1.864 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+01:40:18 gen 2650 meanFit 0.162 max 1.908 opp hard stage 4 win 56% ema 0% sigma 0.016 R 6
+01:41:11   helpers answered: 3 of 3
+01:44:59 gen 2655 meanFit 0.097 max 1.867 opp hard stage 4 win 54% ema 0% sigma 0.016 R 6
+01:46:24 CHECKPOINT 51h win vs Hard 57% loss 43% stockDiff 0.33 | vs Easy 92% vs Normal 67%
+01:46:25 uploaded 51h
+01:51:26 gen 2660 meanFit -0.125 max 1.797 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+01:57:22 gen 2665 meanFit 0.141 max 1.765 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+02:03:11 gen 2670 meanFit 0.746 max 2.017 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+02:07:48 gen 2675 meanFit 0.053 max 1.865 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+02:13:40 gen 2680 meanFit 0.169 max 1.893 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+02:13:50   vs Hard: win 58% loss 41% stockDiff 0.32 (100 games), vs Normal 82% (60 games)
+02:18:32 gen 2685 meanFit 0.173 max 1.956 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+02:24:19 gen 2690 meanFit 0.218 max 1.913 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+02:28:51 gen 2695 meanFit 0.782 max 1.994 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+02:33:29 gen 2700 meanFit 0.181 max 2.032 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+02:34:27   helpers answered: 3 of 3
+02:38:10 gen 2705 meanFit 0.161 max 1.899 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+02:45:05 gen 2710 meanFit 0.811 max 2.079 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+02:52:08 gen 2715 meanFit 0.152 max 1.906 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+02:56:39 gen 2720 meanFit 0.123 max 1.847 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+02:56:49   vs Hard: win 51% loss 48% stockDiff 0.05 (100 games), vs Normal 72% (60 games)
+02:57:00   guard: second check Hard 47%, Normal 65%, combined average 57% vs best 71%
+02:57:00   GUARD: forgetting confirmed, back to the best weights (restore #16)
+03:02:53 gen 2725 meanFit 0.701 max 2.041 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+03:08:56 gen 2730 meanFit 0.231 max 1.910 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+03:13:44 gen 2735 meanFit 0.734 max 1.970 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+03:21:49 gen 2740 meanFit 0.076 max 1.872 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+03:29:00 gen 2745 meanFit 0.098 max 1.857 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+03:33:56 gen 2750 meanFit 0.820 max 2.000 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+03:34:55   helpers answered: 3 of 3
+03:38:48 gen 2755 meanFit 0.124 max 1.912 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+03:44:45 gen 2760 meanFit 0.677 max 2.043 opp normal stage 4 win 68% ema 0% sigma 0.015 R 6
+03:44:56   vs Hard: win 55% loss 45% stockDiff 0.15 (100 games), vs Normal 72% (60 games)
+03:45:07   guard: second check Hard 61%, Normal 70%, combined average 63% vs best 71%
+03:45:26   learn from own wins: 26325 steps from 23 won games, Hard 45% vs 58% before (dropped)
+03:49:20 budget done at 191029 s
+03:50:10 resumed at 191029 s gen 2764 stage 4
+03:51:11 gen 2765 meanFit 0.082 max 1.929 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+03:56:10 gen 2770 meanFit 0.141 max 1.923 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+04:00:59 gen 2775 meanFit 0.781 max 1.957 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+04:05:53 gen 2780 meanFit 0.226 max 1.920 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+04:10:46 gen 2785 meanFit 0.154 max 1.869 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+04:16:36 gen 2790 meanFit -0.144 max 1.989 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+04:22:27 gen 2795 meanFit 0.169 max 1.990 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+04:29:22 gen 2800 meanFit 0.238 max 1.956 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+04:29:43   vs Hard: win 52% loss 48% stockDiff 0.07 (100 games), vs Normal 72% (60 games)
+04:30:01   guard: second check Hard 58%, Normal 70%, combined average 61% vs best 71%
+04:30:01   GUARD: forgetting confirmed, back to the best weights (restore #17)
+04:30:56   helpers answered: 3 of 3
+04:35:57 gen 2805 meanFit 0.759 max 1.950 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+04:40:42 gen 2810 meanFit 0.813 max 1.993 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+04:46:31 gen 2815 meanFit 0.003 max 1.852 opp hard stage 4 win 52% ema 0% sigma 0.015 R 6
+04:47:16 CHECKPOINT 54h (best so far, current was worse) win vs Hard 60% loss 39% stockDiff 0.30 | vs Easy 92% vs Normal 65%
+04:47:17 uploaded 54h
+04:53:02 gen 2820 meanFit 0.830 max 1.955 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+05:00:42   helpers answered: 1 of 3
+05:02:15 gen 2825 meanFit 0.201 max 1.877 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+05:16:31 gen 2830 meanFit 0.865 max 2.010 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+05:22:52 gen 2835 meanFit 0.295 max 1.844 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+05:29:16 gen 2840 meanFit 0.419 max 1.915 opp hard stage 4 win 63% ema 0% sigma 0.015 R 6
+05:29:34   vs Hard: win 58% loss 42% stockDiff 0.20 (100 games), vs Normal 73% (60 games)
+05:34:53 gen 2845 meanFit 0.155 max 1.830 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+05:40:20 gen 2850 meanFit 0.347 max 1.901 opp hard stage 4 win 61% ema 0% sigma 0.015 R 6
+05:41:06   helpers answered: 0 of 3
+05:46:51 gen 2855 meanFit 0.244 max 1.874 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+05:52:30 gen 2860 meanFit 0.207 max 1.887 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+05:58:14 gen 2865 meanFit 0.069 max 1.939 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+06:05:07 gen 2870 meanFit 0.807 max 1.972 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+06:13:21 gen 2875 meanFit 0.147 max 1.797 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+06:19:43 gen 2880 meanFit 0.144 max 1.867 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+06:20:02   vs Hard: win 58% loss 41% stockDiff 0.26 (100 games), vs Normal 75% (60 games)
+06:20:34   learn from own wins: 23197 steps from 20 won games, Hard 48% vs 58% before (dropped)
+06:27:13 gen 2885 meanFit -0.218 max 1.751 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+06:32:34 gen 2890 meanFit 0.199 max 1.851 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+06:37:56 gen 2895 meanFit 0.228 max 1.848 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+06:43:19 gen 2900 meanFit 0.772 max 1.982 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+06:44:23   helpers answered: 3 of 3
+06:51:12 gen 2905 meanFit -0.148 max 1.808 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+06:57:41 gen 2910 meanFit -0.005 max 1.746 opp self stage 4 win 51% ema 0% sigma 0.015 R 6
+07:04:21 gen 2915 meanFit 0.301 max 1.934 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+07:13:44 gen 2920 meanFit -0.168 max 1.770 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+07:14:02   vs Hard: win 57% loss 42% stockDiff 0.17 (100 games), vs Normal 72% (60 games)
+07:14:20   guard: second check Hard 56%, Normal 72%, combined average 63% vs best 71%
+07:14:20   GUARD: forgetting confirmed, back to the best weights (restore #18)
+07:19:56 gen 2925 meanFit 0.117 max 1.893 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+07:25:13 gen 2930 meanFit 0.724 max 2.020 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+07:31:36 gen 2935 meanFit 0.095 max 1.975 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+07:38:09 gen 2940 meanFit 0.789 max 1.973 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+07:44:43 gen 2945 meanFit 0.175 max 1.896 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+07:47:28 CHECKPOINT 57h win vs Hard 63% loss 37% stockDiff 0.42 | vs Easy 87% vs Normal 67%
+07:47:29 uploaded 57h
+07:50:50 gen 2950 meanFit 0.137 max 1.924 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+07:51:52   helpers answered: 3 of 3
+07:56:12 gen 2955 meanFit 0.062 max 1.896 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+08:02:52 gen 2960 meanFit 0.135 max 1.865 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+08:03:12   vs Hard: win 41% loss 58% stockDiff -0.18 (100 games), vs Normal 77% (60 games)
+08:03:32   guard: second check Hard 49%, Normal 70%, combined average 56% vs best 71%
+08:03:32   GUARD: forgetting confirmed, back to the best weights (restore #19)
+08:08:55 gen 2965 meanFit 0.195 max 1.914 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+08:14:20 gen 2970 meanFit 0.741 max 2.020 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+08:19:51 gen 2975 meanFit 0.119 max 1.972 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+08:26:17 gen 2980 meanFit 0.723 max 1.940 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+08:31:28 gen 2985 meanFit 0.197 max 1.905 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+08:38:04 gen 2990 meanFit 0.728 max 2.000 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+08:44:31 gen 2995 meanFit -0.122 max 1.854 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+08:51:06 gen 3000 meanFit 0.090 max 1.979 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+08:51:26   vs Hard: win 53% loss 47% stockDiff 0.19 (100 games), vs Normal 60% (60 games)
+08:51:46   guard: second check Hard 57%, Normal 67%, combined average 58% vs best 71%
+08:51:46   GUARD: forgetting confirmed, back to the best weights (restore #20)
+08:52:21   learn from own wins: 23047 steps from 17 won games, Hard 39% vs 57% before (dropped)
+08:53:23   helpers answered: 3 of 3
+08:57:45 gen 3005 meanFit 0.101 max 1.882 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+09:04:22 gen 3010 meanFit 0.051 max 1.949 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+09:12:14 gen 3015 meanFit 0.236 max 1.995 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+09:20:06 gen 3020 meanFit 0.066 max 1.825 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+09:29:06 gen 3025 meanFit 0.232 max 1.947 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+09:30:12 budget done at 211432 s
+09:31:06 resumed at 211432 s gen 3026 stage 4
+09:35:22 gen 3030 meanFit 0.142 max 1.825 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+09:40:37 gen 3035 meanFit 0.761 max 1.952 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+09:46:03 gen 3040 meanFit 0.129 max 1.848 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+09:46:24   vs Hard: win 57% loss 41% stockDiff 0.27 (100 games), vs Normal 63% (60 games)
+09:46:44   guard: second check Hard 53%, Normal 83%, combined average 62% vs best 71%
+09:46:44   GUARD: forgetting confirmed, back to the best weights (restore #21)
+09:52:12 gen 3045 meanFit 0.196 max 1.848 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+09:58:47 gen 3050 meanFit 0.187 max 1.931 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+10:01:01   helpers answered: 3 of 3
+10:05:25 gen 3055 meanFit 0.161 max 1.883 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+10:13:15 gen 3060 meanFit 0.121 max 1.884 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+10:18:40 gen 3065 meanFit 0.123 max 1.921 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+10:26:19 gen 3070 meanFit 0.113 max 1.936 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+10:31:32 gen 3075 meanFit 0.041 max 2.031 opp hard stage 4 win 52% ema 0% sigma 0.015 R 6
+10:38:09 gen 3080 meanFit 0.198 max 1.874 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+10:38:30   vs Hard: win 53% loss 47% stockDiff 0.08 (100 games), vs Normal 62% (60 games)
+10:38:51   guard: second check Hard 51%, Normal 67%, combined average 57% vs best 71%
+10:38:51   GUARD: forgetting confirmed, back to the best weights (restore #22)
+10:46:35 gen 3085 meanFit -0.191 max 1.819 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+10:48:33 CHECKPOINT 60h (best so far, current was worse) win vs Hard 51% loss 48% stockDiff 0.01 | vs Easy 85% vs Normal 73%
+10:48:34 uploaded 60h
+10:54:07 gen 3090 meanFit 0.235 max 1.972 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+11:00:43 gen 3095 meanFit 0.201 max 1.942 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+11:08:22 gen 3100 meanFit 0.115 max 1.900 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+11:09:25   helpers answered: 3 of 3
+11:14:46 gen 3105 meanFit 0.847 max 1.961 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+11:22:18 gen 3110 meanFit 0.761 max 1.975 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+11:27:35 gen 3115 meanFit 0.212 max 1.854 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+11:36:30 gen 3120 meanFit 0.702 max 1.979 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+11:36:51   vs Hard: win 61% loss 39% stockDiff 0.38 (100 games), vs Normal 73% (60 games)
+11:37:32   learn from own wins: 34388 steps from 28 won games, Hard 41% vs 61% before (dropped)
+11:45:01 gen 3125 meanFit 0.246 max 1.948 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+11:51:36 gen 3130 meanFit 0.285 max 1.934 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+11:56:55 gen 3135 meanFit 0.721 max 1.996 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+12:03:17 gen 3140 meanFit 0.848 max 1.972 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+12:08:33 gen 3145 meanFit 0.788 max 1.966 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+12:18:42 gen 3150 meanFit 0.838 max 1.918 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+12:19:37   helpers answered: 0 of 3
+12:26:05 gen 3155 meanFit 0.169 max 1.295 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+12:33:23 gen 3160 meanFit 0.236 max 1.865 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+12:33:43   vs Hard: win 56% loss 42% stockDiff 0.26 (100 games), vs Normal 77% (60 games)
+12:39:52 gen 3165 meanFit 0.917 max 1.958 opp normal stage 4 win 75% ema 0% sigma 0.015 R 6
+12:48:11 gen 3170 meanFit 0.332 max 1.896 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+12:55:25 gen 3175 meanFit 0.311 max 1.826 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+13:01:36 gen 3180 meanFit 0.081 max 1.807 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+13:07:43 gen 3185 meanFit 0.309 max 1.755 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+13:14:43 gen 3190 meanFit 0.180 max 1.935 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+13:26:38 gen 3195 meanFit -0.070 max 1.261 opp self stage 4 win 49% ema 0% sigma 0.015 R 6
+13:33:50 gen 3200 meanFit 0.770 max 1.943 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+13:34:11   vs Hard: win 56% loss 43% stockDiff 0.32 (100 games), vs Normal 77% (60 games)
+13:34:44   helpers answered: 0 of 3
+13:41:20 gen 3205 meanFit -0.172 max 1.766 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+13:48:26 gen 3210 meanFit 0.816 max 1.935 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+13:49:16 CHECKPOINT 63h (best so far, current was worse) win vs Hard 60% loss 38% stockDiff 0.33 | vs Easy 93% vs Normal 73%
+13:49:17 uploaded 63h
+13:56:34 gen 3215 meanFit 0.044 max 1.933 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+13:58:22   helpers answered: 1 of 3
+14:03:23 gen 3220 meanFit 0.136 max 1.835 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+14:10:04 gen 3225 meanFit 0.085 max 1.931 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+14:16:46 gen 3230 meanFit 0.693 max 1.983 opp normal stage 4 win 68% ema 0% sigma 0.015 R 6
+14:22:09 gen 3235 meanFit 0.149 max 1.889 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+14:29:00 gen 3240 meanFit 0.179 max 1.838 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+14:29:21   vs Hard: win 57% loss 41% stockDiff 0.36 (100 games), vs Normal 72% (60 games)
+14:29:42   guard: second check Hard 51%, Normal 70%, combined average 61% vs best 71%
+14:29:42   GUARD: forgetting confirmed, back to the best weights (restore #23)
+14:30:20   learn from own wins: 29496 steps from 24 won games, Hard 48% vs 51% before (dropped)
+14:40:06 gen 3245 meanFit 0.765 max 2.001 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+14:45:35 gen 3250 meanFit 0.082 max 1.934 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+14:46:42   helpers answered: 3 of 3
+14:52:28 gen 3255 meanFit 0.175 max 1.874 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+15:00:35 gen 3260 meanFit -0.160 max 1.822 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+15:06:02 gen 3265 meanFit 0.056 max 1.833 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+15:11:48 budget done at 231874 s
+15:12:38 resumed at 231874 s gen 3268 stage 4
+15:14:54 gen 3270 meanFit 0.109 max 1.841 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+15:20:21 gen 3275 meanFit 0.086 max 1.915 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+15:25:47 gen 3280 meanFit 0.064 max 1.932 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+15:26:04   vs Hard: win 49% loss 51% stockDiff -0.11 (100 games), vs Normal 78% (60 games)
+15:26:22   guard: second check Hard 52%, Normal 63%, combined average 59% vs best 71%
+15:26:22   GUARD: forgetting confirmed, back to the best weights (restore #24)
+15:32:57 gen 3285 meanFit 0.755 max 1.941 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+15:38:04 gen 3290 meanFit 0.127 max 1.858 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+15:44:29 gen 3295 meanFit 0.794 max 2.002 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+15:50:59 gen 3300 meanFit 0.125 max 1.870 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+15:52:05   helpers answered: 3 of 3
+15:56:16 gen 3305 meanFit 0.154 max 1.900 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+16:01:22 gen 3310 meanFit 0.186 max 1.835 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+16:06:43 gen 3315 meanFit 0.083 max 1.790 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+16:12:01 gen 3320 meanFit 0.203 max 1.868 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+16:12:19   vs Hard: win 54% loss 46% stockDiff 0.11 (100 games), vs Normal 73% (60 games)
+16:12:37   guard: second check Hard 60%, Normal 68%, combined average 63% vs best 71%
+16:12:37   GUARD: forgetting confirmed, back to the best weights (restore #25)
+16:19:23 gen 3325 meanFit 0.095 max 1.914 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+16:24:56 gen 3330 meanFit 0.086 max 1.966 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+16:32:53 gen 3335 meanFit 0.158 max 1.846 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+16:40:50 gen 3340 meanFit 0.177 max 1.919 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+16:47:34 gen 3345 meanFit 0.130 max 1.849 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+16:49:26 CHECKPOINT 66h win vs Hard 53% loss 47% stockDiff 0.15 | vs Easy 95% vs Normal 70%
+16:49:27 uploaded 66h
+16:54:59 gen 3350 meanFit 0.230 max 1.884 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+16:56:02   helpers answered: 3 of 3
+17:00:27 gen 3355 meanFit 0.140 max 1.860 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+17:07:09 gen 3360 meanFit -0.069 max 1.764 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+17:07:27   vs Hard: win 58% loss 42% stockDiff 0.33 (100 games), vs Normal 75% (60 games)
+17:07:59   learn from own wins: 28946 steps from 21 won games, Hard 44% vs 58% before (dropped)
+17:14:43 gen 3365 meanFit 0.137 max 1.946 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+17:20:09 gen 3370 meanFit 0.271 max 1.960 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+17:26:53 gen 3375 meanFit 0.174 max 1.823 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+17:33:32 gen 3380 meanFit 0.274 max 1.960 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+17:38:55 gen 3385 meanFit 0.224 max 1.859 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+17:45:27 gen 3390 meanFit 0.252 max 1.890 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+17:50:48 gen 3395 meanFit 0.192 max 1.847 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+17:58:46 gen 3400 meanFit 0.113 max 1.865 opp self stage 4 win 53% ema 0% sigma 0.015 R 6
+17:59:05   vs Hard: win 59% loss 40% stockDiff 0.26 (100 games), vs Normal 67% (60 games)
+17:59:22   guard: second check Hard 52%, Normal 73%, combined average 61% vs best 71%
+17:59:22   GUARD: forgetting confirmed, back to the best weights (restore #26)
+18:00:31   helpers answered: 3 of 3
+18:04:54 gen 3405 meanFit 0.874 max 1.993 opp normal stage 4 win 74% ema 0% sigma 0.015 R 6
+18:12:57 gen 3410 meanFit 0.112 max 1.925 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+18:18:15 gen 3415 meanFit 0.741 max 1.956 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+18:23:34 gen 3420 meanFit 0.822 max 2.001 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+18:30:10 gen 3425 meanFit -0.118 max 1.885 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+18:35:40 gen 3430 meanFit 0.241 max 1.925 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+18:42:27 gen 3435 meanFit 0.257 max 1.926 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+18:48:00 gen 3440 meanFit 0.329 max 1.964 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+18:48:18   vs Hard: win 57% loss 42% stockDiff 0.25 (100 games), vs Normal 77% (60 games)
+18:54:50 gen 3445 meanFit -0.103 max 1.901 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+19:00:18 gen 3450 meanFit 0.298 max 1.906 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+19:01:18   helpers answered: 3 of 3
+19:09:28 gen 3455 meanFit -0.087 max 1.817 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+19:14:48 gen 3460 meanFit 0.913 max 2.039 opp normal stage 4 win 75% ema 0% sigma 0.015 R 6
+19:20:15 gen 3465 meanFit 0.367 max 1.886 opp hard stage 4 win 61% ema 0% sigma 0.015 R 6
+19:25:33 gen 3470 meanFit 0.876 max 1.991 opp normal stage 4 win 74% ema 0% sigma 0.015 R 6
+19:32:09 gen 3475 meanFit 0.189 max 1.859 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+19:37:35 gen 3480 meanFit 0.281 max 1.865 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+19:37:53   vs Hard: win 54% loss 44% stockDiff 0.22 (100 games), vs Normal 77% (60 games)
+19:38:25   learn from own wins: 31152 steps from 25 won games, Hard 52% vs 54% before (kept)
+19:46:51 gen 3485 meanFit -0.256 max 1.769 opp self stage 4 win 42% ema 0% sigma 0.015 R 6
+19:49:53 CHECKPOINT 69h win vs Hard 59% loss 41% stockDiff 0.33 | vs Easy 87% vs Normal 65%
+19:49:54 uploaded 69h
+19:54:28 gen 3490 meanFit 0.653 max 1.999 opp normal stage 4 win 68% ema 0% sigma 0.015 R 6
+20:04:02 gen 3495 meanFit 0.703 max 1.921 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+20:09:37 gen 3500 meanFit 0.351 max 1.865 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+20:10:20   helpers answered: 0 of 3
+20:16:58 gen 3505 meanFit 0.267 max 1.830 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+20:22:37 gen 3510 meanFit 0.950 max 1.952 opp normal stage 4 win 75% ema 0% sigma 0.015 R 6
+20:28:12 gen 3515 meanFit 0.864 max 1.968 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+20:33:38 gen 3520 meanFit 0.192 max 1.268 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+20:33:57   vs Hard: win 55% loss 43% stockDiff 0.30 (100 games), vs Normal 75% (60 games)
+20:41:28 gen 3525 meanFit 0.325 max 1.864 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+20:47:03 gen 3530 meanFit 0.205 max 1.862 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+20:52:27 gen 3535 meanFit 1.028 max 1.950 opp normal stage 4 win 77% ema 0% sigma 0.015 R 6
+20:53:33 budget done at 252328 s
+20:54:29 resumed at 252328 s gen 3536 stage 4
+21:03:00 gen 3540 meanFit -0.142 max 1.980 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+21:09:13 gen 3545 meanFit 0.870 max 1.981 opp normal stage 4 win 74% ema 0% sigma 0.015 R 6
+21:16:37 gen 3550 meanFit 0.373 max 1.788 opp hard stage 4 win 62% ema 0% sigma 0.015 R 6
+21:17:10   helpers answered: 0 of 3
+21:25:12 gen 3555 meanFit -0.285 max 1.688 opp self stage 4 win 44% ema 0% sigma 0.015 R 6
+21:33:47 gen 3560 meanFit 0.354 max 1.886 opp hard stage 4 win 61% ema 0% sigma 0.015 R 6
+21:34:08   vs Hard: win 60% loss 37% stockDiff 0.50 (100 games), vs Normal 78% (60 games)
+21:41:34 gen 3565 meanFit -0.127 max 1.477 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+21:49:03 gen 3570 meanFit 0.184 max 1.861 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+21:55:17 gen 3575 meanFit 0.241 max 1.787 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+22:03:58 gen 3580 meanFit 0.194 max 1.889 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+22:10:11 gen 3585 meanFit 0.328 max 1.907 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+22:19:59 gen 3590 meanFit -0.069 max 1.803 opp self stage 4 win 49% ema 0% sigma 0.015 R 6
+22:26:14 gen 3595 meanFit 0.856 max 1.960 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+22:33:30 gen 3600 meanFit 0.839 max 1.943 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+22:33:50   vs Hard: win 46% loss 54% stockDiff -0.14 (100 games), vs Normal 65% (60 games)
+22:34:12   guard: second check Hard 57%, Normal 72%, combined average 58% vs best 71%
+22:34:12   GUARD: forgetting confirmed, back to the best weights (restore #27)
+22:34:49   learn from own wins: 27837 steps from 23 won games, Hard 51% vs 57% before (dropped)
+22:35:23   helpers answered: 0 of 3
+22:44:46 gen 3605 meanFit -0.174 max 1.886 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+22:50:23 CHECKPOINT 72h win vs Hard 58% loss 42% stockDiff 0.28 | vs Easy 92% vs Normal 70%
+22:50:24 uploaded 72h
+22:51:39 gen 3610 meanFit 0.234 max 1.718 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+22:57:59 gen 3615 meanFit 0.141 max 1.890 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+23:03:25 gen 3620 meanFit 0.172 max 1.934 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+23:09:21 gen 3625 meanFit 0.764 max 2.030 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+23:17:48 gen 3630 meanFit -0.123 max 1.935 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+23:25:09 gen 3635 meanFit 0.130 max 1.799 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+23:32:35 gen 3640 meanFit -0.175 max 1.855 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+23:32:56   vs Hard: win 59% loss 41% stockDiff 0.20 (100 games), vs Normal 68% (60 games)
+23:33:17   guard: second check Hard 64%, Normal 78%, combined average 66% vs best 71%
+23:41:53 gen 3645 meanFit 0.226 max 1.892 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+23:50:28 gen 3650 meanFit 0.198 max 1.926 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+23:51:38   helpers answered: 3 of 3
+23:57:57 gen 3655 meanFit -0.094 max 1.800 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+00:05:15 gen 3660 meanFit 0.717 max 1.984 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+00:10:56 gen 3665 meanFit 0.258 max 1.925 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+00:19:51 gen 3670 meanFit 0.095 max 1.862 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+00:27:14 gen 3675 meanFit 0.222 max 1.870 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+00:33:04 gen 3680 meanFit 0.263 max 1.898 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+00:33:25   vs Hard: win 57% loss 43% stockDiff 0.30 (100 games), vs Normal 75% (60 games)
+00:40:55 gen 3685 meanFit 0.204 max 1.872 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+00:46:43 gen 3690 meanFit 0.785 max 2.000 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+00:53:55 gen 3695 meanFit 0.254 max 1.942 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+01:00:56 gen 3700 meanFit 0.801 max 2.016 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+01:02:04   helpers answered: 3 of 3
+01:07:50 gen 3705 meanFit 0.229 max 1.858 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+01:15:11 gen 3710 meanFit 0.143 max 1.929 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+01:20:48 gen 3715 meanFit 0.807 max 2.043 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+01:26:30 gen 3720 meanFit 0.190 max 1.870 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+01:26:51   vs Hard: win 59% loss 41% stockDiff 0.32 (100 games), vs Normal 67% (60 games)
+01:27:11   guard: second check Hard 60%, Normal 67%, combined average 62% vs best 71%
+01:27:11   GUARD: forgetting confirmed, back to the best weights (restore #28)
+01:27:50   learn from own wins: 30523 steps from 25 won games, Hard 45% vs 60% before (dropped)
+01:33:47 gen 3725 meanFit 0.099 max 1.886 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+01:41:01 gen 3730 meanFit 0.112 max 1.895 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+01:46:46 gen 3735 meanFit 0.266 max 1.935 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+01:49:56 CHECKPOINT 75h (best so far, current was worse) win vs Hard 67% loss 33% stockDiff 0.52 | vs Easy 95% vs Normal 67%
+01:49:57 uploaded 75h
+01:54:46 gen 3740 meanFit 0.128 max 1.896 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+02:00:31 gen 3745 meanFit 0.236 max 1.895 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+02:06:10 gen 3750 meanFit 0.188 max 1.843 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+02:07:15   helpers answered: 3 of 3
+02:13:15 gen 3755 meanFit 0.268 max 1.813 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+02:20:15 gen 3760 meanFit -0.089 max 1.730 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+02:20:38   vs Hard: win 58% loss 40% stockDiff 0.27 (100 games), vs Normal 75% (60 games)
+02:27:30 gen 3765 meanFit -0.082 max 1.945 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+02:33:26 gen 3770 meanFit 0.222 max 1.920 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+02:34:41 budget done at 272740 s
+02:35:57 resumed at 272740 s gen 3771 stage 4
+02:40:37 gen 3775 meanFit 0.233 max 1.903 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+02:47:44 gen 3780 meanFit 0.071 max 1.792 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+02:54:45 gen 3785 meanFit -0.107 max 1.839 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+03:01:43 gen 3790 meanFit -0.072 max 1.880 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+03:08:52 gen 3795 meanFit -0.072 max 1.725 opp self stage 4 win 49% ema 0% sigma 0.015 R 6
+03:16:00 gen 3800 meanFit 0.809 max 2.003 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+03:16:18   vs Hard: win 61% loss 38% stockDiff 0.23 (100 games), vs Normal 73% (60 games)
+03:17:23   helpers answered: 3 of 3
+03:24:38 gen 3805 meanFit -0.148 max 1.894 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+03:34:18 gen 3810 meanFit -0.107 max 1.805 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+03:41:20 gen 3815 meanFit 0.342 max 1.919 opp hard stage 4 win 61% ema 0% sigma 0.015 R 6
+03:46:57 gen 3820 meanFit 0.226 max 1.881 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+03:56:36 gen 3825 meanFit -0.183 max 1.805 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+04:05:09 gen 3830 meanFit 0.867 max 2.026 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+04:12:06 gen 3835 meanFit 0.163 max 1.902 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+04:17:59 gen 3840 meanFit 0.184 max 1.916 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+04:18:17   vs Hard: win 56% loss 44% stockDiff 0.12 (100 games), vs Normal 78% (60 games)
+04:18:51   learn from own wins: 26455 steps from 20 won games, Hard 45% vs 56% before (dropped)
+04:25:59 gen 3845 meanFit 0.815 max 1.953 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+04:31:42 gen 3850 meanFit 0.197 max 1.885 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+04:32:48   helpers answered: 3 of 3
+04:37:27 gen 3855 meanFit 0.278 max 1.953 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+04:43:14 gen 3860 meanFit 0.135 max 2.009 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+04:50:19 gen 3865 meanFit 0.811 max 1.963 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+04:50:47 CHECKPOINT 78h win vs Hard 62% loss 38% stockDiff 0.39 | vs Easy 80% vs Normal 77%
+04:50:49 uploaded 78h
+04:56:45 gen 3870 meanFit 0.186 max 1.854 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+05:07:32 gen 3875 meanFit 0.796 max 1.944 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+05:13:14 gen 3880 meanFit 0.090 max 1.782 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+05:13:33   vs Hard: win 64% loss 36% stockDiff 0.50 (100 games), vs Normal 67% (60 games)
+05:19:06 gen 3885 meanFit 0.215 max 1.795 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+05:25:49 gen 3890 meanFit -0.184 max 1.149 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+05:33:38 gen 3895 meanFit 0.100 max 1.834 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+05:39:22 gen 3900 meanFit 0.263 max 1.889 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+05:39:54   helpers answered: 0 of 3
+05:44:59 gen 3905 meanFit 0.134 max 1.882 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+05:51:30 gen 3910 meanFit 0.133 max 1.847 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+05:57:07 gen 3915 meanFit 0.738 max 1.961 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+06:02:42 gen 3920 meanFit 0.119 max 1.555 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+06:03:01   vs Hard: win 50% loss 49% stockDiff -0.02 (100 games), vs Normal 68% (60 games)
+06:03:20   guard: second check Hard 71%, Normal 73%, combined average 65% vs best 71%
+06:09:24 gen 3925 meanFit 0.311 max 1.854 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+06:15:58 gen 3930 meanFit -0.146 max 1.821 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+06:21:29 gen 3935 meanFit 0.200 max 1.871 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+06:27:55 gen 3940 meanFit 0.207 max 1.929 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+06:34:35 gen 3945 meanFit 0.793 max 1.984 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+06:40:04 gen 3950 meanFit 0.251 max 2.002 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+06:41:09   helpers answered: 3 of 3
+06:46:41 gen 3955 meanFit -0.139 max 1.816 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+06:52:03 gen 3960 meanFit 0.250 max 1.886 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+06:52:22   vs Hard: win 55% loss 45% stockDiff 0.21 (100 games), vs Normal 72% (60 games)
+06:52:40   guard: second check Hard 53%, Normal 73%, combined average 61% vs best 71%
+06:52:40   GUARD: forgetting confirmed, back to the best weights (restore #29)
+06:53:14   learn from own wins: 32328 steps from 23 won games, Hard 52% vs 53% before (kept)
+07:00:01 gen 3965 meanFit -0.215 max 1.768 opp self stage 4 win 44% ema 0% sigma 0.015 R 6
+07:05:21 gen 3970 meanFit 0.692 max 1.966 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+07:10:41 gen 3975 meanFit 0.710 max 2.011 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+07:16:04 gen 3980 meanFit 0.119 max 1.810 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+07:22:36 gen 3985 meanFit 0.237 max 1.884 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+07:31:13 gen 3990 meanFit -0.141 max 1.838 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+07:37:35 gen 3995 meanFit 0.178 max 1.870 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+07:45:11 gen 4000 meanFit -0.206 max 1.808 opp self stage 4 win 44% ema 0% sigma 0.015 R 6
+07:45:30   vs Hard: win 57% loss 43% stockDiff 0.35 (100 games), vs Normal 78% (60 games)
+07:46:33   helpers answered: 3 of 3
+07:50:45 gen 4005 meanFit 0.832 max 2.016 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+07:51:35 CHECKPOINT 81h (best so far, current was worse) win vs Hard 62% loss 38% stockDiff 0.29 | vs Easy 90% vs Normal 72%
+07:51:37 uploaded 81h
+07:58:05 gen 4010 meanFit 0.133 max 1.868 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+08:05:41 gen 4015 meanFit 0.202 max 1.898 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+08:11:55 gen 4020 meanFit 0.371 max 1.898 opp hard stage 4 win 62% ema 0% sigma 0.015 R 6
+08:15:59 budget done at 293141 s
+08:16:50 resumed at 293141 s gen 4024 stage 4
+08:17:52 gen 4025 meanFit 0.212 max 1.898 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+08:22:59 gen 4030 meanFit 0.141 max 1.884 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+08:28:02 gen 4035 meanFit 0.215 max 1.834 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+08:32:57 gen 4040 meanFit 0.294 max 1.893 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+08:33:15   vs Hard: win 57% loss 43% stockDiff 0.22 (100 games), vs Normal 75% (60 games)
+08:39:26 gen 4045 meanFit 0.183 max 1.886 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+08:45:32 gen 4050 meanFit -0.064 max 1.885 opp self stage 4 win 49% ema 0% sigma 0.015 R 6
+08:46:32   helpers answered: 3 of 3
+08:51:28 gen 4055 meanFit 0.924 max 2.029 opp normal stage 4 win 75% ema 0% sigma 0.015 R 6
+08:57:34 gen 4060 meanFit 0.223 max 1.965 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+09:03:44 gen 4065 meanFit 0.240 max 1.888 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+09:10:04 gen 4070 meanFit 0.253 max 1.869 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+09:18:32 gen 4075 meanFit -0.077 max 1.925 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+09:24:42 gen 4080 meanFit 0.170 max 1.949 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+09:25:00   vs Hard: win 58% loss 42% stockDiff 0.34 (100 games), vs Normal 83% (60 games)
+09:25:33   learn from own wins: 28912 steps from 21 won games, Hard 48% vs 58% before (dropped)
+09:30:27 gen 4085 meanFit 0.251 max 1.922 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+09:35:15 gen 4090 meanFit 0.815 max 2.131 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+09:40:17 gen 4095 meanFit 0.181 max 1.880 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+09:46:22 gen 4100 meanFit 0.216 max 1.905 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+09:47:24   helpers answered: 3 of 3
+09:51:26 gen 4105 meanFit 0.158 max 1.911 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+09:57:29 gen 4110 meanFit 0.329 max 1.889 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+10:02:30 gen 4115 meanFit 0.942 max 2.006 opp normal stage 4 win 75% ema 0% sigma 0.015 R 6
+10:07:24 gen 4120 meanFit 0.347 max 1.893 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+10:07:41   vs Hard: win 69% loss 30% stockDiff 0.65 (100 games), vs Normal 80% (60 games)
+10:12:40 gen 4125 meanFit 0.300 max 1.954 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+10:17:35 gen 4130 meanFit 0.862 max 1.967 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+10:23:30 gen 4135 meanFit -0.160 max 1.925 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+10:29:29 gen 4140 meanFit 0.227 max 1.900 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+10:34:29 gen 4145 meanFit 0.839 max 2.012 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+10:39:29 gen 4150 meanFit 0.187 max 1.910 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+10:41:36   helpers answered: 3 of 3
+10:46:39 gen 4155 meanFit 0.840 max 1.999 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+10:52:03 CHECKPOINT 84h win vs Hard 59% loss 41% stockDiff 0.25 | vs Easy 95% vs Normal 72%
+10:52:04 uploaded 84h
+10:54:08 gen 4160 meanFit -0.047 max 1.857 opp self stage 4 win 49% ema 0% sigma 0.015 R 6
+10:54:27   vs Hard: win 61% loss 39% stockDiff 0.36 (100 games), vs Normal 78% (60 games)
+10:59:14 gen 4165 meanFit 0.824 max 2.078 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+11:05:26 gen 4170 meanFit 0.280 max 1.900 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+11:11:32 gen 4175 meanFit -0.126 max 1.859 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+11:17:36 gen 4180 meanFit 0.222 max 1.949 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+11:22:33 gen 4185 meanFit 0.805 max 2.028 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+11:27:22 gen 4190 meanFit 0.949 max 1.998 opp normal stage 4 win 75% ema 0% sigma 0.015 R 6
+11:32:19 gen 4195 meanFit 0.200 max 2.052 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+11:40:46 gen 4200 meanFit -0.044 max 1.877 opp self stage 4 win 49% ema 0% sigma 0.015 R 6
+11:41:04   vs Hard: win 58% loss 41% stockDiff 0.33 (100 games), vs Normal 72% (60 games)
+11:41:35   learn from own wins: 24144 steps from 17 won games, Hard 53% vs 58% before (dropped)
+11:43:44   helpers answered: 3 of 3
+11:48:54 gen 4205 meanFit 0.191 max 1.910 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+11:54:59 gen 4210 meanFit 0.913 max 2.033 opp normal stage 4 win 74% ema 0% sigma 0.015 R 6
+12:01:00 gen 4215 meanFit -0.044 max 1.874 opp self stage 4 win 49% ema 0% sigma 0.015 R 6
+12:06:06 gen 4220 meanFit 0.865 max 2.013 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+12:16:20 gen 4225 meanFit 0.205 max 2.001 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+12:21:53 gen 4230 meanFit 0.177 max 1.283 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+12:29:30 gen 4235 meanFit 0.198 max 1.846 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+12:35:59 gen 4240 meanFit 0.207 max 1.899 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+12:36:17   vs Hard: win 49% loss 51% stockDiff 0.08 (100 games), vs Normal 63% (60 games)
+12:36:34   guard: second check Hard 61%, Normal 77%, combined average 61% vs best 71%
+12:36:34   GUARD: forgetting confirmed, back to the best weights (restore #30)
+12:43:03 gen 4245 meanFit 0.227 max 1.910 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+12:48:32 gen 4250 meanFit 0.171 max 1.917 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+12:49:04   helpers answered: 0 of 3
+12:55:06 gen 4255 meanFit 0.728 max 1.998 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+13:00:37 gen 4260 meanFit 0.145 max 1.908 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+13:08:06 gen 4265 meanFit -0.202 max 1.183 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+13:15:33 gen 4270 meanFit 0.283 max 1.915 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+13:22:05 gen 4275 meanFit -0.181 max 1.250 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+13:28:38 gen 4280 meanFit 0.152 max 1.523 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+13:28:56   vs Hard: win 55% loss 45% stockDiff 0.28 (100 games), vs Normal 68% (60 games)
+13:29:12   guard: second check Hard 60%, Normal 75%, combined average 63% vs best 71%
+13:34:44 gen 4285 meanFit 0.089 max 1.853 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+13:41:17 gen 4290 meanFit 0.726 max 1.969 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+13:47:52 gen 4295 meanFit 0.113 max 1.781 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+13:51:39 CHECKPOINT 87h win vs Hard 62% loss 38% stockDiff 0.45 | vs Easy 92% vs Normal 78%
+13:51:40 uploaded 87h
+13:53:49 gen 4300 meanFit 0.776 max 1.955 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+13:54:13   helpers answered: 3 of 3
+13:57:33 budget done at 313585 s
+14:03:46 resumed at 313585 s gen 4304 stage 4
+14:04:59 gen 4305 meanFit 0.198 max 1.931 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+14:11:34 gen 4310 meanFit 0.189 max 1.940 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+14:16:49 gen 4315 meanFit 0.750 max 2.021 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+14:22:08 gen 4320 meanFit 0.198 max 1.951 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+14:22:28   vs Hard: win 57% loss 43% stockDiff 0.20 (100 games), vs Normal 72% (60 games)
+14:22:49   guard: second check Hard 54%, Normal 72%, combined average 62% vs best 71%
+14:22:49   GUARD: forgetting confirmed, back to the best weights (restore #31)
+14:23:28   learn from own wins: 31198 steps from 27 won games, Hard 43% vs 54% before (dropped)
+14:31:33 gen 4325 meanFit -0.294 max 1.848 opp self stage 4 win 42% ema 0% sigma 0.015 R 6
+14:38:17 gen 4330 meanFit -0.050 max 1.880 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+14:46:14 gen 4335 meanFit 0.275 max 1.847 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+14:52:45 gen 4340 meanFit -0.239 max 1.754 opp self stage 4 win 44% ema 0% sigma 0.015 R 6
+14:59:32 gen 4345 meanFit 0.165 max 1.929 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+15:06:11 gen 4350 meanFit 0.177 max 1.886 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+15:07:17   helpers answered: 3 of 3
+15:11:44 gen 4355 meanFit 0.195 max 1.869 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+15:18:34 gen 4360 meanFit -0.215 max 1.956 opp self stage 4 win 44% ema 0% sigma 0.015 R 6
+15:18:57   vs Hard: win 58% loss 42% stockDiff 0.24 (100 games), vs Normal 58% (60 games)
+15:19:17   guard: second check Hard 66%, Normal 70%, combined average 63% vs best 71%
+15:19:17   GUARD: forgetting confirmed, back to the best weights (restore #32)
+15:27:03 gen 4365 meanFit 0.741 max 2.020 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+15:32:27 gen 4370 meanFit 0.198 max 1.897 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+15:37:48 gen 4375 meanFit 0.714 max 1.960 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+15:44:28 gen 4380 meanFit 0.183 max 1.915 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+15:51:03 gen 4385 meanFit 0.758 max 1.996 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+15:57:41 gen 4390 meanFit 0.763 max 2.040 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+16:03:04 gen 4395 meanFit 0.105 max 1.892 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+16:09:43 gen 4400 meanFit 0.211 max 1.907 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+16:10:05   vs Hard: win 52% loss 48% stockDiff 0.12 (100 games), vs Normal 75% (60 games)
+16:10:24   guard: second check Hard 52%, Normal 72%, combined average 61% vs best 71%
+16:10:24   GUARD: forgetting confirmed, back to the best weights (restore #33)
+16:12:37   helpers answered: 3 of 3
+16:18:20 gen 4405 meanFit 0.217 max 1.911 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+16:26:22 gen 4410 meanFit 0.182 max 1.921 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+16:34:00 gen 4415 meanFit 0.850 max 1.992 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+16:40:36 gen 4420 meanFit 0.177 max 1.879 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+16:46:01 gen 4425 meanFit 0.160 max 1.882 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+16:52:40 gen 4430 meanFit 0.706 max 1.985 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+16:58:45 CHECKPOINT 90h win vs Hard 58% loss 40% stockDiff 0.42 | vs Easy 90% vs Normal 73%
+16:58:46 uploaded 90h
+16:59:56 gen 4435 meanFit 0.252 max 1.921 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+17:05:18 gen 4440 meanFit 0.696 max 2.019 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+17:05:41   vs Hard: win 55% loss 44% stockDiff 0.28 (100 games), vs Normal 62% (60 games)
+17:06:02   guard: second check Hard 69%, Normal 67%, combined average 63% vs best 71%
+17:06:02   GUARD: forgetting confirmed, back to the best weights (restore #34)
+17:06:36   learn from own wins: 22330 steps from 19 won games, Hard 54% vs 69% before (dropped)
+17:15:45 gen 4445 meanFit 0.795 max 1.977 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+17:21:12 gen 4450 meanFit 0.201 max 1.860 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+17:23:34   helpers answered: 3 of 3
+17:28:03 gen 4455 meanFit 0.282 max 1.922 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+17:34:31 gen 4460 meanFit 0.318 max 1.869 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+17:41:29 gen 4465 meanFit 0.223 max 1.845 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+17:51:48 gen 4470 meanFit -0.287 max 1.236 opp self stage 4 win 43% ema 0% sigma 0.015 R 6
+17:57:22 gen 4475 meanFit 0.317 max 1.894 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+18:04:09 gen 4480 meanFit 0.251 max 1.883 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+18:04:31   vs Hard: win 60% loss 40% stockDiff 0.39 (100 games), vs Normal 73% (60 games)
+18:10:01 gen 4485 meanFit 0.253 max 1.897 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+18:15:26 gen 4490 meanFit 0.817 max 2.011 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+18:21:03 gen 4495 meanFit 0.813 max 2.056 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+18:26:32 gen 4500 meanFit 0.875 max 2.003 opp normal stage 4 win 74% ema 0% sigma 0.015 R 6
+18:27:36   helpers answered: 3 of 3
+18:31:58 gen 4505 meanFit 0.240 max 1.926 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+18:37:29 gen 4510 meanFit 0.880 max 1.997 opp normal stage 4 win 74% ema 0% sigma 0.015 R 6
+18:43:10 gen 4515 meanFit 0.105 max 1.924 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+18:49:54 gen 4520 meanFit 0.808 max 1.991 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+18:50:15   vs Hard: win 57% loss 41% stockDiff 0.24 (100 games), vs Normal 68% (60 games)
+18:50:36   guard: second check Hard 60%, Normal 65%, combined average 62% vs best 71%
+18:50:36   GUARD: forgetting confirmed, back to the best weights (restore #35)
+18:57:12 gen 4525 meanFit 0.780 max 2.019 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+19:02:48 gen 4530 meanFit 0.706 max 1.954 opp normal stage 4 win 69% ema 0% sigma 0.015 R 6
+19:08:14 gen 4535 meanFit 0.784 max 2.012 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+19:14:46 gen 4540 meanFit 0.196 max 1.914 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+19:21:27 gen 4545 meanFit 0.849 max 2.063 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+19:26:53 gen 4550 meanFit 0.232 max 1.916 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+19:29:05   helpers answered: 3 of 3
+19:34:43 gen 4555 meanFit 0.140 max 1.923 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+19:40:06 gen 4560 meanFit 0.169 max 1.926 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+19:40:28   vs Hard: win 52% loss 47% stockDiff 0.20 (100 games), vs Normal 62% (60 games)
+19:40:48   guard: second check Hard 44%, Normal 78%, combined average 57% vs best 71%
+19:40:48   GUARD: forgetting confirmed, back to the best weights (restore #36)
+19:41:23   learn from own wins: 24048 steps from 20 won games, Hard 41% vs 44% before (dropped)
+19:45:58 budget done at 334116 s
+19:46:54 resumed at 334116 s gen 4562 stage 4
+19:50:08 gen 4565 meanFit 0.159 max 1.893 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+20:00:18 gen 4570 meanFit -0.107 max 1.197 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+20:00:59 CHECKPOINT 93h (best so far, current was worse) win vs Hard 64% loss 36% stockDiff 0.43 | vs Easy 85% vs Normal 72%
+20:01:00 uploaded 93h
+20:07:09 gen 4575 meanFit 0.828 max 1.909 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+20:12:24 gen 4580 meanFit 0.174 max 1.859 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+20:19:30 gen 4585 meanFit 0.855 max 1.946 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+20:24:43 gen 4590 meanFit 0.968 max 2.014 opp normal stage 4 win 76% ema 0% sigma 0.015 R 6
+20:30:49 gen 4595 meanFit 0.721 max 1.986 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+20:37:57 gen 4600 meanFit 0.141 max 1.840 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+20:38:12   vs Hard: win 62% loss 37% stockDiff 0.35 (100 games), vs Normal 70% (60 games)
+20:38:45   helpers answered: 0 of 3
+20:44:25 gen 4605 meanFit 0.782 max 1.976 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+20:49:40 gen 4610 meanFit 0.582 max 1.870 opp normal stage 4 win 66% ema 0% sigma 0.015 R 6
+20:55:57 gen 4615 meanFit -0.127 max 1.530 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+21:02:09 gen 4620 meanFit -0.290 max 1.170 opp self stage 4 win 42% ema 0% sigma 0.015 R 6
+21:07:24 gen 4625 meanFit 0.152 max 1.966 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+21:13:31 gen 4630 meanFit -0.395 max 1.201 opp self stage 4 win 38% ema 0% sigma 0.015 R 6
+21:19:40 gen 4635 meanFit -0.063 max 1.286 opp hard stage 4 win 50% ema 0% sigma 0.015 R 6
+21:25:49 gen 4640 meanFit 0.030 max 1.292 opp hard stage 4 win 52% ema 0% sigma 0.015 R 6
+21:26:05   vs Hard: win 42% loss 57% stockDiff -0.20 (100 games), vs Normal 60% (60 games)
+21:26:21   guard: second check Hard 55%, Normal 63%, combined average 54% vs best 71%
+21:26:21   GUARD: forgetting confirmed, back to the best weights (restore #37)
+21:32:34 gen 4645 meanFit -0.122 max 1.874 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+21:38:33 gen 4650 meanFit -0.183 max 1.810 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+21:39:06   helpers answered: 0 of 3
+21:43:54 gen 4655 meanFit 0.271 max 1.861 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+21:49:17 gen 4660 meanFit 0.858 max 1.874 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+21:55:31 gen 4665 meanFit 0.882 max 1.929 opp normal stage 4 win 74% ema 0% sigma 0.015 R 6
+22:01:46 gen 4670 meanFit 0.804 max 1.930 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+22:08:51 gen 4675 meanFit 0.937 max 1.981 opp normal stage 4 win 75% ema 0% sigma 0.015 R 6
+22:15:03 gen 4680 meanFit 0.094 max 1.731 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+22:15:19   vs Hard: win 61% loss 37% stockDiff 0.44 (100 games), vs Normal 77% (60 games)
+22:15:50   learn from own wins: 31881 steps from 25 won games, Hard 50% vs 61% before (dropped)
+22:22:10 gen 4685 meanFit 0.264 max 1.844 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+22:27:34 gen 4690 meanFit 0.668 max 1.914 opp normal stage 4 win 68% ema 0% sigma 0.015 R 6
+22:33:44 gen 4695 meanFit 0.142 max 1.801 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+22:38:58 gen 4700 meanFit 0.784 max 1.954 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+22:39:31   helpers answered: 0 of 3
+22:44:13 gen 4705 meanFit 0.799 max 2.054 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+22:50:26 gen 4710 meanFit 0.274 max 1.784 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+22:55:33 gen 4715 meanFit 0.111 max 1.816 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+22:59:19 CHECKPOINT 96h win vs Hard 59% loss 41% stockDiff 0.28 | vs Easy 88% vs Normal 68%
+22:59:20 uploaded 96h
+22:59:51   helpers answered: 1 of 3
+23:04:05 gen 4720 meanFit 0.020 max 1.868 opp self stage 4 win 50% ema 0% sigma 0.015 R 6
+23:04:22   vs Hard: win 61% loss 39% stockDiff 0.44 (100 games), vs Normal 62% (60 games)
+23:04:38   guard: second check Hard 59%, Normal 73%, combined average 63% vs best 71%
+23:10:20 gen 4725 meanFit 0.817 max 2.001 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+23:14:57 gen 4730 meanFit 0.690 max 2.011 opp normal stage 4 win 68% ema 0% sigma 0.015 R 6
+23:19:34 gen 4735 meanFit 0.066 max 1.877 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+23:25:02 gen 4740 meanFit 0.839 max 1.950 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+23:29:52 gen 4745 meanFit 0.228 max 1.972 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+23:34:27 gen 4750 meanFit 0.117 max 1.921 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+23:35:26   helpers answered: 3 of 3
+23:41:08 gen 4755 meanFit -0.149 max 1.791 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+23:46:39 gen 4760 meanFit 0.807 max 1.979 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+23:46:56   vs Hard: win 69% loss 31% stockDiff 0.56 (100 games), vs Normal 73% (60 games)
+23:52:36 gen 4765 meanFit 0.783 max 1.981 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+00:01:29 gen 4770 meanFit -0.081 max 1.864 opp self stage 4 win 47% ema 0% sigma 0.015 R 6
+00:06:02 gen 4775 meanFit 0.133 max 1.887 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+00:11:54 gen 4780 meanFit 0.158 max 1.842 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+00:16:33 gen 4785 meanFit 0.224 max 1.953 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+00:23:21 gen 4790 meanFit 0.852 max 2.010 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+00:29:08 gen 4795 meanFit 0.157 max 1.941 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+00:34:36 gen 4800 meanFit 0.846 max 2.026 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+00:34:52   vs Hard: win 64% loss 35% stockDiff 0.46 (100 games), vs Normal 77% (60 games)
+00:35:16   learn from own wins: 13664 steps from 13 won games, Hard 59% vs 64% before (dropped)
+00:36:10   helpers answered: 3 of 3
+00:39:47 gen 4805 meanFit 0.181 max 1.838 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+00:45:16 gen 4810 meanFit 0.187 max 1.820 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+00:51:43 gen 4815 meanFit 0.171 max 1.802 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+00:56:17 gen 4820 meanFit 0.246 max 1.837 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+01:00:41 gen 4825 meanFit 0.920 max 2.000 opp normal stage 4 win 75% ema 0% sigma 0.015 R 6
+01:05:06 gen 4830 meanFit 0.106 max 1.943 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+01:10:31 gen 4835 meanFit 0.821 max 2.022 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+01:14:57 gen 4840 meanFit 0.202 max 1.828 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+01:15:12   vs Hard: win 48% loss 49% stockDiff 0.01 (100 games), vs Normal 73% (60 games)
+01:15:28   guard: second check Hard 59%, Normal 70%, combined average 61% vs best 71%
+01:15:28   GUARD: forgetting confirmed, back to the best weights (restore #38)
+01:20:06 gen 4845 meanFit 0.834 max 2.006 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+01:25:34 gen 4850 meanFit 0.207 max 1.923 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+01:26:28   helpers answered: 3 of 3
+01:28:26 budget done at 354607 s
+01:29:21 resumed at 354607 s gen 4852 stage 4
+01:32:08 gen 4855 meanFit 0.191 max 1.858 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+01:36:47 gen 4860 meanFit 0.789 max 1.993 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+01:42:34 gen 4865 meanFit 0.267 max 1.931 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+01:48:07 gen 4870 meanFit -0.158 max 1.861 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+01:52:49 gen 4875 meanFit 0.167 max 1.922 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+01:58:30 gen 4880 meanFit 0.158 max 1.883 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+01:58:45   vs Hard: win 56% loss 42% stockDiff 0.29 (100 games), vs Normal 67% (60 games)
+01:59:00   guard: second check Hard 59%, Normal 65%, combined average 61% vs best 71%
+01:59:00   GUARD: forgetting confirmed, back to the best weights (restore #39)
+02:00:20 CHECKPOINT 99h win vs Hard 58% loss 42% stockDiff 0.20 | vs Easy 92% vs Normal 82%
+02:00:21 uploaded 99h
+02:05:09 gen 4885 meanFit 0.193 max 1.838 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+02:12:14 gen 4890 meanFit 0.221 max 1.904 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+02:18:13 gen 4895 meanFit 0.850 max 1.986 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+02:23:55 gen 4900 meanFit 0.137 max 1.910 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+02:24:48   helpers answered: 3 of 3
+02:28:33 gen 4905 meanFit 0.845 max 1.984 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+02:36:24 gen 4910 meanFit 0.252 max 1.854 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+02:43:00 gen 4915 meanFit 0.172 max 1.913 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+02:47:47 gen 4920 meanFit 0.831 max 1.996 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+02:48:04   vs Hard: win 60% loss 39% stockDiff 0.35 (100 games), vs Normal 72% (60 games)
+02:48:33   learn from own wins: 29409 steps from 25 won games, Hard 60% vs 60% before (kept)
+02:55:37 gen 4925 meanFit 0.152 max 1.911 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+03:00:34 gen 4930 meanFit -0.001 max 1.878 opp hard stage 4 win 51% ema 0% sigma 0.015 R 6
+03:09:51 gen 4935 meanFit -0.226 max 1.968 opp self stage 4 win 43% ema 0% sigma 0.015 R 6
+03:15:59 gen 4940 meanFit 0.156 max 1.953 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+03:20:55 gen 4945 meanFit 0.250 max 1.872 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+03:25:40 gen 4950 meanFit 0.183 max 1.861 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+03:26:37   helpers answered: 3 of 3
+03:30:30 gen 4955 meanFit 0.144 max 1.855 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+03:36:33 gen 4960 meanFit 0.749 max 2.009 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+03:36:49   vs Hard: win 52% loss 46% stockDiff 0.11 (100 games), vs Normal 70% (60 games)
+03:37:05   guard: second check Hard 60%, Normal 80%, combined average 64% vs best 71%
+03:41:53 gen 4965 meanFit 0.184 max 1.920 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+03:47:56 gen 4970 meanFit 0.195 max 1.883 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+03:53:57 gen 4975 meanFit 0.803 max 2.052 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+03:59:57 gen 4980 meanFit -0.150 max 1.810 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+04:05:43 gen 4985 meanFit -0.031 max 1.898 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+04:11:25 gen 4990 meanFit 0.813 max 2.034 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+04:17:15 gen 4995 meanFit 0.776 max 2.021 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+04:22:00 gen 5000 meanFit 0.811 max 1.981 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+04:22:17   vs Hard: win 57% loss 42% stockDiff 0.34 (100 games), vs Normal 68% (60 games)
+04:22:33   guard: second check Hard 52%, Normal 73%, combined average 61% vs best 71%
+04:22:33   GUARD: forgetting confirmed, back to the best weights (restore #40)
+04:23:29   helpers answered: 3 of 3
+04:29:22 gen 5005 meanFit -0.182 max 1.807 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+04:35:21 gen 5010 meanFit 0.133 max 1.901 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+04:40:13 gen 5015 meanFit 0.145 max 1.930 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+04:46:04 gen 5020 meanFit 0.842 max 2.044 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+04:50:55 gen 5025 meanFit 0.194 max 1.909 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+05:04:14 gen 5030 meanFit -0.204 max 1.843 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+05:04:37 CHECKPOINT 102h win vs Hard 63% loss 37% stockDiff 0.40 | vs Easy 93% vs Normal 73%
+05:04:38 uploaded 102h
+05:10:39 gen 5035 meanFit 0.360 max 1.833 opp hard stage 4 win 61% ema 0% sigma 0.015 R 6
+05:15:46 gen 5040 meanFit 0.026 max 1.760 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+05:16:01   vs Hard: win 57% loss 43% stockDiff 0.24 (100 games), vs Normal 70% (60 games)
+05:16:17   guard: second check Hard 52%, Normal 65%, combined average 60% vs best 71%
+05:16:17   GUARD: forgetting confirmed, back to the best weights (restore #41)
+05:16:44   learn from own wins: 22093 steps from 24 won games, Hard 44% vs 52% before (dropped)
+05:22:52 gen 5045 meanFit 0.345 max 1.934 opp hard stage 4 win 61% ema 0% sigma 0.015 R 6
+05:27:54 gen 5050 meanFit 0.881 max 1.980 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+05:28:24   helpers answered: 0 of 3
+05:33:04 gen 5055 meanFit 0.744 max 1.967 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+05:39:07 gen 5060 meanFit 0.222 max 1.814 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+05:44:14 gen 5065 meanFit 0.123 max 1.915 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+05:49:21 gen 5070 meanFit 0.144 max 1.233 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+05:55:25 gen 5075 meanFit 0.082 max 2.018 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+06:00:14   helpers answered: 2 of 3
+06:00:41 gen 5080 meanFit -0.196 max 1.885 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+06:00:58   vs Hard: win 52% loss 46% stockDiff 0.18 (100 games), vs Normal 80% (60 games)
+06:08:49 gen 5085 meanFit 0.125 max 1.907 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+06:14:20 gen 5090 meanFit 0.804 max 1.955 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+06:19:56 gen 5095 meanFit 0.130 max 1.915 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+06:26:15 gen 5100 meanFit 0.840 max 1.967 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+06:27:17   helpers answered: 3 of 3
+06:33:41 gen 5105 meanFit -0.123 max 1.944 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+06:41:49 gen 5110 meanFit 0.187 max 1.899 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+06:47:15 gen 5115 meanFit 0.687 max 1.989 opp normal stage 4 win 68% ema 0% sigma 0.015 R 6
+06:52:47 gen 5120 meanFit 0.099 max 1.801 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+06:53:03   vs Hard: win 60% loss 39% stockDiff 0.40 (100 games), vs Normal 77% (60 games)
+07:00:01 gen 5125 meanFit 0.827 max 2.012 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+07:05:30 gen 5130 meanFit 0.179 max 1.881 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+07:09:56 budget done at 375042 s
+07:10:46 resumed at 375042 s gen 5134 stage 4
+07:13:02 gen 5135 meanFit 0.043 max 1.850 opp self stage 4 win 51% ema 0% sigma 0.015 R 6
+07:18:11 gen 5140 meanFit 0.817 max 2.054 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+07:25:56 gen 5145 meanFit 0.752 max 1.986 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+07:31:20 gen 5150 meanFit 0.199 max 1.950 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+07:32:26   helpers answered: 3 of 3
+07:36:51 gen 5155 meanFit 0.164 max 1.895 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+07:42:22 gen 5160 meanFit 0.181 max 1.928 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+07:42:33   vs Hard: win 61% loss 36% stockDiff 0.28 (100 games), vs Normal 58% (60 games)
+07:42:44   guard: second check Hard 55%, Normal 72%, combined average 61% vs best 71%
+07:42:44   GUARD: forgetting confirmed, back to the best weights (restore #42)
+07:43:06   learn from own wins: 36868 steps from 29 won games, Hard 52% vs 55% before (dropped)
+07:51:19 gen 5165 meanFit -0.015 max 1.820 opp self stage 4 win 50% ema 0% sigma 0.015 R 6
+07:56:44 gen 5170 meanFit 0.733 max 1.965 opp normal stage 4 win 70% ema 0% sigma 0.015 R 6
+08:00:41 CHECKPOINT 105h win vs Hard 56% loss 44% stockDiff 0.23 | vs Easy 90% vs Normal 72%
+08:00:42 uploaded 105h
+08:05:08 gen 5175 meanFit -0.137 max 1.843 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+08:13:00 gen 5180 meanFit -0.132 max 1.994 opp self stage 4 win 46% ema 0% sigma 0.015 R 6
+08:21:19 gen 5185 meanFit 0.832 max 1.958 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+08:26:50 gen 5190 meanFit 0.254 max 1.952 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+08:32:20 gen 5195 meanFit 0.862 max 2.001 opp normal stage 4 win 73% ema 0% sigma 0.015 R 6
+08:37:52 gen 5200 meanFit 0.181 max 1.876 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+08:38:03   vs Hard: win 67% loss 33% stockDiff 0.55 (100 games), vs Normal 67% (60 games)
+08:39:09   helpers answered: 3 of 3
+08:46:13 gen 5205 meanFit 0.792 max 2.035 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+08:51:47 gen 5210 meanFit 0.197 max 1.933 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+08:58:28 gen 5215 meanFit 0.099 max 1.900 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+09:07:26 gen 5220 meanFit 0.092 max 1.902 opp self stage 4 win 52% ema 0% sigma 0.015 R 6
+09:13:41 gen 5225 meanFit 0.281 max 1.923 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+09:19:06 gen 5230 meanFit 0.922 max 2.008 opp normal stage 4 win 74% ema 0% sigma 0.015 R 6
+09:25:36 gen 5235 meanFit 0.228 max 1.940 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+09:31:56 gen 5240 meanFit -0.032 max 1.947 opp self stage 4 win 49% ema 0% sigma 0.015 R 6
+09:32:07   vs Hard: win 66% loss 34% stockDiff 0.48 (100 games), vs Normal 65% (60 games)
+09:38:41 gen 5245 meanFit 0.199 max 1.913 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+09:45:07 gen 5250 meanFit -0.096 max 2.015 opp self stage 4 win 48% ema 0% sigma 0.015 R 6
+09:46:12   helpers answered: 3 of 3
+09:51:39 gen 5255 meanFit 0.328 max 1.897 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+09:58:07 gen 5260 meanFit 0.247 max 1.922 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+10:03:24 gen 5265 meanFit 0.176 max 1.935 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+10:09:55 gen 5270 meanFit 0.200 max 1.937 opp hard stage 4 win 56% ema 0% sigma 0.015 R 6
+10:15:17 gen 5275 meanFit 0.247 max 1.960 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+10:20:43 gen 5280 meanFit 0.301 max 1.922 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+10:20:53   vs Hard: win 61% loss 36% stockDiff 0.66 (100 games), vs Normal 72% (60 games)
+10:21:12   learn from own wins: 27795 steps from 24 won games, Hard 47% vs 61% before (dropped)
+10:26:23 gen 5285 meanFit 0.823 max 2.026 opp normal stage 4 win 72% ema 0% sigma 0.015 R 6
+10:33:42 gen 5290 meanFit 0.294 max 1.915 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+10:38:41 gen 5295 meanFit 0.234 max 1.895 opp hard stage 4 win 57% ema 0% sigma 0.015 R 6
+10:43:57 gen 5300 meanFit 0.269 max 1.943 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+10:44:55   helpers answered: 3 of 3
+10:49:02 gen 5305 meanFit 0.257 max 1.943 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+10:53:55 gen 5310 meanFit 0.254 max 1.846 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+11:00:36 CHECKPOINT 108h win vs Hard 63% loss 38% stockDiff 0.39 | vs Easy 92% vs Normal 78%
+11:00:37 uploaded 108h
+11:01:39 gen 5315 meanFit 0.281 max 1.934 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+11:06:43 gen 5320 meanFit 0.929 max 2.031 opp normal stage 4 win 74% ema 0% sigma 0.015 R 6
+11:06:55   vs Hard: win 59% loss 41% stockDiff 0.35 (100 games), vs Normal 68% (60 games)
+11:07:05   guard: second check Hard 69%, Normal 73%, combined average 67% vs best 71%
+11:14:28 gen 5325 meanFit -0.004 max 1.880 opp self stage 4 win 50% ema 0% sigma 0.015 R 6
+11:22:18 gen 5330 meanFit -0.021 max 1.863 opp self stage 4 win 49% ema 0% sigma 0.015 R 6
+11:28:36 gen 5335 meanFit -0.202 max 1.983 opp self stage 4 win 45% ema 0% sigma 0.015 R 6
+11:33:44 gen 5340 meanFit 0.256 max 1.939 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+11:39:01 gen 5345 meanFit 0.302 max 1.910 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+11:44:07 gen 5350 meanFit 0.804 max 2.036 opp normal stage 4 win 71% ema 0% sigma 0.015 R 6
+11:46:26   helpers answered: 3 of 3
+11:52:54 gen 5355 meanFit 0.315 max 1.880 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+12:03:24 gen 5360 meanFit 0.138 max 1.940 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+12:03:35   vs Hard: win 59% loss 41% stockDiff 0.42 (100 games), vs Normal 75% (60 games)
+12:08:42 gen 5365 meanFit 0.128 max 1.844 opp self stage 4 win 53% ema 0% sigma 0.015 R 6
+12:12:36 gen 5370 meanFit 1.018 max 1.991 opp normal stage 4 win 77% ema 0% sigma 0.015 R 6
+12:17:14 gen 5375 meanFit 0.165 max 1.879 opp hard stage 4 win 55% ema 0% sigma 0.015 R 6
+12:21:44 gen 5380 meanFit 0.283 max 1.874 opp hard stage 4 win 59% ema 0% sigma 0.015 R 6
+12:26:13 gen 5385 meanFit 0.337 max 1.952 opp hard stage 4 win 60% ema 0% sigma 0.015 R 6
+12:30:47 gen 5390 meanFit 0.072 max 1.248 opp hard stage 4 win 53% ema 0% sigma 0.015 R 6
+12:35:58 gen 5395 meanFit 0.673 max 1.944 opp normal stage 4 win 68% ema 0% sigma 0.015 R 6
+12:39:52 gen 5400 meanFit 0.103 max 1.248 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+12:40:03   vs Hard: win 56% loss 44% stockDiff 0.20 (100 games), vs Normal 73% (60 games)
+12:40:14   guard: second check Hard 68%, Normal 80%, combined average 68% vs best 71%
+12:40:33   learn from own wins: 27880 steps from 21 won games, Hard 50% vs 62% before (dropped)
+12:41:07   helpers answered: 0 of 3
+12:45:09 gen 5405 meanFit 0.142 max 1.787 opp hard stage 4 win 54% ema 0% sigma 0.015 R 6
+12:49:45 gen 5410 meanFit 0.237 max 1.291 opp hard stage 4 win 58% ema 0% sigma 0.015 R 6
+12:51:19 budget done at 395475 s
